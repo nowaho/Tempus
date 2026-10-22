@@ -2,7 +2,7 @@ import { app, BrowserWindow, ipcMain } from "electron";
 import path from "path";
 import { isDev } from "./util.js";
 import { getPreloadPath } from "./pathResoler.js";
-import { registerMenuIpcHandlers } from "./menu.js";
+import { registerMenuIpcHandlers, watchWindowState } from "./menu.js";
 
 registerMenuIpcHandlers();
 
@@ -21,6 +21,8 @@ const createWindow = () => {
   } else {
     win.loadFile(path.join(app.getAppPath(), "/dist-react/index.html"));
   }
+
+  watchWindowState(win);
 };
 
 app.whenReady().then(() => {

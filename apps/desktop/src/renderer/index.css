@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+@theme {
+
+}
+
+@layer base {
+  button {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+  }
+}
