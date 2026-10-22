@@ -1,12 +1,19 @@
-import { app, BrowserWindow } from "electron";
+import { app, BrowserWindow, ipcMain } from "electron";
 import path from "path";
 import { isDev } from "./util.js";
+import { getPreloadPath } from "./pathResoler.js";
+import { registerMenuIpcHandlers } from "./menu.js";
+
+registerMenuIpcHandlers();
 
 const createWindow = () => {
   const win = new BrowserWindow({
     width: 800,
     height: 600,
-    webPreferences: {},
+    frame: false,
+    webPreferences: {
+      preload: getPreloadPath(),
+    },
   });
 
   if (isDev()) {
