@@ -1,0 +1,15 @@
+import { MenuBtn, type MenuBtnProps } from "./MenuBtn.tsx";
+
+export function ListControls({ controls }: { controls: MenuBtnProps[] }) {
+  return (
+    <ul className="inline-flex gap-2">
+      {controls.map((item) => (
+        <li>
+          <MenuBtn role={item.role} onClick={item.onClick}>
+            {item.children}
+          </MenuBtn>
+        </li>
+      ))}
+    </ul>
+  );
+}

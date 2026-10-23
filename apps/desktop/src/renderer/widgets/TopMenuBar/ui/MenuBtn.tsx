@@ -1,13 +1,16 @@
-interface MenuButProps {
+export interface MenuBtnProps {
   onClick: () => void;
   children: React.ReactNode;
   role: "minimize" | "toggleMaximize" | "close";
+  label: string
 }
-export function MenuBth({ onClick, children, role }: MenuButProps) {
+
+export function MenuBtn({ onClick, children, role, label }: MenuBtnProps) {
   return (
     <button
       onClick={onClick}
-      className={`p-3 flex 
+      aria-label={label}
+      className={`px-3 py-2 app-nodrag
        ${role === "minimize" && "hover:bg-gray-900 text-white"} 
        ${role === "toggleMaximize" && "hover:bg-gray-900 text-white"} 
        ${role === "close" && "hover:bg-red-700 text-white"}

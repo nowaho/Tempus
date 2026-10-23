@@ -1,4 +1,4 @@
-import { useWindowState } from "@/renderer/shared/hooks/useWindowState.tsx";
+import { useWindowState } from "@ren/shared/hooks/useWindowState.tsx";
 
 interface TopMenuBarLayerProps {
   children: React.ReactNode;
@@ -10,7 +10,7 @@ export function TopMenuBarLayer({ children }: TopMenuBarLayerProps) {
   return (
     <>
       {!isFullScreen && (
-        <menu className=" w-full flex items-center justify-end bg-black">
+        <menu className=" w-full flex items-center justify-between  gap-2  bg-black app-drag">
           {children}
         </menu>
       )}

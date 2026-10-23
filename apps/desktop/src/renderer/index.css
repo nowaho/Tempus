@@ -11,3 +11,11 @@
     cursor: pointer;
   }
 }
+
+@utility app-drag {
+  -webkit-app-region: drag;
+}
+
+@utility app-nodrag {
+  -webkit-app-region: no-drag;
+}
