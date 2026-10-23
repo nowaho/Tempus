@@ -10,9 +10,9 @@ export function TopMenuBarLayer({ children }: TopMenuBarLayerProps) {
   return (
     <>
       {!isFullScreen && (
-        <menu className=" w-full flex items-center justify-between  gap-2  bg-black app-drag">
+        <nav className=" w-full flex items-center justify-between  gap-2  bg-black app-drag">
           {children}
-        </menu>
+        </nav>
       )}
     </>
   );

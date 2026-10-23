@@ -5,7 +5,7 @@ export function ListControls({ controls }: { controls: MenuBtnProps[] }) {
     <ul className="inline-flex gap-2">
       {controls.map((item) => (
         <li>
-          <MenuBtn role={item.role} onClick={item.onClick}>
+          <MenuBtn role={item.role} onClick={item.onClick} label={item.label}>
             {item.children}
           </MenuBtn>
         </li>

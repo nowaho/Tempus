@@ -5,6 +5,9 @@
 }
 
 @layer base {
+  * {
+    color: white;
+  }
   button {
     all: unset;
     box-sizing: border-box;
