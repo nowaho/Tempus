@@ -5,6 +5,7 @@ export interface WindowState {
   isMaximized: boolean;
   isFullScreen: boolean;
 }
+
 // getter state of window
 export function getWindowState(win: BrowserWindow) {
   return {
@@ -13,13 +14,17 @@ export function getWindowState(win: BrowserWindow) {
     isFullScreen: win.isFullScreen(),
   };
 }
+
+// function for watching window state
 // !call only for one window!
 export function watchWindowState(win: BrowserWindow) {
+  // send current state
   const send = () => {
     if (win.isDestroyed()) return;
     win.webContents.send("window:state", getWindowState(win));
   };
 
+  // window state listeners
   win.on("maximize", send);
   win.on("unmaximize", send);
   win.on("minimize", send);
@@ -28,8 +33,27 @@ export function watchWindowState(win: BrowserWindow) {
   win.on("leave-full-screen", send);
 }
 
-// register window state handlers like minimize, toggleMaximize, close
+// Show full screen and hide full screen by F11 and Escape
+export function fullScreenKeymap(win: BrowserWindow) {
+  win.webContents.on("before-input-event", (event, input) => {
+    // check if window is destroyed and key is not down
+    if (input.type !== "keyDown" || win.isDestroyed()) return;
 
+    // toggle full screen logic
+    if (input.key === "F11") {
+      win.setFullScreen(!win.isFullScreen());
+      event.preventDefault();
+    } else if (input.key === "Escape" && win.isFullScreen()) {
+      win.setFullScreen(false);
+      event.preventDefault();
+    }
+
+    // send new state
+    win.webContents.send("window:state", getWindowState(win));
+  });
+}
+
+// register window state handlers like minimize, toggleMaximize, close
 export function registerMenuIpcHandlers() {
   ipcMain.on("window:minimize", (e) => {
     BrowserWindow.fromWebContents(e.sender)?.minimize();

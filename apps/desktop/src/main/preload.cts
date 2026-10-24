@@ -14,7 +14,6 @@ const apiElectron = {
       const listener = (_e: Electron.IpcRendererEvent, state: WindowState) =>
         callback(state);
       ipcRenderer.on("window:state", listener);
-      // возвращаем функцию отписки
       return () => {
         ipcRenderer.removeListener("window:state", listener);
       };
