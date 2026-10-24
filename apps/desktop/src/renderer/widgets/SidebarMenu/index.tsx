@@ -38,7 +38,11 @@ export function SidebarMenu() {
       <SidebarLogoImg  props={{ src: logo, alt: "Logo", height: 43, width: 189 }}/>
       <SidebarNavigationLayer>
         <MenuList {...ListMenu[0]} />
-        <MenuList {...ListMenu[1]} className="mt-auto"/>
+        <MenuList {...ListMenu[1]} />
+        <MenuList {...ListMenu[2]} className="mt-auto
+        *:first:border-b
+        *:first:border-gray-700
+        *:first:pb-2"/>
       </SidebarNavigationLayer>
     </SidebarMenuLayer>
   )

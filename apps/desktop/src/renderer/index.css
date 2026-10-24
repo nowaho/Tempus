@@ -1,7 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --bg-linear-main: linear-gradient(135deg, #000000 0%, #202020 100%)
+  --bg-linear-main: linear-gradient(160deg, #000000 0%, #202020 100%);
+  --custom-black-900: #000000;
+  --custom-gray-600: #303030;
+  --custom-gray-700: #282828;
+  --custom-gray-800:#1F1F1F;
+  --custom-gray-400:#7E7E7E;
 }
 
 @theme {
@@ -9,6 +14,7 @@
 }
 
 @layer base {
+
   * {
     color: white;
   }
@@ -23,6 +29,11 @@
   .SidebarBtn {
     @apply px-[16px] py-[8px] gap-[20px] font-bold text-[16px] w-full rounded-[8px];
   }
+}
+/*box-shadow: inset 10px -10px 10px var(--custom-black-900);*/
+@utility glass-effect {
+  @apply backdrop-blur-[20px] border border-[var(--custom-gray-600)] shadow-[inset_10px_-10px_40px_var(--custom-black-900)]/20;
+
 }
 
 @utility app-drag {

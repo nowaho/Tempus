@@ -4,9 +4,9 @@ import { SidebarMenu } from "@ren/widgets/SidebarMenu";
 
 export function App() {
   return (
-    <div className="flex flex-col h-screen ">
+    <div className="flex flex-col h-screen bg-(image:--bg-linear-main)">
       <TopMenuBar />
-      <div className="flex flex-row h-full ">
+      <div className="flex flex-row h-full gap-[17px] p-[17px]">
         <SidebarMenu />
         <Outlet />
       </div>

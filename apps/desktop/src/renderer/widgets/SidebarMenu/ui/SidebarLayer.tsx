@@ -3,8 +3,9 @@ export function SidebarMenuLayer({children}: {children: React.ReactNode}) {
   return (
     <aside
       className="w-[250px] h-full
-    px-[20px] py-[25px] gap-[35px] rounded-[30px]
-    bg-[#131313]
+    px-[20px] pt-[25px] pb-[20px] gap-[35px] rounded-[30px]
+    bg-[var(--custom-gray-700)]/30
+    glass-effect
     flex flex-col "
     >
       {children}

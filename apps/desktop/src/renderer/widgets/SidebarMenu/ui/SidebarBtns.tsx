@@ -34,7 +34,7 @@ export function SidebarNavBtn({path, label, Icon}: SidebarNavProps) {
       to={path}
       className={({ isActive }) => ` 
       inline-flex items-center SidebarBtn
-      ${isActive && "bg-gray-800" } 
+      ${isActive && "bg-[var(--custom-gray-800)]" } 
       `}
     >
       {Icon}
