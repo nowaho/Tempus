@@ -5,6 +5,7 @@ import {
   ListControls,
 } from "./ui";
 import desktopIcon from "@ren/assets/desktopIcon.png?url";
+import { useWindowState } from "@ren/shared/hooks/useWindowState";
 
 const controls: MenuBtnProps[] = [
   {
@@ -28,9 +29,11 @@ const controls: MenuBtnProps[] = [
 ];
 
 export function TopMenuBar() {
+  const { isFullScreen } = useWindowState();
+
   return (
     <>
-      <TopMenuBarLayer>
+      <TopMenuBarLayer isFullScreen={isFullScreen}>
         <MenuTitle imgUrl={desktopIcon} altText="" title="Tempus" />
         <ListControls controls={controls} />
       </TopMenuBarLayer>

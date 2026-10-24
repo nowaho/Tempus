@@ -4,12 +4,12 @@ import { SidebarMenu } from "@ren/widgets/SidebarMenu";
 
 export function App() {
   return (
-    <>
+    <div className="flex flex-col h-screen ">
       <TopMenuBar />
-      <div>
-        <SidebarMenu/>
-        <Outlet/>
+      <div className="flex flex-row h-full ">
+        <SidebarMenu />
+        <Outlet />
       </div>
-    </>
+    </div>
   );
 }

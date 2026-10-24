@@ -9,8 +9,23 @@
         {
           path: ROUTES.OVERVIEW,
           element: <div>Overview</div>
+        },
+        {
+          path: ROUTES.TIMELINE,
+          element: <div>Timeline</div>
+        },
+        {
+          path: ROUTES.STATISTICS,
+          element: <div>Statistics</div>
+        },
+        {
+          path: ROUTES.ACTIVITIES,
+          element: <div>Activities</div>
+        },
+        {
+          path: ROUTES.SETTINGS,
+          element: <div>Settings</div>
         }
-
       ]
     }
   ])

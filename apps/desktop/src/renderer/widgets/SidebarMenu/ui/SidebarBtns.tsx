@@ -3,26 +3,26 @@ import type { Route } from "@ren/shared/model/routes.ts";
 
 export interface SidebarBtnProps {
   type: "btn";
+  label: string;
   Icon: Icon;
-  text: string;
   onClick: () => void
 }
 
 export interface SidebarNavProps {
   type: "nav";
+  label: string;
   Icon: Icon;
   path: Route;
-  label: string;
 }
 
 export type SideBarMenuItem = SidebarBtnProps | SidebarNavProps
 
-export function SideBarBtn({Icon, text, onClick}: SidebarBtnProps) {
+export function SidebarBtn({Icon, label, onClick}: SidebarBtnProps) {
   return (
-    <button className="inline-flex items-center gap-2" onClick={onClick}>
-      <Icon />
+    <button className="inline-flex items-center SidebarBtn" onClick={onClick}>
+      {Icon}
       <p className="text-[16px]">
-        {text}
+        {label}
       </p>
     </button>
   )
@@ -33,8 +33,8 @@ export function SidebarNavBtn({path, label, Icon}: SidebarNavProps) {
     <NavLink
       to={path}
       className={({ isActive }) => ` 
-      inline-flex items-center gap-2
-      ${isActive && "text-red-500" } 
+      inline-flex items-center SidebarBtn
+      ${isActive && "bg-gray-800" } 
       `}
     >
       {Icon}

@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+:root {
+  --bg-linear-main: linear-gradient(135deg, #000000 0%, #202020 100%)
+}
+
 @theme {
 
 }
@@ -12,6 +16,12 @@
     all: unset;
     box-sizing: border-box;
     cursor: pointer;
+  }
+}
+
+@layer components {
+  .SidebarBtn {
+    @apply px-[16px] py-[8px] gap-[20px] font-bold text-[16px] w-full rounded-[8px];
   }
 }
 
