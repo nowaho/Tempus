@@ -8,7 +8,7 @@
       children: [
         {
           path: ROUTES.OVERVIEW,
-          element: <div>Overview</div>
+          lazy: () => import("@ren/pages/Overview/Overview.page")
         },
         {
           path: ROUTES.TIMELINE,
