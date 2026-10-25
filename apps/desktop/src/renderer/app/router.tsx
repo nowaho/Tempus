@@ -25,6 +25,10 @@
         {
           path: ROUTES.SETTINGS,
           element: <div>Settings</div>
+        },
+        {
+          path: "*",
+          lazy: () => import("@ren/pages/NotFound/NotFound.page")
         }
       ]
     }
