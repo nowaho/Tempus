@@ -12,8 +12,13 @@ const MenuListData =  [
     max: 100
   },
   {
-    label: "Programing",
-    value: 75,
+    label: "Design",
+    value: 25,
+    max: 100
+  },
+  {
+    label: "Relax",
+    value: 100,
     max: 100
   },
 ]

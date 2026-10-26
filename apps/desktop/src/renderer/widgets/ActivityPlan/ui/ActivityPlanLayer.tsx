@@ -1,7 +1,7 @@
 
 export function ActivityPlanLayer({children}: {children: React.ReactNode}) {
   return (
-    <div className="w-[450px] flex flex-col gap-[25px] p-10 c-border-t c-border-r">
+    <div className="w-full max-w-lg  h-fit flex flex-col gap-[25px] p-[30px] c-border-t c-border-r ">
       {children}
     </div>
   )

@@ -1,10 +1,12 @@
  import {ActivityPlan} from "@ren/widgets/ActivityPlan";
+ import { WeeklyResult } from "@ren/widgets/WeeklyResult";
 
 function OverviewPage() {
   return (
-    <div>
+    <main className="flex flex-row w-full">
       <ActivityPlan/>
-    </div>
+      <WeeklyResult/>
+    </main>
   )
 }
 

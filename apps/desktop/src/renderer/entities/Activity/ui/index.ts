@@ -1,1 +1,1 @@
-export {ActivityProgressBar} from "./ActivityProgressBar.tsx"
+export {ActivityProgressBar, type ActivityProgressBarProps } from "./ActivityProgressBar.tsx"

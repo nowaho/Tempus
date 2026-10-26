@@ -29,6 +29,9 @@
   .SidebarBtn {
     @apply px-[16px] py-[8px] gap-[20px] font-bold text-[16px] w-full rounded-[8px];
   }
+  .boardsTitle {
+    @apply text-2xl font-bold ;
+  }
 }
 /*box-shadow: inset 10px -10px 10px var(--custom-black-900);*/
 @utility glass-effect {

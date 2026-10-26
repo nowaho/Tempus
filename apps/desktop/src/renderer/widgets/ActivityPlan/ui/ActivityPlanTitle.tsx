@@ -1,6 +1,6 @@
 
 export function ActivityPlanTitle({text}: {text: string}) {
   return (
-    <p className="text-2xl font-bold"> {text} </p>
+    <p className="boardsTitle"> {text} </p>
   )
 }

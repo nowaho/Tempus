@@ -6,7 +6,7 @@ interface ActivityPlanListProps {
 
 export function ActivityPlanList({ListItems}: ActivityPlanListProps) {
   return (
-    <ul className="flex flex-col gap-3">
+    <ul className="flex flex-col gap-[20px]">
       {ListItems.map((item, index) => (
         <li key={index}>
           <ActivityProgressBar max={item.max} value={item.value} label={item.label} />
