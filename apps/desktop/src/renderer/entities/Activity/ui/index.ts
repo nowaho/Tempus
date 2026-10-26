@@ -1,1 +1,1 @@
-export * from "./Activity"
+export {ActivityProgressBar} from "./ActivityProgressBar.tsx"

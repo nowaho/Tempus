@@ -1,4 +1,3 @@
-
 export function SidebarLogoImg({ props }: { props: Image }) {
-  return <img {...props} />;
+  return <img {...props}  alt={props.alt}/>;
 }

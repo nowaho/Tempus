@@ -1,9 +1,8 @@
- import {ActivityPlan} from "@ren/widgets/ActivityPlan/index";
+ import {ActivityPlan} from "@ren/widgets/ActivityPlan";
 
 function OverviewPage() {
   return (
     <div>
-      <h1>Overview</h1>
       <ActivityPlan/>
     </div>
   )

@@ -3,10 +3,10 @@
 :root {
   --bg-linear-main: linear-gradient(160deg, #000000 0%, #202020 100%);
   --custom-black-900: #000000;
+  --custom-gray-400:#7E7E7E;
   --custom-gray-600: #303030;
   --custom-gray-700: #282828;
-  --custom-gray-800:#1F1F1F;
-  --custom-gray-400:#7E7E7E;
+  --custom-gray-800: #1F1F1F;
 }
 
 @theme {
@@ -33,7 +33,19 @@
 /*box-shadow: inset 10px -10px 10px var(--custom-black-900);*/
 @utility glass-effect {
   @apply backdrop-blur-[20px] border border-[var(--custom-gray-600)] shadow-[inset_10px_-10px_40px_var(--custom-black-900)]/20;
+}
 
+@utility c-border-t {
+  border-top: 1px solid var(--custom-gray-600);
+}
+@utility c-border-l {
+  border-left: 1px solid var(--custom-gray-600);
+}
+@utility c-border-b {
+  border-bottom: 1px solid var(--custom-gray-600);
+}
+@utility c-border-r {
+  border-right: 1px solid var(--custom-gray-600);
 }
 
 @utility app-drag {
