@@ -6,3 +6,6 @@ export {default as SettingsIcon} from './icons/Settings.svg?react'
 
 export {default as LightningIcon} from './icons/Lightning.svg?react'
 export {default as PlusIcon} from './icons/PlusIcon.svg?react'
+
+export {default as CurrentTimeIcon} from './icons/CurrentTime.svg?react'
+export {default as FireIcon} from './icons/Fire.svg?react'

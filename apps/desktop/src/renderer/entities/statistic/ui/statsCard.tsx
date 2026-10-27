@@ -5,13 +5,14 @@ export type StatsCardProps = {
   className?: string
 }
 
-export function StatsCard({icon, title, contain}: StatsCardProps) {
+export function StatsCard({icon, title, contain, className}: StatsCardProps) {
   return (
-    <article className="flex flex-row gap-[22px]">
+    <article className={`flex flex-row gap-[22px] items-center ${className} p-[30px]`}>
       {icon}
-      <div className="flex flex-col gao-[12px]">
-        {title}
-        {contain}
+      <div className="flex flex-col gao-[12px] ">
+        <p className="text-[var(--custom-gray-400)] text-[16px]">{title} </p>
+        <p className=" text-[33px] font-bold">{contain} </p>
       </div>
-    </article>);
+    </article>
+  );
 }

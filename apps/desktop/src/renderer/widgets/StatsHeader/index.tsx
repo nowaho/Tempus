@@ -1,15 +1,40 @@
 import { StatsCard } from "@ren/entities/statistic/ui";
+import { CurrentTimeIcon, FireIcon } from "@ren/assets";
+
+const cards = [
+  {
+    icon: <CurrentTimeIcon />,
+    title: "Time today",
+    contain: "3h 25m",
+    className: "c-border-r",
+  },
+  {
+    icon: <FireIcon/>,
+    title: "Streak",
+    contain: "4",
+    className: "c-border-r",
+  },
+  {
+    title: "Focus now",
+    contain: "Programming",
+    className: "",
+  }
+]
 
 export function StatsHeader() {
   return(
-    <div className="grid grid-rows-3 ">
-      <StatsCard
-        icon={""}
-        title={<p> 341234 </p>}
-        contain={<p> 341234 </p>}
-        className={""}
-      />
-    </div>
+      <ul className={"grid grid-cols-3"}>
+        {cards.map((item, index) => (
+          <li key={index} >
+            <StatsCard
+              icon={item.icon}
+              title={item.title}
+              contain={item.contain}
+              className={item.className}
+            />
+          </li>
+        ))}
+      </ul>
   )
 
 }
