@@ -1,12 +1,16 @@
 import { WeeklyChartJs } from "@ren/shared/ui/WeeklyChart";
+import { BestActive, WeeklyAverage, WeeklyResultLayer, WeeklyResultStatsLayer, WeeklyResultTitle } from "./ui";
 
 const LABELS = ["M", "T", "W", "T", "F", "S", "S"];
 const HOURS = [2, 5.8, 3.1, 1.9, 3.9, 3.1, 4.9];
 
 export function WeeklyResult() {
-  return <div className="w-fit flex flex-col gap-[25px] p-[30px] c-border-t">
-    <p className="boardsTitle">Weekly statistic </p>
+  return <WeeklyResultLayer>
+    <WeeklyResultTitle text={"Weekly statistic"}/>
     <WeeklyChartJs labels={LABELS} hours={HOURS}/>
-
-  </div>;
+    <WeeklyResultStatsLayer>
+      <WeeklyAverage time={"2h 30min"} />
+      <BestActive date={"Sun 16 October"} hours={"2h 30min"}/>
+    </WeeklyResultStatsLayer>
+  </WeeklyResultLayer>;
 }

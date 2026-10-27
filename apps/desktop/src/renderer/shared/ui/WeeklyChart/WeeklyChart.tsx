@@ -35,7 +35,7 @@ export function WeeklyChartJs({labels = LABELS, hours =HOURS, barColor =BAR, bar
           data: hours,
           backgroundColor: hours.map((_, i) => (i === active ? barColor  : barHoverColor)),
           borderRadius: 2,
-          maxBarThickness: 40,
+          maxBarThickness: 50,
         },
       ],
     }),
@@ -88,8 +88,8 @@ export function WeeklyChartJs({labels = LABELS, hours =HOURS, barColor =BAR, bar
   );
 
   return (
-    <div className="w-full max-w-[500px] rounded-xl p-4">
-      <div className="h-48">
+    <div className="w-full max-w-[700px] rounded-xl p-4">
+      <div className="h-[205px]">
         <Bar data={data} options={options} />
       </div>
     </div>
