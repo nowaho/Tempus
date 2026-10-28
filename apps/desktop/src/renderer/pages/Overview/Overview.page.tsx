@@ -5,10 +5,10 @@
 
 function OverviewPage() {
   return (
-    <main className="flex flex-col w-full overflow-hidden">
+    <main className="flex flex-col w-[1200px]">
       <StatsHeader />
       <RecentSession/>
-      <div className="w-full flex flex-row">
+      <div className="w-full flex flex-row w-[1200px]">
         <ActivityPlan/>
         <WeeklyResult/>
       </div>

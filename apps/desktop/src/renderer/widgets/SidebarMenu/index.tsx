@@ -41,7 +41,7 @@ export function SidebarMenu() {
         <MenuList {...ListMenu[1]} />
         <MenuList {...ListMenu[2]} className="mt-auto
         *:first:border-b
-        *:first:border-gray-700
+        *:first:border-[var(--custom-gray-400)]
         *:first:pb-2"/>
       </SidebarNavigationLayer>
     </SidebarMenuLayer>

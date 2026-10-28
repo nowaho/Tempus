@@ -23,9 +23,9 @@ const cards = [
 
 export function StatsHeader() {
   return(
-      <ul className={"grid grid-cols-3"}>
+      <ul className={"grid grid-cols-3 w-full "}>
         {cards.map((item, index) => (
-          <li key={index} >
+          <li key={index} className="w-fit">
             <StatsCard
               icon={item.icon}
               title={item.title}
