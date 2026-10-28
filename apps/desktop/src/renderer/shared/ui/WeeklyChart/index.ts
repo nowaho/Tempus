@@ -1,1 +1,0 @@
-export {WeeklyChartJs} from './WeeklyChart'
