@@ -26,7 +26,7 @@ const MenuListData =  [
 export function ActivityPlan() {
   return (
     <ActivityPlanLayer>
-      <ActivityPlanTitle text="Activity Plan"/>
+      <ActivityPlanTitle text="Activity Stats"/>
       <ActivityPlanList ListItems={MenuListData}/>
     </ActivityPlanLayer>
   )

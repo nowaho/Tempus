@@ -4,7 +4,7 @@ export function WeeklyResultStatsLayer({children}: {children: React.ReactNode}) 
   </div>;
 }
 export function WeeklyResultLayer({children}: {children: React.ReactNode}) {
-  return <div className="w-full flex flex-col w-min-[400px] gap-[10px] p-[30px] c-border-t">
+  return <div className="w-full flex flex-col min-w-[400px] gap-[10px] p-[30px] c-border-t">
     {children}
   </div>;
 }

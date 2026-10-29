@@ -20,7 +20,7 @@ export function ProgressBar({ value, max, label = "Progress", className = "",col
     >
       <div className="h-4 rounded-full bg-neutral-800">
         <div
-          className={`h-full rounded-full transition-all duration-500 + ${color}`}
+          className={`h-full rounded-full transition-all duration-500 ${color}`}
           style={{ width: `${percent}%` }}
         />
       </div>
