@@ -5,8 +5,13 @@ import { router } from "@ren/app/router";
 
 import "./index.css";
 
+import { Provider } from "react-redux";
+import {store} from "@ren/app/store.ts";
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <RouterProvider router={router}/>
+    <Provider store={store}>
+      <RouterProvider router={router}/>
+    </Provider>
   </StrictMode>,
 );
