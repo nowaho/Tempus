@@ -1,15 +1,15 @@
 import { StatsCard } from "@ren/entities/statistic/ui";
-import { CurrentTimeIcon, FireIcon } from "@ren/assets";
+import { Icon } from "@ren/shared/ui/Icon";
 
 const cards = [
   {
-    icon: <CurrentTimeIcon />,
+    icon: <Icon name="CurrentTime" />,
     title: "Time today",
     contain: "3h 25m",
     className: "c-border-r",
   },
   {
-    icon: <FireIcon/>,
+    icon: <Icon name="fire"/>,
     title: "Streak",
     contain: "4",
     className: "c-border-r",

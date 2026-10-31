@@ -4,7 +4,7 @@ import {
   MenuTitle,
   ListControls,
 } from "./ui";
-import desktopIcon from "@ren/assets/desktopIcon.png?url";
+import desktopIcon from "/desktopIcon.png?url"
 import { useWindowState } from "@ren/shared/hooks/useWindowState";
 
 const controls: MenuBtnProps[] = [
