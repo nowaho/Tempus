@@ -1,4 +1,4 @@
-import { ProgressBar, type ProgressBarProps } from "@ren/shared/ui/progressBar";
+import { ProgressBar, type ProgressBarProps } from "@ren/shared/ui/self/ProgressBar";
 
 export type ActivityProgressBarProps = ProgressBarProps
 

@@ -1,26 +1,28 @@
 import { NavLink } from "react-router-dom";
 import type { Route } from "@ren/shared/model/routes.ts";
+import type { IconName } from "@ren/shared/model/icons";
+import { Icon } from "@ren/shared/ui/self/Icon";
 
 export interface SidebarBtnProps {
   type: "btn";
   label: string;
-  Icon: Icon;
+  iconName: IconName;
   onClick: () => void
 }
 
 export interface SidebarNavProps {
   type: "nav";
   label: string;
-  Icon: Icon;
+  iconName: IconName;
   path: Route;
 }
 
 export type SideBarMenuItem = SidebarBtnProps | SidebarNavProps
 
-export function SidebarBtn({Icon, label, onClick}: SidebarBtnProps) {
+export function SidebarBtn({iconName, label, onClick}: SidebarBtnProps) {
   return (
     <button className="inline-flex items-center SidebarBtn" onClick={onClick}>
-      {Icon}
+      <Icon name={iconName} />
       <p className="text-[16px]">
         {label}
       </p>
@@ -28,7 +30,7 @@ export function SidebarBtn({Icon, label, onClick}: SidebarBtnProps) {
   )
 }
 
-export function SidebarNavBtn({path, label, Icon}: SidebarNavProps) {
+export function SidebarNavBtn({path, label, iconName}: SidebarNavProps) {
   return (
     <NavLink
       to={path}
@@ -37,7 +39,7 @@ export function SidebarNavBtn({path, label, Icon}: SidebarNavProps) {
       ${isActive && "bg-[var(--custom-gray-800)]" } 
       `}
     >
-      {Icon}
+      <Icon name={iconName} />
       {label}
     </NavLink>
   );

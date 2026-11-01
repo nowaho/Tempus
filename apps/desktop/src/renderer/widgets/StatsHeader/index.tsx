@@ -1,15 +1,14 @@
-import { StatsCard } from "@ren/entities/statistic/ui";
-import { Icon } from "@ren/shared/ui/Icon";
+import { StatsCard, type StatsCardProps } from "@ren/entities/statistic/ui";
 
-const cards = [
+const cards: StatsCardProps[] = [
   {
-    icon: <Icon name="CurrentTime" />,
+    icon: "CurrentTime",
     title: "Time today",
     contain: "3h 25m",
     className: "c-border-r",
   },
   {
-    icon: <Icon name="fire"/>,
+    icon: "fire",
     title: "Streak",
     contain: "4",
     className: "c-border-r",

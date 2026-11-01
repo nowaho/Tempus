@@ -1,5 +1,5 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit'
-import { focusSessionSlice } from '@ren/features/focusSession/FocusSlice'
+import focusSessionSlice from '@ren/features/focusTimer/FocusSlice'
 
 export const rootReducer = combineReducers({
   focusSession: focusSessionSlice

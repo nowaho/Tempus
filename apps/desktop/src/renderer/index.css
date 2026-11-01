@@ -1,6 +1,54 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
 
 :root {
+  color-scheme: dark;
+  --radius: 0.625rem;
+  --background: #1f1f1f;
+  --foreground: #fafafa;
+  --card: #282828;
+  --card-foreground: #fafafa;
+  --popover: #282828;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #171717;
+  --secondary: #303030;
+  --secondary-foreground: #fafafa;
+  --muted: #303030;
+  --muted-foreground: #a3a3a3;
+  --accent: #303030;
+  --accent-foreground: #fafafa;
+  --destructive: #f87171;
+  --border: #404040;
+  --input: #404040;
+  --ring: #a3a3a3;
   --bg-linear-main: linear-gradient(160deg, #000000 0%, #202020 100%);
   --custom-black-900: #000000;
   --custom-gray-400:#7E7E7E;
@@ -16,7 +64,11 @@
 @layer base {
 
   * {
-    color: white;
+    border-color: var(--border);
+    outline-color: var(--ring);
+  }
+  body {
+    color: var(--foreground);
   }
   button {
     all: unset;

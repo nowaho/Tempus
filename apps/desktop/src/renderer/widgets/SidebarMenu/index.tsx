@@ -5,23 +5,22 @@ import {
   MenuList,
   type MenuListProps
 } from "./ui"
-import { Icon } from "@ren/shared/ui/Icon"
 import logo from '/Logo.png'
 
 const ListMenu: MenuListProps[] = [
   {title:"Main", MenuItemList: [
-      {type: "nav", path: "/", label: "Overview" , Icon: <Icon name="Overview" />},
-      {type: "nav", path: "/timeline", label: "Timeline", Icon: <Icon name="Timeline" />},
-      {type: "nav", path: "/statistics", label: "Statistics", Icon: <Icon name="Statistic" />},
-      {type: "nav", path: "/activities", label: "Activities", Icon: <Icon name="Activities" />},
+      {type: "nav", path: "/", label: "Overview" , iconName: "Overview"},
+      {type: "nav", path: "/timeline", label: "Timeline", iconName: "Timeline"},
+      {type: "nav", path: "/statistics", label: "Statistics", iconName: "Statistic"},
+      {type: "nav", path: "/activities", label: "Activities", iconName: "Activities"},
     ]
   },
   {title: "Tools", MenuItemList: [
-      {type: "btn", label: "Start mow", onClick: () => {}, Icon: <Icon name="Lightning" />},
-      {type: "btn", label: "Create record", onClick: () => {}, Icon: <Icon name="PlusIcon" />}
+      {type: "btn", label: "Start mow", onClick: () => {}, iconName: "Lightning"},
+      {type: "btn", label: "Create record", onClick: () => {}, iconName: "PlusIcon"}
     ]},
   {title:"More", MenuItemList: [
-    {type: "nav", path: "/settings", label: "Settings", Icon: <Icon name="Settings" />},
+    {type: "nav", path: "/settings", label: "Settings", iconName: "Settings"},
   ]}
 ]
 
