@@ -13,13 +13,14 @@ export function useFocusWidget() {
   const dispatch = useAppDispatch()
   const currentSession = useAppSelector(selectCurrentSession)
   const isRunning = !!currentSession && !currentSession.endedAt
-  const [now, setNow] = useState(Date.now())
+  const [now, setNow] = useState(() => Date.now())
 
   useEffect(() => {
     if (!isRunning) return
+    setNow(Date.now())
     const id = setInterval(() => setNow(Date.now()), 1000)
     return () => clearInterval(id)
-  }, [isRunning])
+  }, [isRunning, currentSession?.id])
 
 
   const seconds = currentSession
@@ -36,12 +37,24 @@ export function useFocusWidget() {
   const isPaused = !!currentSession?.pausedAt
 
   const toggleSession = useCallback(() => {
-    dispatch(toggleSessionAction())
+    const timestamp = Date.now()
+    dispatch(toggleSessionAction(timestamp))
+    setNow(timestamp)
   }, [dispatch])
 
   const endSession = useCallback(() => {
     dispatch(endSessionAction())
   }, [dispatch])
 
-  return { toggleSession, endSession, isRunning, isPaused, seconds, ActivityItem }
+  // Store durations in milliseconds; convert the total to seconds for formatTime.
+  const PausedDuration = currentSession
+    ? Math.floor(
+      (currentSession.pausedDuration +
+        (currentSession.pausedAt
+          ? Math.max(0, now - currentSession.pausedAt.getTime())
+          : 0)) / 1000
+    )
+    : 0
+
+  return { toggleSession, endSession, isRunning, isPaused, seconds,PausedDuration, ActivityItem }
 }

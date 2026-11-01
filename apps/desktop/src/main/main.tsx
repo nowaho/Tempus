@@ -15,12 +15,14 @@ const createWindow = () => {
     width: 800,
     height: 600,
     backgroundColor: "#000",
+    show: false,
     frame: false,
     webPreferences: {
       preload: getPreloadPath(),
     },
   });
-
+  win.maximize()
+  win.show()
   if (isDev()) {
     win.loadURL("http://localhost:5123");
   } else {

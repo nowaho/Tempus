@@ -6,7 +6,7 @@ import {
 import { FocusWidgetLayers } from "./focusWidgetLayers";
 
 export function FocusWidget() {
-  const {toggleSession, endSession, isRunning, isPaused, seconds, ActivityItem} = useFocusWidget()
+  const {toggleSession, endSession, isRunning, isPaused, seconds, PausedDuration, ActivityItem} = useFocusWidget()
 
   return (
     <FocusWidgetLayers>
@@ -19,6 +19,7 @@ export function FocusWidget() {
         onPause={toggleSession}
         onResume={toggleSession}
         onStop={endSession}
+        pausedDuration={PausedDuration}
       />
       {!isRunning && <FocusSessionForm />}
     </FocusWidgetLayers>

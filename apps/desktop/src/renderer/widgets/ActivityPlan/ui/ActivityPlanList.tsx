@@ -9,7 +9,7 @@ export function ActivityPlanList({ListItems}: ActivityPlanListProps) {
     <ul className="flex flex-col gap-[20px]">
       {ListItems.map((item, index) => (
         <li key={index}>
-          <ActivityProgressBar max={item.max} value={item.value} label={item.label} />
+          <ActivityProgressBar max={item.max} value={item.value} label={item.label} color={item.color} />
         </li>
       ))}
     </ul>

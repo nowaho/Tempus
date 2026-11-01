@@ -7,7 +7,7 @@ export interface FocusSession {
   id: string
   activity: Activity | null
   description: string | undefined
-  pausedDuration: number
+  pausedDuration: number // Accumulated completed pauses, in milliseconds.
   startedAt: Date
   pausedAt: Date | null
   endedAt: Date | null
@@ -38,17 +38,20 @@ export const focusSessionSlice = createSlice({
       }
       state.selectedSessionId = null
     },
-    toggleSession: (state) => {
+    toggleSession: {
+      prepare: (now: number = Date.now()) => ({ payload: now }),
+      reducer: (state, action: PayloadAction<number>) => {
       const session = state.sessions.find(s => s.id === state.selectedSessionId)
       if (!session) return
 
       if (session.pausedAt) {
-        const pauseDuration = Date.now() - session.pausedAt.getTime()
+        const pauseDuration = Math.max(0, action.payload - session.pausedAt.getTime())
         session.pausedDuration += pauseDuration
         session.pausedAt = null
       } else {
-        session.pausedAt = new Date()
+        session.pausedAt = new Date(action.payload)
       }
+      },
     },
     setSessions: (state, action: PayloadAction<FocusSession[]>) => {
       state.sessions = action.payload;
