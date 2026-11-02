@@ -20,7 +20,7 @@
         },
         {
           path: ROUTES.ACTIVITIES,
-          element: <div>Activities</div>
+          lazy: () => import("@ren/pages/ActivityPage/Activity.page")
         },
         {
           path: ROUTES.SETTINGS,
