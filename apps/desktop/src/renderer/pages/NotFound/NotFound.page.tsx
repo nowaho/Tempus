@@ -1,6 +1,6 @@
 export function NotFoundPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-neutral-950 px-4 text-center">
+    <main className="flex min-h-screen w-full flex-col items-center justify-center px-4 text-center">
       <h1 className="text-[8rem] font-extrabold leading-none tracking-tight text-green-500 sm:text-[12rem] lg:text-[16rem]">
         404
       </h1>

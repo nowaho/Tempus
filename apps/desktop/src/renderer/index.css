@@ -114,6 +114,15 @@
   .boardsTitle {
     @apply text-2xl font-bold ;
   }
+  .TimerControls {
+    @apply  inline-flex items-center
+    justify-center gap-2 rounded-xl
+    border border-white/15 px-5 py-2.5
+    text-sm font-semibold transition-colors
+    hover:bg-white/10 focus-visible:outline-2
+    focus-visible:outline-offset-4 focus-visible:outline-white
+    disabled:cursor-not-allowed disabled:opacity-40;
+  }
 }
 /*box-shadow: inset 10px -10px 10px var(--custom-black-900);*/
 @utility glass-effect {

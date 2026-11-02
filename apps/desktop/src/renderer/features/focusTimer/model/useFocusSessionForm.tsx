@@ -5,14 +5,9 @@ import {
   type FormValues,
 } from "@ren/features/focusTimer/focusSessionForm.tsx";
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { Activity } from "@ren/entities/Activity/types.ts";
 import { startSession } from "@ren/features/focusTimer";
 
-const mockActivities: Activity[] = [
-  { id: '1', name: 'Programming', icon: 'Lightning', createdAt: '', updatedAt: '' },
-  { id: '2', name: 'Reading', icon: 'Activities', createdAt: '', updatedAt: '' },
-  { id: '3', name: 'Exercise', icon: 'fire', createdAt: '', updatedAt: '' },
-]
+import { mockActivities } from "@ren/entities/Activity/api/mocksActivity";
 
 export function useFocusSessionForm() {
   const dispatch = useAppDispatch()
@@ -31,7 +26,7 @@ export function useFocusSessionForm() {
       activity: selectedActivity,
       description: data.description || undefined,
       pausedDuration: 0,
-      startedAt: new Date(),
+      startedAt: Date.now(),
       pausedAt: null,
       endedAt: null,
     }))

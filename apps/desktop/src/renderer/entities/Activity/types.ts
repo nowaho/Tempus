@@ -4,6 +4,11 @@ export type Activity = {
    id: string
    name: string
    icon: IconName
-   createdAt: string
-   updatedAt: string
+   color?: string;
+   description?: string
+   plannedMinutes?: number
+   totalMinutes?: number
+   createdAt?: string
 }
+
+

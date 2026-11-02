@@ -7,7 +7,7 @@ import { useAppDispatch, useAppSelector } from "@ren/app/hooks.ts";
 import { useCallback, useEffect, useState } from "react";
 import type { Activity } from "@ren/entities/Activity/types.ts";
 
-const ActivityItem: Activity = { id: '0', name: 'Programming', icon: 'Lightning' , createdAt: '', updatedAt: '' }
+const ActivityItem: Activity = { id: '0', name: 'Programming', icon: 'Lightning' , createdAt: '' }
 
 export function useFocusWidget() {
   const dispatch = useAppDispatch()
@@ -27,8 +27,8 @@ export function useFocusWidget() {
     ? Math.max(
       0,
       Math.floor(
-        ((currentSession.pausedAt?.getTime() ?? now) -
-          currentSession.startedAt.getTime() -
+        ((currentSession.pausedAt ?? now) -
+          currentSession.startedAt -
           currentSession.pausedDuration) / 1000
       )
     )
@@ -51,7 +51,7 @@ export function useFocusWidget() {
     ? Math.floor(
       (currentSession.pausedDuration +
         (currentSession.pausedAt
-          ? Math.max(0, now - currentSession.pausedAt.getTime())
+          ? Math.max(0, now - currentSession.pausedAt)
           : 0)) / 1000
     )
     : 0
