@@ -1,13 +1,39 @@
 import { ActivityCard, mockActivities } from "@ren/entities/Activity";
+import { ActivityPageHeader } from "./ui";
+import { Button } from "@ren/shared/ui/self";
+import { useState } from "react";
+import { ActivityForm } from "@ren/features/ActivityForm/ActivityForm";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@ren/shared/ui/shadcn/dialog";
 
- function ActivityPage() {
+function ActivityPage() {
+  const [open, setOpen] = useState(false);
   return (
-    <div className="grid lg:grid-cols-3 w-full gap-4 sm:grid-cols-2 ">
-      {mockActivities.map((activity) => (
-        <ActivityCard {...activity}/>
-      ))}
-    </div>
-  )
+    <section className="flex w-full min-w-0 flex-col gap-6" aria-labelledby="activities-title">
+      <ActivityPageHeader
+        title="Activities"
+        subtitle="Plan your time and track your progress."
+        action={
+          <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild>
+              <Button version="white" kind="md">
+                + New activity
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="border-0 p-0">
+              <DialogTitle className="sr-only">Create activity</DialogTitle>
+              <DialogDescription className="sr-only">Set the name, icon, color and planned time for your activity.</DialogDescription>
+              <ActivityForm onSubmit={() => setOpen(false)} />
+            </DialogContent>
+          </Dialog>
+        }
+      />   
+      <div className="grid lg:grid-cols-3 w-full gap-4 sm:grid-cols-2">
+        {mockActivities.map((activity) => (
+          <ActivityCard key={activity.id} {...activity} />
+        ))}
+      </div>
+    </section>
+  );
 }
 
-export const Component = ActivityPage
+export const Component = ActivityPage;
