@@ -6,13 +6,14 @@ import {
   type MenuListProps
 } from "./ui"
 import logo from '/Logo.png'
+import { ROUTES } from '@ren/shared/model/routes'
 
 const ListMenu: MenuListProps[] = [
   {title:"Main", MenuItemList: [
-      {type: "nav", path: "/", label: "Overview" , iconName: "Overview"},
-      {type: "nav", path: "/timeline", label: "Timeline", iconName: "Timeline"},
-      {type: "nav", path: "/statistics", label: "Statistics", iconName: "Statistic"},
-      {type: "nav", path: "/activities", label: "Activities", iconName: "Activities"},
+      {type: "nav", path: ROUTES.OVERVIEW, label: "Overview" , iconName: "Overview"},
+      {type: "nav", path: ROUTES.SESSIONS, label: "Sessions", iconName: "Timeline"},
+      {type: "nav", path: ROUTES.STATISTICS, label: "Statistics", iconName: "Statistic"},
+      {type: "nav", path: ROUTES.ACTIVITIES, label: "Activities", iconName: "Activities"},
     ]
   },
   {title: "Tools", MenuItemList: [
@@ -20,7 +21,7 @@ const ListMenu: MenuListProps[] = [
       {type: "btn", label: "Create record", onClick: () => {}, iconName: "PlusIcon"}
     ]},
   {title:"More", MenuItemList: [
-    {type: "nav", path: "/settings", label: "Settings", iconName: "Settings"},
+    {type: "nav", path: ROUTES.SETTINGS, label: "Settings", iconName: "Settings"},
   ]}
 ]
 

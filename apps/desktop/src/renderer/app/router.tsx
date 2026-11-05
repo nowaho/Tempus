@@ -11,8 +11,8 @@
           lazy: () => import("@ren/pages/Overview/Overview.page")
         },
         {
-          path: ROUTES.TIMELINE,
-          element: <div>Timeline</div>
+          path: ROUTES.SESSIONS,
+          lazy: () => import("@ren/pages/Sessions/Sessions.page")
         },
         {
           path: ROUTES.STATISTICS,

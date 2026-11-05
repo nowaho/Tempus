@@ -1,7 +1,7 @@
 import { StatisticTable } from "@ren/entities/statistic/ui/StatisticTable.tsx";
 
 const data = {
-  headers: ["Emd Session", "Activities", "Time"],
+  headers: ["End Session", "Activities", "Time"],
   items: [
     ["16.10.2026", "Design", "40h"],
     ["16.10.2026", "Design", "40h"],

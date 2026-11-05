@@ -2,8 +2,8 @@ import "react-router-dom";
 
 export const ROUTES = {
   OVERVIEW: "/",
-  TIMELINE: "/timeline",
-  SESSION: "/timeline/:sessionId",
+  SESSIONS: "/sessions",
+  SESSION: "/sessions/:sessionId",
   STATISTICS: "/statistics",
   ACTIVITIES: "/activities",
   SETTINGS: "/settings",
