@@ -2,7 +2,7 @@ import { ActivityCard, mockActivities } from "@ren/entities/Activity";
 import { ActivityPageHeader } from "./ui";
 import { Button } from "@ren/shared/ui/self";
 import { useState } from "react";
-import { ActivityForm } from "@ren/features/ActivityForm/ActivityForm";
+import { ActivityForm } from "@ren/features/ActivityForm";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@ren/shared/ui/shadcn/dialog";
 
 function ActivityPage() {

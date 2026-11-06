@@ -1,0 +1,263 @@
+import type { ReactNode } from "react";
+import { ICONS } from "@ren/shared/model/icons";
+import { Icon } from "@ren/shared/ui/self/Icon";
+import { Textarea } from "@ren/shared/ui/shadcn/textarea";
+import { Input } from "@ren/shared/ui/shadcn/input";
+import { Label } from "@ren/shared/ui/shadcn/label";
+import { Button } from "@ren/shared/ui/shadcn/button";
+import { RadioGroup, RadioGroupItem } from "@ren/shared/ui/shadcn/radio-group";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@ren/shared/ui/shadcn/select";
+
+import { Controller } from "react-hook-form";
+import {
+  useActivityForm,
+  type ActivityFormProps,
+} from "../model/useActivityForm";
+import {
+  ActivityFormContext,
+  useActivityFormContext,
+} from "../model/useActivityFormContext";
+import type { FormValues } from "../model/activityFormSchema";
+
+const colors = [
+  { value: "#3B82F6", name: "Blue" },
+  { value: "#22C55E", name: "Green" },
+  { value: "#EF4444", name: "Red" },
+  { value: "#A855F7", name: "Purple" },
+  { value: "#EAB308", name: "Yellow" },
+  { value: "#EC4899", name: "Pink" },
+];
+
+const fieldClass =
+  "h-11 w-full rounded-xl border border-input bg-black/20 px-3 text-sm text-foreground outline-none transition focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 placeholder:text-muted-foreground aria-invalid:border-destructive";
+
+export function Root({
+  children,
+  onSubmit,
+}: ActivityFormProps & { children: ReactNode }) {
+  const context = useActivityForm({ onSubmit });
+  return (
+    <ActivityFormContext.Provider value={context}>
+      <form
+        onSubmit={context.handleSubmit}
+        noValidate
+        aria-labelledby={`${context.id}-title`}
+        className="w-full max-w-xl rounded-3xl border border-border bg-background p-6 text-foreground shadow-xl sm:p-8"
+      >
+        {children}
+      </form>
+    </ActivityFormContext.Provider>
+  );
+}
+
+export function Fields({ children }: { children: ReactNode }) {
+  const { isSubmitting } = useActivityFormContext();
+  return (
+    <fieldset
+      disabled={isSubmitting}
+      className="min-w-0 space-y-6 disabled:opacity-60"
+    >
+      {children}
+    </fieldset>
+  );
+}
+
+function FieldError({ name }: { name: keyof FormValues }) {
+  const { id, errors } = useActivityFormContext();
+  if (!errors[name]) return null;
+  return (
+    <p
+      id={`${id}-${name}-error`}
+      role="alert"
+      className="text-xs text-destructive"
+    >
+      {errors[name]?.message}
+    </p>
+  );
+}
+
+export function Header() {
+  const { id } = useActivityFormContext();
+  return (
+    <header className="mb-7 space-y-2">
+      <h2 id={`${id}-title`} className="text-2xl font-bold">
+        Create activity
+      </h2>
+      <p className="text-sm text-muted-foreground">
+        Make time for what matters. Give your activity a name and a goal.
+      </p>
+    </header>
+  );
+}
+
+export function Name() {
+  const { id, form, errors } = useActivityFormContext();
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={`${id}-name`} className="text-sm font-medium">
+        Activity name
+      </Label>
+      <Input
+        id={`${id}-name`}
+        placeholder="e.g. Programming"
+        className={fieldClass}
+        aria-invalid={!!errors.name}
+        aria-describedby={`${id}-name-error`}
+        {...form.register("name")}
+      />
+      <FieldError name="name" />
+    </div>
+  );
+}
+
+export function IconField() {
+  const { id, form, errors, isSubmitting } = useActivityFormContext();
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={`${id}-icon`} className="text-sm font-medium">
+        Icon
+      </Label>
+      <Controller
+        control={form.control}
+        name="icon"
+        render={({ field }) => (
+          <Select
+            value={field.value}
+            onValueChange={field.onChange}
+            disabled={isSubmitting}
+          >
+            <SelectTrigger
+              id={`${id}-icon`}
+              ref={field.ref}
+              onBlur={field.onBlur}
+              className={`${fieldClass} h-11!`}
+              aria-invalid={!!errors.icon}
+              aria-describedby={`${id}-icon-error`}
+            >
+              <SelectValue placeholder="Choose an icon" />
+            </SelectTrigger>
+            <SelectContent position="popper">
+              {(Object.keys(ICONS) as (keyof typeof ICONS)[]).map((icon) => (
+                <SelectItem key={icon} value={icon}>
+                  <Icon name={icon} width={18} />
+                  {icon}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
+      />
+      <FieldError name="icon" />
+    </div>
+  );
+}
+
+export function PlannedTime() {
+  const { id, form, errors } = useActivityFormContext();
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={`${id}-minutes`} className="text-sm font-medium">
+        Planned time <span className="text-muted-foreground">(minutes)</span>
+      </Label>
+      <Input
+        id={`${id}-minutes`}
+        type="number"
+        min={1}
+        step={1}
+        className={fieldClass}
+        aria-invalid={!!errors.plannedMinutes}
+        aria-describedby={`${id}-plannedMinutes-error`}
+        {...form.register("plannedMinutes", { valueAsNumber: true })}
+      />
+      <FieldError name="plannedMinutes" />
+    </div>
+  );
+}
+
+export function Color() {
+  const { id, form, errors, isSubmitting } = useActivityFormContext();
+  return (
+    <fieldset className="space-y-3">
+      <legend id={`${id}-color-label`} className="text-sm font-medium">
+        Activity color
+      </legend>
+      <Controller
+        control={form.control}
+        name="color"
+        render={({ field }) => (
+          <RadioGroup
+            name={field.name}
+            value={field.value}
+            onValueChange={field.onChange}
+            onBlur={field.onBlur}
+            disabled={isSubmitting}
+            aria-labelledby={`${id}-color-label`}
+            aria-invalid={!!errors.color}
+            aria-describedby={errors.color ? `${id}-color-error` : undefined}
+            className="flex flex-wrap gap-3"
+          >
+            {colors.map((color, index) => (
+              <RadioGroupItem
+                key={color.value}
+                ref={index === 0 ? field.ref : undefined}
+                value={color.value}
+                aria-label={color.name}
+                style={{ backgroundColor: color.value }}
+                className="size-9 border-4 border-background ring-2 ring-transparent data-[state=checked]:ring-foreground [&_svg]:hidden"
+              />
+            ))}
+          </RadioGroup>
+        )}
+      />
+      <FieldError name="color" />
+    </fieldset>
+  );
+}
+
+export function Description() {
+  const { id, form, errors } = useActivityFormContext();
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={`${id}-description`} className="text-sm font-medium">
+        Description
+      </Label>
+      <Textarea
+        id={`${id}-description`}
+        placeholder="What would you like to focus on?"
+        className="min-h-28 resize-y rounded-xl bg-black/20"
+        aria-invalid={!!errors.description}
+        aria-describedby={`${id}-description-error`}
+        {...form.register("description")}
+      />
+      <FieldError name="description" />
+    </div>
+  );
+}
+
+export function Actions() {
+  const { form, isSubmitting } = useActivityFormContext();
+  return (
+    <footer className="flex flex-wrap items-center justify-end gap-3 border-t border-border pt-5">
+      <Button
+        type="button"
+        variant="ghost"
+        onClick={() => form.reset()}
+        className="rounded-xl px-5 py-3 text-sm font-medium text-muted-foreground transition hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        Reset
+      </Button>
+      <Button
+        type="submit"
+        className="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait"
+      >
+        {isSubmitting ? "Creating…" : "Create activity"}
+      </Button>
+    </footer>
+  );
+}
