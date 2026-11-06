@@ -17,12 +17,12 @@ export function FocusSessionForm() {
     <div className="w-[300px] p-[20px] rounded-3xl border-[1px] border-[#333]">
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full">
         <ActivitySelectInput
-          className="flex flex-col w-full"
+          className="flex flex-col gap-1.5 w-full"
           form={form.control}
           ActivitiesList={activitiesList}
         />
         <SessionTextInput
-          className="flex flex-col w-full"
+          className="flex flex-col gap-1.5 w-full"
           {...form.register("description")}
         />
 

@@ -1,6 +1,6 @@
  import {ActivityPlan} from "@ren/widgets/ActivityPlan";
  import { WeeklyResult } from "@ren/widgets/WeeklyResult";
- import { StatsHeader } from "@ren/widgets/StatsHeader";
+ import { StatsHeader } from "./ui/StatsHeader";
  import { RecentSession } from "@ren/widgets/RecentSession";
  import { FocusWidget } from "@ren/widgets/FocusTimerWidget";
 

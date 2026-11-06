@@ -16,7 +16,7 @@
         },
         {
           path: ROUTES.STATISTICS,
-          element: <div>Statistics</div>
+          lazy: () => import("@ren/pages/Statistics/Statistics.page")
         },
         {
           path: ROUTES.ACTIVITIES,

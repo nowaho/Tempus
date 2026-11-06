@@ -1,22 +1,31 @@
-import { StatisticTable } from "@ren/entities/statistic/ui/StatisticTable.tsx";
+import { useAppSelector } from "@ren/app/hooks";
+import { mockSessions } from "@ren/entities/Session";
+import { StatisticTable } from "@ren/entities/statistic/ui/StatisticTable";
 
-const data = {
-  headers: ["End Session", "Activities", "Time"],
-  items: [
-    ["16.10.2026", "Design", "40h"],
-    ["16.10.2026", "Design", "40h"],
-    ["16.10.2026", "Design", "40h"],
-    ["16.10.2026", "Design", "40h"],
-    ["16.10.2026", "Design", "40h"],
-    ["16.10.2026", "Design", "40h"],
+export function RecentSession({
+  version = "short",
+}: {
+  version?: "long" | "short";
+}) {
+  const sessions = useAppSelector((state) => state.focusSession.sessions);
+  const sessionIds = new Set(sessions.map((session) => session.id));
+  const recentSessions = [
+    ...sessions,
+    ...mockSessions.filter((session) => !sessionIds.has(session.id)),
   ]
-}
+    .filter((session) => session.endedAt !== null)
+    .sort((a, b) => (b.endedAt ?? 0) - (a.endedAt ?? 0))
+    .slice(0, 6);
 
-export function RecentSession() {
-  return(
-    <div className=" min-w-[400px] h-[350px] flex flex-col items-center gap-[20px] p-[20px] c-border-t c-border-l ">
-      <p className="boardsTitle">Recent Sessions</p>
-      <StatisticTable headers={data.headers} items={data.items} />
-    </div>
-  )
+  return (
+    <section
+      className="flex h-[350px] min-w-0 flex-col gap-5 p-5 c-border-t c-border-l"
+      aria-label="Recent Sessions"
+    >
+      <h2 className="boardsTitle text-center">Recent Sessions</h2>
+      <div className="min-w-0 overflow-auto">
+        <StatisticTable sessions={recentSessions} version={version} />
+      </div>
+    </section>
+  );
 }

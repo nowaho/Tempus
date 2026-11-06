@@ -1,21 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit"
 import type { PayloadAction } from '@reduxjs/toolkit'
 import type { RootState } from "@ren/app/store";
-import type { Activity } from "@ren/entities/Activity/types.ts";
-
-export interface FocusSession {
-  id: string
-  activity: Activity | null
-  description: string | undefined
-  pausedDuration: number
-  startedAt: number
-  pausedAt: number | null
-  endedAt: number | null
-}
+import type { Session } from "@ren/entities/Session";
 
 export interface FocusSessionState {
-  selectedSessionId: string | null
-  sessions: FocusSession[]
+  selectedSessionId: Session["id"] | null
+  sessions: Session[]
 }
 
 const initialState: FocusSessionState = {
@@ -27,7 +17,7 @@ export const focusSessionSlice = createSlice({
   name: "Focus",
   initialState,
   reducers: {
-    startSession: (state, action: PayloadAction<FocusSession>) => {
+    startSession: (state, action: PayloadAction<Session>) => {
       state.sessions.push(action.payload)
       state.selectedSessionId = action.payload.id
     },
@@ -53,11 +43,11 @@ export const focusSessionSlice = createSlice({
       }
       },
     },
-    setSessions: (state, action: PayloadAction<FocusSession[]>) => {
+    setSessions: (state, action: PayloadAction<Session[]>) => {
       state.sessions = action.payload;
     },
 
-    selectSession: (state, action: PayloadAction<string>) => {
+    selectSession: (state, action: PayloadAction<Session["id"]>) => {
       state.selectedSessionId = action.payload;
     },
   }
@@ -65,9 +55,9 @@ export const focusSessionSlice = createSlice({
 
 export const { setSessions, selectSession, startSession, endSession, toggleSession } = focusSessionSlice.actions
 
-export const selectCurrentSession = (state: RootState): FocusSession | null => {
+export const selectCurrentSession = (state: RootState): Session | null => {
   const { sessions, selectedSessionId } = state.focusSession
-  return sessions.find((s: FocusSession) => s.id === selectedSessionId) ?? null
+  return sessions.find(s => s.id === selectedSessionId) ?? null
 }
 
 

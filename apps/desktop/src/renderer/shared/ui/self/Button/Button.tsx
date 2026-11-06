@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes } from "react";
+import { twMerge } from "tailwind-merge";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   onClick?: () => void
@@ -7,7 +8,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   version?: "black" | "white"
 }
 
-export function Button({ onClick, children, kind = "sm", version = "black", ...props}: ButtonProps) {
+export function Button({ onClick, children, className, kind = "sm", version = "black", ...props}: ButtonProps) {
   const versionStyle = version == "white"
     ? `WhiteBtn
     ${kind == "sm" && 'px-[26px] py-[7px] text-[16px]'}
@@ -19,8 +20,8 @@ export function Button({ onClick, children, kind = "sm", version = "black", ...p
     ${kind == "lg" && 'px-[26px] py-[7px] text-[16px]'}`
   return <button
     {...props}
-    className={` ${versionStyle}
-     flex flex-row items-center  justify-center w-fit rounded-2xl`}
+    className={twMerge(`${versionStyle}
+     flex flex-row items-center justify-center w-fit rounded-2xl`, className)}
     onClick={onClick}>
     {children}
   </button>
