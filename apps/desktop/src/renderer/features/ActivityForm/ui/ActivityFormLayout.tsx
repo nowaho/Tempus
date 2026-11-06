@@ -254,6 +254,7 @@ export function Actions() {
       </Button>
       <Button
         type="submit"
+        variant="white"
         className="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait"
       >
         {isSubmitting ? "Creating…" : "Create activity"}

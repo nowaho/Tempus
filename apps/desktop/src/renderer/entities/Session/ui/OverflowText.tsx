@@ -1,3 +1,4 @@
+import { Button } from "@ren/shared/ui/shadcn/button";
 import { useRef, useState, type ReactNode } from "react";
 import { Tooltip } from "radix-ui";
 
@@ -18,7 +19,9 @@ export function OverflowText({
   return (
     <Tooltip.Root>
       <Tooltip.Trigger asChild>
-        <button
+        <Button
+          variant="unstyled"
+          size="none"
           type="button"
           aria-label={text}
           onMouseEnter={measure}
@@ -28,7 +31,7 @@ export function OverflowText({
           <span ref={label} className="block truncate">
             {children ?? text}
           </span>
-        </button>
+        </Button>
       </Tooltip.Trigger>
       {overflowing && (
         <Tooltip.Portal>

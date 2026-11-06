@@ -1,1 +1,1 @@
-export * from './FocusWidget'
+export * from "./FocusWidget";

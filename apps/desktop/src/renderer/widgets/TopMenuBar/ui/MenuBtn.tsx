@@ -1,13 +1,16 @@
+import { Button } from "@ren/shared/ui/shadcn/button";
 export interface MenuBtnProps {
   onClick: () => void;
   children: React.ReactNode;
   role: "minimize" | "toggleMaximize" | "close";
-  label: string
+  label: string;
 }
 
 export function MenuBtn({ onClick, children, role, label }: MenuBtnProps) {
   return (
-    <button
+    <Button
+      variant="unstyled"
+      size="none"
       onClick={onClick}
       aria-label={label}
       className={`px-3 py-2 app-nodrag
@@ -17,6 +20,6 @@ export function MenuBtn({ onClick, children, role, label }: MenuBtnProps) {
        `}
     >
       {children}
-    </button>
+    </Button>
   );
 }

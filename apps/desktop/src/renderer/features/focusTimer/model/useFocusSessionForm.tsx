@@ -10,28 +10,32 @@ import { startSession } from "@ren/features/focusTimer";
 import { mockActivities } from "@ren/entities/Activity/api/mocksActivity";
 
 export function useFocusSessionForm() {
-  const dispatch = useAppDispatch()
+  const dispatch = useAppDispatch();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(FocusSessionFormSchema),
     defaultValues: { activityId: "", description: "" },
-  })
+  });
 
   const handleSubmit = form.handleSubmit((data) => {
-    const selectedActivity = mockActivities.find(activity => activity.id === data.activityId)
-    if (!selectedActivity) return
+    const selectedActivity = mockActivities.find(
+      (activity) => activity.id === data.activityId,
+    );
+    if (!selectedActivity) return;
 
-    dispatch(startSession({
-      id: crypto.randomUUID(),
-      activity: selectedActivity,
-      description: data.description || undefined,
-      pausedDuration: 0,
-      startedAt: Date.now(),
-      pausedAt: null,
-      endedAt: null,
-    }))
-    form.reset()
-  })
+    dispatch(
+      startSession({
+        id: crypto.randomUUID(),
+        activity: selectedActivity,
+        description: data.description || undefined,
+        pausedDuration: 0,
+        startedAt: Date.now(),
+        pausedAt: null,
+        endedAt: null,
+      }),
+    );
+    form.reset();
+  });
 
-  return { form, handleSubmit, activitiesList: mockActivities }
+  return { form, handleSubmit, activitiesList: mockActivities };
 }

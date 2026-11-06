@@ -1,6 +1,7 @@
 import { useAppSelector } from "@ren/app/hooks";
 import { mockSessions } from "@ren/entities/Session";
 import { SessionTable } from "@ren/entities/Session";
+import { selectCurrentSession } from "@ren/features/focusTimer/FocusSlice";
 
 export function RecentSession({
   className = "",
@@ -10,14 +11,19 @@ export function RecentSession({
   version?: "long" | "short";
 }) {
   const sessions = useAppSelector((state) => state.focusSession.sessions);
+  const selectedSession = useAppSelector(selectCurrentSession);
+  const currentSession = selectedSession?.endedAt === null ? selectedSession : null;
   const sessionIds = new Set(sessions.map((session) => session.id));
-  const recentSessions = [
+  const completedSessions = [
     ...sessions,
     ...mockSessions.filter((session) => !sessionIds.has(session.id)),
   ]
     .filter((session) => session.endedAt !== null)
     .sort((a, b) => (b.endedAt ?? 0) - (a.endedAt ?? 0))
-    .slice(0, 6);
+    .slice(0, currentSession ? 5 : 6);
+  const recentSessions = currentSession
+    ? [currentSession, ...completedSessions]
+    : completedSessions;
 
   return (
     <section

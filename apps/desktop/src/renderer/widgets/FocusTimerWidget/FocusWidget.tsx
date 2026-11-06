@@ -1,27 +1,14 @@
-import { useFocusWidget } from "./useFocusWidget";
-import {
-  FocusSessionForm,
-  FocusTimer,
-} from "@ren/features/focusTimer";
-import { FocusWidgetLayers } from "./focusWidgetLayers";
+import { useFocusWidget } from "./model/useFocusWidget";
+import { FocusSessionForm, FocusTimer } from "@ren/features/focusTimer";
+import { FocusWidgetLayout } from "./ui/FocusWidgetLayout";
 
 export function FocusWidget({ className }: { className?: string }) {
-  const {toggleSession, endSession, isRunning, isPaused, seconds, PausedDuration, ActivityItem} = useFocusWidget()
+  const { timerProps, showSessionForm } = useFocusWidget();
 
   return (
-    <FocusWidgetLayers className={className}>
-      <FocusTimer
-        seconds={seconds}
-        activity={ActivityItem}
-        onActivitySelect={() => {}}
-        isRunning={isRunning}
-        isPaused={isPaused}
-        onPause={toggleSession}
-        onResume={toggleSession}
-        onStop={endSession}
-        pausedDuration={PausedDuration}
-      />
-      {!isRunning && <FocusSessionForm />}
-    </FocusWidgetLayers>
-  )
+    <FocusWidgetLayout className={className}>
+      <FocusTimer {...timerProps} />
+      {showSessionForm && <FocusSessionForm />}
+    </FocusWidgetLayout>
+  );
 }
