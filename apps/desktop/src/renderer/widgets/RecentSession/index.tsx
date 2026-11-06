@@ -1,6 +1,6 @@
 import { useAppSelector } from "@ren/app/hooks";
 import { mockSessions } from "@ren/entities/Session";
-import { StatisticTable } from "@ren/entities/statistic/ui/StatisticTable";
+import { SessionTable } from "@ren/entities/Session";
 
 export function RecentSession({
   className = "",
@@ -24,9 +24,9 @@ export function RecentSession({
       className={`flex h-[350px] min-w-0 flex-col gap-5 p-5 ${className}`}
       aria-label="Recent Sessions"
     >
-      <h2 className="boardsTitle text-center">Recent Sessions</h2>
+      <h2 className="boardsTitle text-left">Recent Sessions</h2>
       <div className="min-w-0 overflow-auto">
-        <StatisticTable sessions={recentSessions} version={version} />
+        <SessionTable sessions={recentSessions} version={version} />
       </div>
     </section>
   );

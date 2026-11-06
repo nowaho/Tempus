@@ -1,14 +1,26 @@
 import { Tooltip } from "radix-ui";
-import type { Session } from "@ren/entities/Session";
+import type { Session } from "../types";
 import { formatMinutes } from "@ren/shared/utils/formatMinutes";
 import { OverflowText } from "./OverflowText";
+import { Icon } from "@ren/shared/ui/self/Icon";
 
-export interface StatisticTableProps {
+export interface SessionTableProps {
   sessions: readonly Session[];
   version?: "long" | "short";
 }
 
-const formatDate = (timestamp: number) => new Date(timestamp).toLocaleString();
+const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "2-digit",
+});
+const timeFormatter = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+const formatDate = (timestamp: number) =>
+  `${dateFormatter.format(timestamp)}, ${timeFormatter.format(timestamp)}`;
 
 function SessionRow({
   session,
@@ -46,7 +58,19 @@ function SessionRow({
   return (
     <tr className="c-border-b">
       <td className="p-2">
-        <OverflowText text={activity?.name ?? "No activity"} />
+        <div
+          className="flex min-w-0 items-center gap-2 border-l-[3px] pl-2"
+          style={{ borderLeftColor: activity?.color ?? "var(--custom-gray-400)" }}
+        >
+          {activity && (
+            <span aria-hidden="true" className="shrink-0">
+              <Icon name={activity.icon} width={16} height={16} />
+            </span>
+          )}
+          <div className="min-w-0 flex-1">
+            <OverflowText text={activity?.name ?? "No activity"} />
+          </div>
+        </div>
       </td>
       {version === "long" && (
         <td className="p-2">
@@ -68,10 +92,10 @@ function SessionRow({
   );
 }
 
-export function StatisticTable({
+export function SessionTable({
   sessions,
   version = "long",
-}: StatisticTableProps) {
+}: SessionTableProps) {
   const headers =
     version === "long"
       ? ["Activity", "Description", "Session period", "Total / Focus"]

@@ -1,7 +1,7 @@
+import { SessionTable } from "@ren/entities/Session";
 import type { ReactNode } from "react";
 import {
   DailyProgress,
-  StatisticTable,
   WeeklyChartJs,
 } from "@ren/entities/statistic/ui";
 
@@ -52,10 +52,10 @@ function StatisticsPage() {
           <WeeklyChartJs />
         </Preview>
         <Preview
-          title="StatisticTable"
+          title="SessionTable"
           usage="Used in RecentSession on Overview and Sessions."
         >
-          <StatisticTable
+          <SessionTable
             sessions={[
               {
                 id: "preview-session",
