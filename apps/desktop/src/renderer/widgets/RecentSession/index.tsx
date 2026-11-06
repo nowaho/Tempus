@@ -3,8 +3,10 @@ import { mockSessions } from "@ren/entities/Session";
 import { StatisticTable } from "@ren/entities/statistic/ui/StatisticTable";
 
 export function RecentSession({
+  className = "",
   version = "short",
 }: {
+  className?: string;
   version?: "long" | "short";
 }) {
   const sessions = useAppSelector((state) => state.focusSession.sessions);
@@ -19,7 +21,7 @@ export function RecentSession({
 
   return (
     <section
-      className="flex h-[350px] min-w-0 flex-col gap-5 p-5 c-border-t c-border-l"
+      className={`flex h-[350px] min-w-0 flex-col gap-5 p-5 ${className}`}
       aria-label="Recent Sessions"
     >
       <h2 className="boardsTitle text-center">Recent Sessions</h2>

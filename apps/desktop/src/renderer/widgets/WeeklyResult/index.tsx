@@ -4,8 +4,8 @@ import { BestActive, WeeklyAverage, WeeklyResultLayer, WeeklyResultStatsLayer, W
 const LABELS = ["M", "T", "W", "T", "F", "S", "S"];
 const HOURS = [2, 5.8, 3.1, 1.9, 3.9, 3.1, 4.9];
 
-export function WeeklyResult() {
-  return <WeeklyResultLayer>
+export function WeeklyResult({ className }: { className?: string }) {
+  return <WeeklyResultLayer className={className}>
     <WeeklyResultTitle text={"Weekly statistic"}/>
     <WeeklyChartJs labels={LABELS} hours={HOURS}/>
     <WeeklyResultStatsLayer>

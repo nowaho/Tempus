@@ -5,11 +5,11 @@ import {
 } from "@ren/features/focusTimer";
 import { FocusWidgetLayers } from "./focusWidgetLayers";
 
-export function FocusWidget() {
+export function FocusWidget({ className }: { className?: string }) {
   const {toggleSession, endSession, isRunning, isPaused, seconds, PausedDuration, ActivityItem} = useFocusWidget()
 
   return (
-    <FocusWidgetLayers>
+    <FocusWidgetLayers className={className}>
       <FocusTimer
         seconds={seconds}
         activity={ActivityItem}

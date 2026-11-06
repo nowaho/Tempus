@@ -4,9 +4,10 @@ import { Link } from "react-router-dom";
 
 interface ActivityPlanListProps {
   ListItems: Activity[]
+  actionClassName?: string
 }
 
-export function ActivityPlanList({ListItems}: ActivityPlanListProps) {
+export function ActivityPlanList({ListItems, actionClassName = ""}: ActivityPlanListProps) {
   const displayedItems = ListItems.slice(0, 4);
   
   return (
@@ -19,7 +20,7 @@ export function ActivityPlanList({ListItems}: ActivityPlanListProps) {
         ))}
       </ul>
       {ListItems.length > 4 && (
-        <Link to="/activities" className="flex justify-center text-sm text-[var(--custom-gray-400)] c-border-b px-[20px] py-[10px] ">
+        <Link to="/activities" className={`flex justify-center text-sm text-[var(--custom-gray-400)] px-[20px] py-[10px] ${actionClassName}`}>
           Show more
         </Link>
       )}

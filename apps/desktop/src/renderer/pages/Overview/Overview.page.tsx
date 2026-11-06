@@ -9,12 +9,12 @@ function OverviewPage() {
     <main className="flex flex-col max-w-[1200px] h-fit">
       <StatsHeader />
       <div className="grid grid-cols-2 w-full min-w-[1200px]">
-        <FocusWidget/>
-        <RecentSession/>
+        <FocusWidget className="c-border-t" />
+        <RecentSession className="c-border-t c-border-l" />
       </div>
       <div className=" flex flex-row w-full min-w-[1200px]">
-        <ActivityPlan/>
-        <WeeklyResult/>
+        <ActivityPlan className="c-border-t c-border-r" actionClassName="c-border-b" />
+        <WeeklyResult className="c-border-t" />
       </div>
     </main>
   )
