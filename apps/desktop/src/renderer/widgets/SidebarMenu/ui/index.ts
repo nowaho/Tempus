@@ -1,3 +1,5 @@
-export { SidebarMenuLayer, SidebarNavigationLayer } from "./SidebarLayer";
+export { SidebarMenuLayer, SidebarNavigationLayer, SidebarFooter } from "./SidebarLayer";
 export { type MenuListProps, MenuList} from "./MenuList";
-export { SidebarLogoImg } from "./SidebarLogoImg";
+export { SidebarBrand } from "./SidebarBrand";
+export { SidebarSizeToggle } from "./SidebarSizeToggle";
+
