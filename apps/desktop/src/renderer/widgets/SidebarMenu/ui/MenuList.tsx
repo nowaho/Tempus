@@ -8,18 +8,19 @@ export interface MenuListProps {
   MenuItemList: SideBarMenuItem[];
   title: string;
   className?: string;
+  compact?: boolean;
 }
 
-export function MenuList({ MenuItemList, className, title }: MenuListProps) {
+export function MenuList({ MenuItemList, className = "", title, compact = false }: MenuListProps) {
   return (
-    <ul className={`flex flex-col gap-[10px] ${className}`}>
-      <li className=" px-[16px] text-[16px] font-bold text-[var(--custom-gray-400)] uppercase">{title}</li>
+    <ul aria-label={title} className={`flex flex-col gap-[10px] ${className}`}>
+      <li aria-hidden={compact || undefined} className={`text-[16px] font-bold text-[var(--custom-gray-400)] uppercase ${compact ? "h-[24px]" : "px-[16px]"}`}>{!compact && title}</li>
       {MenuItemList.map((item, index) => (
         <li key={index}>
           {item.type === "btn" ? (
-            <SidebarBtn {...item} />
+            <SidebarBtn {...item} compact={compact} />
           ) : (
-            <SidebarNavBtn {...item} />
+            <SidebarNavBtn {...item} compact={compact} />
           )}
         </li>
       ))}

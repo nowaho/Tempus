@@ -20,31 +20,36 @@ export interface SidebarNavProps {
 
 export type SideBarMenuItem = SidebarBtnProps | SidebarNavProps;
 
-export function SidebarBtn({ iconName, label, onClick }: SidebarBtnProps) {
+export function SidebarBtn({ iconName, label, onClick, compact = false }: SidebarBtnProps & { compact?: boolean }) {
   return (
     <Button
       variant="ghost"
       size="none"
-      className="w-full justify-start gap-5 rounded-lg px-4 py-2 font-bold"
+      className={`w-full gap-5 rounded-lg py-2 font-bold ${compact ? "justify-center px-0" : "justify-start px-4"}`}
+      aria-label={label}
+      title={compact ? label : undefined}
       onClick={onClick}
     >
       <Icon name={iconName} />
-      <p className="text-[16px]">{label}</p>
+      {!compact && <p className="text-[16px]">{label}</p>}
     </Button>
   );
 }
 
-export function SidebarNavBtn({ path, label, iconName }: SidebarNavProps) {
+export function SidebarNavBtn({ path, label, iconName, compact = false }: SidebarNavProps & { compact?: boolean }) {
   return (
     <NavLink
       to={path}
+      aria-label={label}
+      title={compact ? label : undefined}
       className={({ isActive }) => ` 
-      inline-flex items-center SidebarBtn
+      inline-flex items-center w-full rounded-lg py-2 font-bold text-[16px]
+      ${compact ? "justify-center px-0" : "px-4 gap-5"}
       ${isActive && "bg-[var(--custom-gray-800)]"} 
       `}
     >
       <Icon name={iconName} />
-      {label}
+      {!compact && label}
     </NavLink>
   );
 }
