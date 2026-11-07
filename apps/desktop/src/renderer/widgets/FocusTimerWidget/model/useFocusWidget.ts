@@ -1,76 +1,57 @@
+import { useCallback, useEffect, useState } from "react";
+import { useAppDispatch, useAppSelector } from "@ren/app/hooks";
+import { mockActivities, type Activity } from "@ren/entities/Activity";
 import {
   selectCurrentSession,
-  toggleSession as toggleSessionAction,
-  endSession as endSessionAction,
-} from "@ren/features/focusTimer/FocusSlice";
-import { useAppDispatch, useAppSelector } from "@ren/app/hooks.ts";
-import { useCallback, useEffect, useState } from "react";
+  toggleSession,
+  endSession,
+  changeActivity,
+} from "@ren/features/focusSession";
+import { getSessionTiming } from "./getSessionTiming";
 
 export function useFocusWidget() {
   const dispatch = useAppDispatch();
-  const currentSession = useAppSelector(selectCurrentSession);
-  const activity = currentSession?.activity ?? null;
-  const isRunning = currentSession !== null && currentSession.endedAt === null;
+  const session = useAppSelector(selectCurrentSession);
+  const isRunning = session !== null && session.endedAt === null;
   const [now, setNow] = useState(() => Date.now());
 
+  // Keep ticking during pauses so the pause duration remains live.
   useEffect(() => {
     if (!isRunning) return;
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, [isRunning, currentSession?.id]);
+    const interval = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(interval);
+  }, [isRunning, session?.id]);
 
-  const seconds = currentSession
-    ? Math.max(
-        0,
-        Math.floor(
-          ((currentSession.endedAt ?? currentSession.pausedAt ?? now) -
-            currentSession.startedAt -
-            currentSession.pausedDuration) /
-            1000,
-        ),
-      )
-    : 0;
-
-  const isPaused = isRunning && currentSession.pausedAt !== null;
-
-  const toggleSession = useCallback(() => {
+  const togglePause = useCallback(() => {
     const timestamp = Date.now();
-    dispatch(toggleSessionAction(timestamp));
+    dispatch(toggleSession(timestamp));
     setNow(timestamp);
   }, [dispatch]);
 
-  const endSession = useCallback(() => {
-    dispatch(endSessionAction());
+  const stop = useCallback(() => {
+    dispatch(endSession());
   }, [dispatch]);
 
-  // Store durations in milliseconds; convert the total to seconds for formatTime.
-  const pausedDuration = currentSession
-    ? Math.max(
-        0,
-        Math.floor(
-          (currentSession.pausedDuration +
-            (currentSession.pausedAt
-              ? Math.max(
-                  0,
-                  (currentSession.endedAt ?? now) - currentSession.pausedAt,
-                )
-              : 0)) /
-            1000,
-        ),
-      )
-    : 0;
+  const selectActivity = useCallback(
+    (activity: Activity | null) => {
+      dispatch(changeActivity(activity));
+    },
+    [dispatch],
+  );
 
   return {
-    showSessionForm: !isRunning,
-    timerProps: {
-      seconds,
-      pausedDuration,
-      activity,
+    timer: {
+      ...getSessionTiming(session, now),
+      activity: session?.activity ?? null,
+      activities: mockActivities,
       isRunning,
-      isPaused,
-      onPause: toggleSession,
-      onResume: toggleSession,
-      onStop: endSession,
+      isPaused: isRunning && session.pausedAt !== null,
+    },
+    actions: {
+      onPause: togglePause,
+      onResume: togglePause,
+      onStop: stop,
+      onActivitySelect: selectActivity,
     },
   };
 }

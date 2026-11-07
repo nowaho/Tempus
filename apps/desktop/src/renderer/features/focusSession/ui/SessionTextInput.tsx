@@ -1,6 +1,7 @@
+import type { ComponentProps } from "react";
 import { Textarea } from "@ren/shared/ui/shadcn/textarea.tsx";
 
-export interface SessionTextInputProps {
+export interface SessionTextInputProps extends ComponentProps<typeof Textarea> {
   className?: string;
 }
 

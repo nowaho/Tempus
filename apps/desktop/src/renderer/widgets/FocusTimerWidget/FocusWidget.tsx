@@ -1,14 +1,20 @@
 import { useFocusWidget } from "./model/useFocusWidget";
-import { FocusSessionForm, FocusTimer } from "@ren/features/focusTimer";
+import { FocusSessionForm, FocusTimer } from "@ren/features/focusSession";
 import { FocusWidgetLayout } from "./ui/FocusWidgetLayout";
 
 export function FocusWidget({ className }: { className?: string }) {
-  const { timerProps, showSessionForm } = useFocusWidget();
+  const { timer, actions } = useFocusWidget();
 
   return (
     <FocusWidgetLayout className={className}>
-      <FocusTimer {...timerProps} />
-      {showSessionForm && <FocusSessionForm />}
+      <FocusTimer.Root state={timer} actions={actions}>
+        <FocusTimer.Title />
+        <FocusTimer.Display />
+        <FocusTimer.PauseDuration />
+        <FocusTimer.Activity />
+        <FocusTimer.Controls />
+      </FocusTimer.Root>
+      {!timer.isRunning && <FocusSessionForm />}
     </FocusWidgetLayout>
   );
 }

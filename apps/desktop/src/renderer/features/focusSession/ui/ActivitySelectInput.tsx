@@ -6,18 +6,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@ren/shared/ui/shadcn/select.tsx";
-import type { FormValues } from "../focusSessionForm";
+import type { FocusSessionFormValues } from "../model/focusSessionFormSchema";
 import type { Activity } from "@ren/entities/Activity/types.ts";
 
 interface ActivitySelectInputProps {
-  form: Control<FormValues>;
-  ActivitiesList: Activity[];
+  control: Control<FocusSessionFormValues>;
+  activities: Activity[];
   className?: string;
 }
 
 export function ActivitySelectInput({
-  form,
-  ActivitiesList,
+  control,
+  activities,
   className,
 }: ActivitySelectInputProps) {
   return (
@@ -25,7 +25,7 @@ export function ActivitySelectInput({
       <label htmlFor="activity">Activity</label>
       <Controller
         name="activityId"
-        control={form}
+        control={control}
         render={({ field, fieldState }) => (
           <>
             <Select
@@ -46,7 +46,7 @@ export function ActivitySelectInput({
                 <SelectValue placeholder="Select an activity" />
               </SelectTrigger>
               <SelectContent>
-                {ActivitiesList.map((activity) => (
+                {activities.map((activity) => (
                   <SelectItem key={activity.id} value={activity.id}>
                     {activity.name}
                   </SelectItem>

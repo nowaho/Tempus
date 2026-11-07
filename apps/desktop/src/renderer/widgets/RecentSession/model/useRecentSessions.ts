@@ -1,16 +1,22 @@
 import { useAppSelector } from "@ren/app/hooks";
 import { mockSessions, type SessionTableProps } from "@ren/entities/Session";
-import { selectCurrentSession } from "@ren/features/focusTimer/FocusSlice";
+import {
+  selectActiveSessions,
+  selectCurrentSession,
+} from "@ren/features/focusSession/activeSessionsSlice";
 
 export function useRecentSessions(
   version: NonNullable<SessionTableProps["version"]>,
 ) {
-  const reduxSessions = useAppSelector((state) => state.focusSession.sessions);
+  const activeSessions = useAppSelector(selectActiveSessions);
   const selectedSession = useAppSelector(selectCurrentSession);
   const currentSession =
     selectedSession?.endedAt === null ? selectedSession : null;
   const sessionsById = new Map(
-    [...mockSessions, ...reduxSessions].map((session) => [session.id, session]),
+    [...mockSessions, ...activeSessions].map((session) => [
+      session.id,
+      session,
+    ]),
   );
   const history = [...sessionsById.values()]
     .filter((session) => session.id !== currentSession?.id)

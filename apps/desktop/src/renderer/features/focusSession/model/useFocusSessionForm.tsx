@@ -1,19 +1,19 @@
 import { useAppDispatch } from "@ren/app/hooks.ts";
 import { useForm } from "react-hook-form";
 import {
-  FocusSessionFormSchema,
-  type FormValues,
-} from "@ren/features/focusTimer/focusSessionForm.tsx";
+  focusSessionFormSchema,
+  type FocusSessionFormValues,
+} from "./focusSessionFormSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { startSession } from "@ren/features/focusTimer";
+import { startSession } from "../activeSessionsSlice";
 
 import { mockActivities } from "@ren/entities/Activity/api/mocksActivity";
 
 export function useFocusSessionForm() {
   const dispatch = useAppDispatch();
 
-  const form = useForm<FormValues>({
-    resolver: zodResolver(FocusSessionFormSchema),
+  const form = useForm<FocusSessionFormValues>({
+    resolver: zodResolver(focusSessionFormSchema),
     defaultValues: { activityId: "", description: "" },
   });
 
