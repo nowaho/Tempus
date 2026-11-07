@@ -1,5 +1,6 @@
 import { Button } from "@ren/shared/ui/shadcn/button";
-import { useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { useTextOverflow } from "@ren/shared/hooks/useTextOverflow";
 import { Tooltip } from "radix-ui";
 
 export function OverflowText({
@@ -9,12 +10,7 @@ export function OverflowText({
   text: string;
   children?: ReactNode;
 }) {
-  const label = useRef<HTMLSpanElement>(null);
-  const [overflowing, setOverflowing] = useState(false);
-  const measure = () => {
-    const element = label.current;
-    setOverflowing(!!element && element.scrollWidth > element.clientWidth);
-  };
+  const { textRef, overflowing, measureOverflow } = useTextOverflow();
 
   return (
     <Tooltip.Root>
@@ -24,11 +20,11 @@ export function OverflowText({
           size="none"
           type="button"
           aria-label={text}
-          onMouseEnter={measure}
-          onFocus={measure}
+          onMouseEnter={measureOverflow}
+          onFocus={measureOverflow}
           className="block w-full min-w-0 rounded text-left focus-visible:outline-2 focus-visible:outline-ring"
         >
-          <span ref={label} className="block truncate">
+          <span ref={textRef} className="block truncate">
             {children ?? text}
           </span>
         </Button>

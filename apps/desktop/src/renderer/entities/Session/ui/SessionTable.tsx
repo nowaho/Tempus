@@ -1,105 +1,23 @@
 import { Tooltip } from "radix-ui";
+import type { ReactNode } from "react";
 import type { Session } from "../types";
-import { formatMinutes } from "@ren/shared/utils/formatMinutes";
-import { OverflowText } from "./OverflowText";
-import { Icon } from "@ren/shared/ui/self/Icon";
+import { SessionRow } from "./SessionRow";
 
 export interface SessionTableProps {
   sessions: readonly Session[];
   version?: "long" | "short";
-}
-
-const dateFormatter = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  year: "2-digit",
-});
-const timeFormatter = new Intl.DateTimeFormat("en-GB", {
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
-const formatDate = (timestamp: number) =>
-  `${dateFormatter.format(timestamp)}, ${timeFormatter.format(timestamp)}`;
-
-function SessionRow({
-  session,
-  version,
-}: {
-  session: Session;
-  version: "long" | "short";
-}) {
-  const {
-    activity,
-    description,
-    startedAt,
-    pausedAt,
-    endedAt,
-    pausedDuration,
-  } = session;
-  const finishedAt = endedAt ?? pausedAt;
-  const total =
-    finishedAt === null ? null : Math.max(0, finishedAt - startedAt);
-  const finalPause =
-    endedAt !== null && pausedAt !== null ? Math.max(0, endedAt - pausedAt) : 0;
-  const focus =
-    total === null ? null : Math.max(0, total - pausedDuration - finalPause);
-  const percent =
-    total && focus !== null ? Math.round((focus / total) * 100) : 0;
-  const duration = (value: number) => formatMinutes(Math.floor(value / 60000));
-  const time =
-    total === null || focus === null
-      ? "In progress"
-      : `${duration(total)} / ${duration(focus)}`;
-  const fullTime = total === null ? time : `${time} (${percent}%)`;
-  const period = `${formatDate(startedAt)} — ${endedAt === null ? "In progress" : formatDate(endedAt)}`;
-  const date = endedAt === null ? "In progress" : formatDate(endedAt);
-
-  return (
-    <tr className="c-border-b">
-      <td className="p-2">
-        <div
-          className="flex min-w-0 items-center gap-2 border-l-[3px] pl-2"
-          style={{ borderLeftColor: activity?.color ?? "var(--custom-gray-400)" }}
-        >
-          {activity && (
-            <span aria-hidden="true" className="shrink-0">
-              <Icon name={activity.icon} width={16} height={16} />
-            </span>
-          )}
-          <div className="min-w-0 flex-1">
-            <OverflowText text={activity?.name ?? "No activity"} />
-          </div>
-        </div>
-      </td>
-      {version === "long" && (
-        <td className="p-2">
-          <OverflowText text={description || "—"} />
-        </td>
-      )}
-      <td className="p-2">
-        <OverflowText text={version === "long" ? period : date} />
-      </td>
-      <td className="p-2">
-        <OverflowText text={fullTime}>
-          {time}
-          {total !== null && (
-            <span className="text-[var(--custom-gray-400)]"> ({percent}%)</span>
-          )}
-        </OverflowText>
-      </td>
-    </tr>
-  );
+  renderActions?: (session: Session, summary: string) => ReactNode;
 }
 
 export function SessionTable({
   sessions,
   version = "long",
+  renderActions,
 }: SessionTableProps) {
   const headers =
     version === "long"
-      ? ["Activity", "Description", "Session period", "Total / Focus"]
-      : ["Activity", "End Session", "Total / Focus"];
+      ? ["Activity", "Description", "Session period", "Session time"]
+      : ["Activity", "End Session", "Session time"];
 
   return (
     <Tooltip.Provider delayDuration={200}>
@@ -133,6 +51,7 @@ export function SessionTable({
                 key={session.id}
                 session={session}
                 version={version}
+                renderActions={renderActions}
               />
             ))
           )}

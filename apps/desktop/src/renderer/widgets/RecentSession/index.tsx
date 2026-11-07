@@ -1,39 +1,32 @@
-import { useAppSelector } from "@ren/app/hooks";
-import { mockSessions } from "@ren/entities/Session";
-import { SessionTable } from "@ren/entities/Session";
-import { selectCurrentSession } from "@ren/features/focusTimer/FocusSlice";
+import type { SessionTableProps } from "@ren/entities/Session";
+import { SessionOptions } from "@ren/features/SessionOptions";
+import { useRecentSessions } from "./model/useRecentSessions";
+import * as Recent from "./ui/RecentSessionParts";
+
+interface RecentSessionProps {
+  className?: string;
+  version?: SessionTableProps["version"];
+}
 
 export function RecentSession({
-  className = "",
+  className,
   version = "short",
-}: {
-  className?: string;
-  version?: "long" | "short";
-}) {
-  const sessions = useAppSelector((state) => state.focusSession.sessions);
-  const selectedSession = useAppSelector(selectCurrentSession);
-  const currentSession = selectedSession?.endedAt === null ? selectedSession : null;
-  const sessionIds = new Set(sessions.map((session) => session.id));
-  const completedSessions = [
-    ...sessions,
-    ...mockSessions.filter((session) => !sessionIds.has(session.id)),
-  ]
-    .filter((session) => session.endedAt !== null)
-    .sort((a, b) => (b.endedAt ?? 0) - (a.endedAt ?? 0))
-    .slice(0, currentSession ? 5 : 6);
-  const recentSessions = currentSession
-    ? [currentSession, ...completedSessions]
-    : completedSessions;
+}: RecentSessionProps) {
+  const { visibleSessions, showSeeMore } = useRecentSessions(version);
 
   return (
-    <section
-      className={`flex h-[350px] min-w-0 flex-col gap-5 p-5 ${className}`}
-      aria-label="Recent Sessions"
-    >
-      <h2 className="boardsTitle text-left">Recent Sessions</h2>
-      <div className="min-w-0 overflow-auto">
-        <SessionTable sessions={recentSessions} version={version} />
-      </div>
-    </section>
+    <Recent.Root className={className}>
+      <Recent.Title />
+      <Recent.Content>
+        <Recent.Table
+          sessions={visibleSessions}
+          version={version}
+          renderActions={(session, summary) => (
+            <SessionOptions session={session} summary={summary} />
+          )}
+        />
+        {showSeeMore && <Recent.MoreLink />}
+      </Recent.Content>
+    </Recent.Root>
   );
 }

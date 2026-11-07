@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { twMerge } from "tailwind-merge";
 
 export function FocusWidgetLayout({
   children,
@@ -9,9 +10,9 @@ export function FocusWidgetLayout({
 }) {
   return (
     <section
-      className={`flex flex-row items-center justify-around
-      gap-5 p-[20px] w-full h-[350px]
-      ${className}`}
+      className={twMerge(`flex flex-row items-center justify-around
+      gap-5 p-[20px] w-full
+      `, className)}
     >
       {children}
     </section>

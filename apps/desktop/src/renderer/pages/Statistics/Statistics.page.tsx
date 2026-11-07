@@ -1,9 +1,7 @@
 import { SessionTable } from "@ren/entities/Session";
+import { SessionOptions } from "@ren/features/SessionOptions";
 import type { ReactNode } from "react";
-import {
-  DailyProgress,
-  WeeklyChartJs,
-} from "@ren/entities/statistic/ui";
+import { DailyProgress, WeeklyChartJs } from "@ren/entities/statistic/ui";
 
 function Preview({
   title,
@@ -56,6 +54,9 @@ function StatisticsPage() {
           usage="Used in RecentSession on Overview and Sessions."
         >
           <SessionTable
+            renderActions={(session, summary) => (
+              <SessionOptions session={session} summary={summary} />
+            )}
             sessions={[
               {
                 id: "preview-session",

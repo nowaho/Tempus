@@ -6,7 +6,7 @@
 
 function OverviewPage() {
   return (
-    <main className="flex flex-col max-w-[1200px] h-fit">
+    <main className="flex w-full min-w-[1200px] flex-col h-fit">
       <StatsHeader />
       <div className="grid grid-cols-2 w-full min-w-[1200px]">
         <FocusWidget className="c-border-t" />
