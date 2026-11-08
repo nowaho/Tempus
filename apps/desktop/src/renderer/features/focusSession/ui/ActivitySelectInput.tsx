@@ -53,15 +53,13 @@ export function ActivitySelectInput({
                 ))}
               </SelectContent>
             </Select>
-            {fieldState.error && (
               <p
                 id="activity-error"
-                role="alert"
-                className="text-sm text-destructive"
+                role={fieldState.error ? "alert" : undefined}
+                className="min-h-5 text-sm text-destructive"
               >
-                {fieldState.error.message}
+                {fieldState.error?.message}
               </p>
-            )}
           </>
         )}
       />

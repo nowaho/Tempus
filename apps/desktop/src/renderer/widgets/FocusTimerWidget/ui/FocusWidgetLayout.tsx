@@ -10,9 +10,12 @@ export function FocusWidgetLayout({
 }) {
   return (
     <section
-      className={twMerge(`flex flex-row items-center justify-around
+      className={twMerge(
+        `relative flex flex-row items-center justify-around
       gap-5 p-[20px] w-full
-      `, className)}
+      `,
+        className,
+      )}
     >
       {children}
     </section>

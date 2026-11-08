@@ -7,7 +7,11 @@ export function FocusWidget({ className }: { className?: string }) {
 
   return (
     <FocusWidgetLayout className={className}>
-      <FocusTimer.Root state={timer} actions={actions}>
+      <FocusTimer.Root
+        state={timer}
+        actions={actions}
+        controls={<FocusTimer.SessionControl />}
+      >
         <FocusTimer.Title />
         <FocusTimer.Display />
         <FocusTimer.PauseDuration />

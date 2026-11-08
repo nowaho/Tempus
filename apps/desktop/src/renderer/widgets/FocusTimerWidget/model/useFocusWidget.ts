@@ -6,12 +6,15 @@ import {
   toggleSession,
   endSession,
   changeActivity,
+  selectActiveSessions,
+  selectSession,
 } from "@ren/features/focusSession";
 import { getSessionTiming } from "./getSessionTiming";
 
 export function useFocusWidget() {
   const dispatch = useAppDispatch();
   const session = useAppSelector(selectCurrentSession);
+  const sessions = useAppSelector(selectActiveSessions);
   const isRunning = session !== null && session.endedAt === null;
   const [now, setNow] = useState(() => Date.now());
 
@@ -32,6 +35,18 @@ export function useFocusWidget() {
     dispatch(endSession());
   }, [dispatch]);
 
+  const newSession = useCallback(() => {
+    dispatch(selectSession(null));
+  }, [dispatch]);
+
+  const changeSession = useCallback(
+    (id: string) => {
+      dispatch(selectSession(id));
+      setNow(Date.now());
+    },
+    [dispatch],
+  );
+
   const selectActivity = useCallback(
     (activity: Activity | null) => {
       dispatch(changeActivity(activity));
@@ -44,6 +59,8 @@ export function useFocusWidget() {
       ...getSessionTiming(session, now),
       activity: session?.activity ?? null,
       activities: mockActivities,
+      sessions,
+      selectedSessionId: session?.id ?? null,
       isRunning,
       isPaused: isRunning && session.pausedAt !== null,
     },
@@ -52,6 +69,8 @@ export function useFocusWidget() {
       onResume: togglePause,
       onStop: stop,
       onActivitySelect: selectActivity,
+      onSessionSelect: changeSession,
+      onNewSession: newSession,
     },
   };
 }

@@ -39,16 +39,19 @@ export const activeSessionsSlice = createSlice({
       state.sessions = payload.filter((session) => session.endedAt === null);
       ensureSelectedSession(state);
     },
-    /** Null or an unknown ID selects the first available session, rather than clearing it. */
+    /** Null opens the new-session form; an unknown ID falls back to the first session. */
     selectSession: (
       state,
       { payload }: PayloadAction<Session["id"] | null>,
     ) => {
       state.selectedSessionId = payload;
-      ensureSelectedSession(state);
+      if (payload !== null) ensureSelectedSession(state);
     },
     /** Replace the current session's activity; null clears the activity. */
-    changeActivity: (state, { payload }: PayloadAction<Session["activity"]>) => {
+    changeActivity: (
+      state,
+      { payload }: PayloadAction<Session["activity"]>,
+    ) => {
       ensureSelectedSession(state);
       const session = findActiveSession(state);
       if (!session) return;
@@ -98,6 +101,8 @@ export const {
 export const selectActiveSessions = (state: RootState) =>
   state.activeSessions.sessions;
 export const selectCurrentSession = (state: RootState): Session | null =>
-  findActiveSession(state.activeSessions);
+  state.activeSessions.selectedSessionId === null
+    ? null
+    : findActiveSession(state.activeSessions);
 
 export default activeSessionsSlice.reducer;
