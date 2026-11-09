@@ -1,18 +1,7 @@
 import type { Session } from "../types";
 import { formatMinutes } from "@ren/shared/utils/formatMinutes";
 
-const dateFormatter = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  year: "2-digit",
-});
-const timeFormatter = new Intl.DateTimeFormat("en-GB", {
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
-const formatDate = (timestamp: number) =>
-  `${dateFormatter.format(timestamp)}, ${timeFormatter.format(timestamp)}`;
+import { formatDate } from "@ren/shared/utils/formatDate";
 
 export function getSessionDisplay(session: Session) {
   const {

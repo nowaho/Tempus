@@ -1,4 +1,5 @@
 import { getIconPath, type IconName } from '@ren/shared/model/icons.ts'
+import { twMerge } from 'tailwind-merge'
 
 export interface IconProps {
   name: IconName
@@ -16,7 +17,7 @@ export function Icon({ name, className = '', width, height, aspectRatio = 1 }: I
     <img
       src={getIconPath(name)}
       alt={name}
-      className={className}
+      className={twMerge('shrink-0 max-w-none', className)}
       width={finalWidth}
       height={finalHeight}
     />

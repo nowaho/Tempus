@@ -80,18 +80,12 @@ export function Activity() {
     useFocusTimerContext();
   if (!isRunning) return null;
 
-  // Keep an API-provided selection visible even if it is missing from the options.
-  const options =
-    activity && !activities.some((option) => option.id === activity.id)
-      ? [activity, ...activities]
-      : activities;
-
   return (
     <Select
       value={activity?.id ?? ""}
       disabled={!onActivitySelect}
       onValueChange={(id) => {
-        const selectedActivity = options.find((option) => option.id === id);
+        const selectedActivity = activities.find((option) => option.id === id);
         if (selectedActivity) onActivitySelect?.(selectedActivity);
       }}
     >
@@ -106,7 +100,7 @@ export function Activity() {
         align="start"
         className="w-[var(--radix-select-trigger-width)] min-w-0"
       >
-        {options.map((option) => (
+        {activities.map((option) => (
           <SelectItem key={option.id} value={option.id}>
             <span className="flex items-center gap-3">
               {option.icon && <Icon name={option.icon} />}
@@ -145,6 +139,7 @@ export function SessionControl() {
   const selectedSession = sessions.find(
     (session) => session.id === selectedSessionId,
   );
+  if (sessions.length == 0) return null;
   const showName = sessions.length > 1;
 
   return (
@@ -159,14 +154,14 @@ export function SessionControl() {
       >
         <SelectTrigger
           aria-label="Select or add session"
-          className={`max-w-[240px] gap-3 rounded-2xl bg-[var(--custom-gray-800)] px-[26px] text-[16px] font-bold ${showName ? "" : "justify-center [&>svg]:hidden"}`}
+          className={`max-w-[240px] gap-3 rounded-2xl bg-[var(--custom-gray-800)] px-[26px] text-[16px] font-bold ${!isRunning ? "" : "justify-center [&>svg]:hidden"}`}
         >
-          {showName ? (
+          {isRunning && !showName ? (
+              <Icon name="PlusIcon" />
+          ) : (
             <span className="truncate">
               {selectedSession?.activity?.name ?? "Select session"}
             </span>
-          ) : (
-            <Icon name="PlusIcon" />
           )}
         </SelectTrigger>
         <SelectContent
