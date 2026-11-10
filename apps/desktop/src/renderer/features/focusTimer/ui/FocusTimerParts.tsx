@@ -36,13 +36,13 @@ export function Root({
 export function Title({
   children = "Focus Timer",
   className,
-}: {children: ReactNode, className: string}) {
+}: {children?: ReactNode, className?: string}) {
   return (
     <p className={twMerge("pointer-events-none", className)}>{children}</p>
   );
 }
 
-export function Display({ className }: {className: string}) {
+export function Display({ className }: {className?: string}) {
   const { seconds } = useFocusTimerContext();
   return (
     <p
@@ -56,7 +56,7 @@ export function Display({ className }: {className: string}) {
   );
 }
 
-export function PauseDuration({ className }: {className: string}) {
+export function PauseDuration({ className }: {className?: string}) {
   const { isRunning, pausedDuration } = useFocusTimerContext();
   if (!isRunning) return null;
   return (

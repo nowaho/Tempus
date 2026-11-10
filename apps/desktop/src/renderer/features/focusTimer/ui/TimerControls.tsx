@@ -1,6 +1,6 @@
-import { useFocusTimerContext } from "@ren/features/focusTimer/model/FocusTimerContext.ts";
-import { twMerge } from "tailwind-merge";
 import { Button } from "@ren/shared/ui/shadcn/button.tsx";
+import { useFocusTimerContext } from "../model";
+import { twMerge } from "tailwind-merge";
 
 export function TimerControls({ className }: { className?: string }) {
   const { isRunning, isPaused, onPause, onResume, onStop } =

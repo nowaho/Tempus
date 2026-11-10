@@ -7,7 +7,7 @@ import {
 } from "@ren/shared/ui/shadcn/select";
 import { Icon } from "@ren/shared/ui/self";
 
-export function SessionControl({ className }: {className: string}) {
+export function SessionControl({ className }: {className?: string}) {
   const {
     isRunning,
     sessions,

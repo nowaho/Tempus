@@ -1,5 +1,4 @@
 import { useFocusTimerContext } from "../model";
-import type { FocusTimerPartProps } from "../ui";
 import {
   Select,
   SelectContent,
@@ -10,7 +9,7 @@ import {
 import { Icon } from "@ren/shared/ui/self";
 import { twMerge } from "tailwind-merge";
 
-export function Activity({ className }: FocusTimerPartProps) {
+export function Activity({ className }: {className?: string}) {
   const { isRunning, activity, activities, onActivitySelect } =
     useFocusTimerContext();
   if (!isRunning) return null;
