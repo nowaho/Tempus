@@ -1,9 +1,10 @@
 import { useAppSelector } from "@ren/app/hooks";
-import { mockSessions, type SessionTableProps } from "@ren/entities/Session";
 import {
+  mockSessions,
+  type SessionTableProps,
   selectActiveSessions,
   selectCurrentSession,
-} from "@ren/features/focusSession/activeSessionsSlice";
+} from "@ren/entities/Session";
 
 export function useRecentSessions(
   version: NonNullable<SessionTableProps["version"]>,

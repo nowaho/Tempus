@@ -1,23 +1,16 @@
-import { Button } from "@ren/shared/ui/shadcn/button";
+import { useFocusTimerContext } from "@ren/features/focusTimer/model/FocusTimerContext.ts";
+import { twMerge } from "tailwind-merge";
+import { Button } from "@ren/shared/ui/shadcn/button.tsx";
 
-export interface TimerControlsProps {
-  isPaused: boolean;
-  onPause?: () => void;
-  onResume?: () => void;
-  onStop?: () => void;
-  isRunning: boolean;
-}
+export function TimerControls({ className }: { className?: string }) {
+  const { isRunning, isPaused, onPause, onResume, onStop } =
+    useFocusTimerContext();
 
-export function TimerControls({
-  isPaused = false,
-  onPause,
-  onResume,
-  onStop,
-  isRunning,
-}: TimerControlsProps) {
+  if (!isRunning) return null;
+
   return (
     <div
-      className="flex items-center gap-3"
+      className={twMerge("flex items-center gap-3", className)}
       role="group"
       aria-label="Focus timer controls"
     >
@@ -31,7 +24,7 @@ export function TimerControls({
         >
           <span aria-hidden="true">▶</span> Resume
         </Button>
-      ) : isRunning ? (
+      ) : (
         <Button
           variant="timer"
           size="md"
@@ -41,7 +34,7 @@ export function TimerControls({
         >
           <span aria-hidden="true">Ⅱ</span> Pause
         </Button>
-      ) : null}
+      )}
       <Button
         variant="timer"
         size="md"

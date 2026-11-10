@@ -1,7 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import type { RootState } from "@ren/app/store";
-import type { Session } from "@ren/entities/Session";
+import type { Session } from "../types";
 
 /** Active sessions only. Completed-session history belongs to the API. */
 export interface ActiveSessionsState {
@@ -98,9 +97,13 @@ export const {
   changeActivity,
   toggleSession,
 } = activeSessionsSlice.actions;
-export const selectActiveSessions = (state: RootState) =>
+type SessionStoreState = { activeSessions: ActiveSessionsState };
+
+export const selectActiveSessions = (state: SessionStoreState) =>
   state.activeSessions.sessions;
-export const selectCurrentSession = (state: RootState): Session | null =>
+export const selectCurrentSession = (
+  state: SessionStoreState,
+): Session | null =>
   state.activeSessions.selectedSessionId === null
     ? null
     : findActiveSession(state.activeSessions);

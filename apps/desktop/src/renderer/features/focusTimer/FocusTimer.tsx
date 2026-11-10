@@ -4,9 +4,10 @@ import {
   Display,
   PauseDuration,
   Activity,
-  Controls,
   SessionControl,
-} from "./ui/FocusTimerParts";
+  TimerControls
+} from "./ui";
+
 
 export const FocusTimer = {
   Root,
@@ -14,6 +15,6 @@ export const FocusTimer = {
   Display,
   PauseDuration,
   Activity,
-  Controls,
+  TimerControls,
   SessionControl,
 };

@@ -6,11 +6,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@ren/shared/ui/shadcn/select.tsx";
-import type { FocusSessionFormValues } from "../model/focusSessionFormSchema";
+import type { FocusFormValues } from "../model/focusFormSchema";
 import type { Activity } from "@ren/entities/Activity/types.ts";
 
 interface ActivitySelectInputProps {
-  control: Control<FocusSessionFormValues>;
+  control: Control<FocusFormValues>;
   activities: Activity[];
   className?: string;
 }
@@ -53,13 +53,13 @@ export function ActivitySelectInput({
                 ))}
               </SelectContent>
             </Select>
-              <p
-                id="activity-error"
-                role={fieldState.error ? "alert" : undefined}
-                className="min-h-5 text-sm text-destructive"
-              >
-                {fieldState.error?.message}
-              </p>
+            <p
+              id="activity-error"
+              role={fieldState.error ? "alert" : undefined}
+              className="min-h-5 text-sm text-destructive"
+            >
+              {fieldState.error?.message}
+            </p>
           </>
         )}
       />

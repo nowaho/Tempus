@@ -1,7 +1,9 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
-import activeSessions from "@ren/features/focusSession/activeSessionsSlice";
+import { activeSessionsReducer } from "@ren/entities/Session";
 
-export const rootReducer = combineReducers({ activeSessions });
+export const rootReducer = combineReducers({
+  activeSessions: activeSessionsReducer,
+});
 export const store = configureStore({ reducer: rootReducer });
 
 export type RootState = ReturnType<typeof store.getState>;

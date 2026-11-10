@@ -1,14 +1,17 @@
-import { useFocusSessionForm } from "./model/useFocusSessionForm";
+import { useFocusForm } from "./model/useFocusForm";
 import { ActivitySelectInput, SessionTextInput } from "./ui";
 import { Icon } from "@ren/shared/ui/self";
 import { Button } from "@ren/shared/ui/shadcn/button";
 
-export function FocusSessionForm() {
-  const { form, handleSubmit, activitiesList } = useFocusSessionForm();
+export function FocusForm() {
+  const { form, handleSubmit, activitiesList } = useFocusForm();
 
   return (
     <div className="h-full w-[300px] p-[20px] rounded-3xl border-[1px] border-[#333]">
-      <form onSubmit={handleSubmit} className="flex h-full flex-col gap-4 w-full">
+      <form
+        onSubmit={handleSubmit}
+        className="flex h-full flex-col gap-4 w-full"
+      >
         <ActivitySelectInput
           className="flex flex-col gap-1.5 w-full"
           control={form.control}

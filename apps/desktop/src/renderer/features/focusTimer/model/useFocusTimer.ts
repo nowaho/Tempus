@@ -7,12 +7,12 @@ import {
   changeActivity,
   selectActiveSessions,
   selectSession,
-} from "@ren/features/focusSession";
+} from "@ren/entities/Session";
 
 import { mockActivities, type Activity } from "@ren/entities/Activity";
-import { getSessionTiming } from "./getSessionTiming";
+import { getSessionTiming } from "./getSessionTiming.ts";
 
-export function useFocusWidget() {
+export function useFocusTimer() {
   const dispatch = useAppDispatch();
   const session = useAppSelector(selectCurrentSession);
   const sessions = useAppSelector(selectActiveSessions);
