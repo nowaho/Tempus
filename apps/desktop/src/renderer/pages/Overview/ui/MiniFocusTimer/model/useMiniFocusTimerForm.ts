@@ -14,7 +14,7 @@ export function useMiniFocusTimerForm() {
 
   const form = useForm<MiniFocusTimerFormValues>({
     resolver: zodResolver(miniFocusTimerFormSchema),
-    defaultValues: { activityId: "", description: "" },
+    defaultValues: { activityId: "", title: "", description: "" },
   });
 
   const handleSubmit = form.handleSubmit((data) => {
@@ -27,6 +27,7 @@ export function useMiniFocusTimerForm() {
       startSession({
         id: crypto.randomUUID(),
         activity: selectedActivity ?? null,
+        title: data.title || "Untitled session",
         description: data.description || undefined,
         pausedDuration: 0,
         startedAt: Date.now(),

@@ -23,16 +23,19 @@ export function TimelineSession({ item, now, onSessionClick }: TimelineSessionPr
         <button
           type="button"
           onClick={() => onSessionClick?.(session)}
-          aria-label={`${name}, ${formatDate(session.startedAt)}`}
+          aria-label={`${session.title}, ${formatDate(session.startedAt)}`}
           className="absolute z-10 h-7 overflow-hidden rounded-lg px-2 text-left text-xs font-semibold text-white shadow-sm focus-visible:z-30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           style={{ left: `${left}%`, width: `${width}%`, top: row * TIMELINE_ROW_HEIGHT, backgroundColor: session.activity?.color || "#6b7280" }}
         >
-          <span className="block truncate [text-shadow:0_1px_3px_rgb(0_0_0/80%)]">{name}</span>
+          <span className="block truncate [text-shadow:0_1px_3px_rgb(0_0_0/80%)]">{session.title}</span>
         </button>
       </TooltipTrigger>
       <TooltipContent>
-        <p className="font-semibold">{name}</p>
-        {session.description && <p className="mt-1 whitespace-pre-wrap break-words">{session.description}</p>}
+        <p className="break-words font-semibold">{session.title}</p>
+        <p className="mt-1">{name}</p>
+        {session.description && (
+          <p className="mt-1 whitespace-pre-wrap break-words">{session.description}</p>
+        )}
         <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
           <dt>Start</dt><dd>{formatDate(session.startedAt)}</dd>
           <dt>End</dt><dd>{session.endedAt === null ? "In progress" : formatDate(session.endedAt)}</dd>

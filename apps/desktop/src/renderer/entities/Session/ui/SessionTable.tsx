@@ -16,7 +16,7 @@ export function SessionTable({
 }: SessionTableProps) {
   const headers =
     version === "long"
-      ? ["Activity", "Description", "Session period", "Session time"]
+      ? ["Activity", "Title", "Session period", "Session time"]
       : ["Activity", "End Session", "Session time"];
 
   return (

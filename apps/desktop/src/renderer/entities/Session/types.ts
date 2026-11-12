@@ -5,8 +5,9 @@ export interface Session {
   id: string;
   /** Activity associated with the session; null when no activity is selected. */
   activity: Activity | null;
-  /** Optional text describing the session; undefined when no description is provided. */
-  description: string | undefined;
+  /** Title of the session. */
+  title: string;
+  description?: string;
   /** Total duration of completed pauses in milliseconds, excluding the current pause. */
   pausedDuration: number;
   /** Session start time as a Unix timestamp in milliseconds (like Date.now()). */

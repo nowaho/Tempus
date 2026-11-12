@@ -11,7 +11,7 @@ export function MiniFocusTimer({ className }: { className?: string }) {
   return (
     <section
       className={twMerge(
-        "relative flex w-full flex-row items-center justify-around gap-5 p-[20px]",
+        "relative flex w-full min-h-[400px] flex-row items-center justify-around gap-5 p-[20px]",
         className,
       )}
     >
@@ -23,7 +23,7 @@ export function MiniFocusTimer({ className }: { className?: string }) {
           className={
             timer.isRunning
               ? "absolute top-0 left-full ml-5"
-              : "absolute -top-12 left-1/2 -translate-x-1/2"
+              : "absolute -top-20 left-1/2 -translate-x-1/2"
           }
         />
         <FocusTimer.Title />

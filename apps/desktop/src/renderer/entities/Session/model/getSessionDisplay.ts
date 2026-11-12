@@ -6,7 +6,7 @@ import { formatDate } from "@ren/shared/utils/formatDate";
 export function getSessionDisplay(session: Session) {
   const {
     activity,
-    description,
+    title,
     startedAt,
     pausedAt,
     endedAt,
@@ -29,7 +29,8 @@ export function getSessionDisplay(session: Session) {
 
   const summary = [
     activity?.name ?? "No activity",
-    description,
+    title,
+    session.description,
     period,
     fullTime,
   ]
@@ -37,7 +38,7 @@ export function getSessionDisplay(session: Session) {
     .join("\n");
   return {
     activity,
-    description,
+    title,
     total,
     percent,
     time,

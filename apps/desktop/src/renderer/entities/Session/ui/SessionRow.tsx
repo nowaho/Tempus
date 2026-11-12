@@ -15,7 +15,7 @@ export function SessionRow({
 }) {
   const {
     activity,
-    description,
+    title,
     total,
     percent,
     time,
@@ -46,7 +46,7 @@ export function SessionRow({
       </td>
       {version === "long" && (
         <td className="p-2">
-          <OverflowText text={description || "—"} />
+          <OverflowText text={title} />
         </td>
       )}
       <td className="p-2">

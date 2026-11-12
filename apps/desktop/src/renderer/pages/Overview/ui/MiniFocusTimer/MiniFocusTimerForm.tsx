@@ -1,32 +1,40 @@
 import { useMiniFocusTimerForm } from "./model/useMiniFocusTimerForm";
 import { ActivitySelectInput } from "./ui/ActivitySelectInput";
-import { SessionTextInput } from "./ui/SessionTextInput";
+import { SessionTitleInput } from "./ui/SessionTitleInput";
 import { Icon } from "@ren/shared/ui/self";
 import { Button } from "@ren/shared/ui/shadcn/button";
+import { Textarea } from "@ren/shared/ui/shadcn/textarea";
 
 export function MiniFocusTimerForm() {
   const { form, handleSubmit, activitiesList } = useMiniFocusTimerForm();
 
   return (
-    <div className="h-full w-[300px] p-[20px] rounded-3xl border-[1px] border-[#333]">
-      <form
-        onSubmit={handleSubmit}
-        className="flex h-full flex-col gap-4 w-full"
-      >
-        <ActivitySelectInput
-          className="flex flex-col gap-1.5 w-full"
-          control={form.control}
-          activities={activitiesList}
-        />
-        <SessionTextInput
-          className="flex flex-col gap-1.5 w-full"
+    <form
+      onSubmit={handleSubmit}
+      className="flex w-[300px] flex-col gap-4 self-stretch rounded-3xl border border-[#333] p-5"
+    >
+      <ActivitySelectInput
+        className="flex w-full flex-col gap-1.5"
+        control={form.control}
+        activities={activitiesList}
+      />
+      <SessionTitleInput
+        className="flex w-full flex-col gap-1.5"
+        error={form.formState.errors.title?.message}
+        {...form.register("title")}
+      />
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="mini-focus-description">Description *</label>
+        <Textarea
+          id="mini-focus-description"
+          rows={1}
+          className="h-9 min-h-9 max-h-[100px] resize-y rounded-xl bg-[#1c1c1e] py-1"
           {...form.register("description")}
         />
-
-        <Button className="gap-3 font-bold w-full" type="submit" size="md">
-          <Icon name="PlusIcon" /> <span>Start focus</span>
-        </Button>
-      </form>
-    </div>
+      </div>
+      <Button className="mt-auto w-full gap-3 font-bold" type="submit" size="md">
+        <Icon name="PlusIcon" /> <span>Start focus</span>
+      </Button>
+    </form>
   );
 }

@@ -40,7 +40,7 @@ export function SessionSwitcher({ className }: { className?: string }) {
             <Icon name="PlusIcon" />
           ) : (
             <span className="truncate">
-              {selectedSession?.activity?.name ?? "Select session"}
+              {selectedSession?.title ?? "Select session"}
             </span>
           )}
         </SelectTrigger>
@@ -53,14 +53,14 @@ export function SessionSwitcher({ className }: { className?: string }) {
             <Icon name="PlusIcon" />
             Add new session
           </SelectItem>
-          {sessions.map((session, index) => (
+          {sessions.map((session) => (
             <SelectItem key={session.id} value={session.id}>
               <span className="flex min-w-0 flex-col items-start">
                 <span className="max-w-[240px] truncate font-semibold">
-                  {session.activity?.name ?? `Session ${index + 1}`}
+                  {session.title}
                 </span>
                 <span className="max-w-[240px] truncate text-xs text-[var(--custom-gray-400)]">
-                  {session.description || `Session ${index + 1}`}
+                  {session.activity?.name ?? "No activity"}
                 </span>
               </span>
             </SelectItem>
