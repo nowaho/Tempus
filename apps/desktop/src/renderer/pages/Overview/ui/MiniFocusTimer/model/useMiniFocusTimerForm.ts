@@ -21,12 +21,12 @@ export function useMiniFocusTimerForm() {
     const selectedActivity = mockActivities.find(
       (activity) => activity.id === data.activityId,
     );
-    if (!selectedActivity) return;
+    if (data.activityId && !selectedActivity) return;
 
     dispatch(
       startSession({
         id: crypto.randomUUID(),
-        activity: selectedActivity,
+        activity: selectedActivity ?? null,
         description: data.description || undefined,
         pausedDuration: 0,
         startedAt: Date.now(),

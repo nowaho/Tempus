@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const miniFocusTimerFormSchema = z.object({
-  activityId: z.string().min(1, "Select an activity"),
+  activityId: z.string().optional(),
   description: z.string().optional(),
 });
 

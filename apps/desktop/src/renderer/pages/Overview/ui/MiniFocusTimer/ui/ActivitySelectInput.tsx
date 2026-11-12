@@ -9,6 +9,8 @@ import {
 import type { MiniFocusTimerFormValues } from "../model/miniFocusTimerFormSchema";
 import type { Activity } from "@ren/entities/Activity/types.ts";
 
+const NO_ACTIVITY = "__no_activity__";
+
 interface ActivitySelectInputProps {
   control: Control<MiniFocusTimerFormValues>;
   activities: Activity[];
@@ -22,7 +24,7 @@ export function ActivitySelectInput({
 }: ActivitySelectInputProps) {
   return (
     <div className={className}>
-      <label htmlFor="activity">Activity</label>
+      <label htmlFor="activity">Activity (optional)</label>
       <Controller
         name="activityId"
         control={control}
@@ -30,8 +32,10 @@ export function ActivitySelectInput({
           <>
             <Select
               name={field.name}
-              value={field.value}
-              onValueChange={field.onChange}
+              value={field.value ?? ""}
+              onValueChange={(value) =>
+                field.onChange(value === NO_ACTIVITY ? "" : value)
+              }
             >
               <SelectTrigger
                 id="activity"
@@ -46,6 +50,7 @@ export function ActivitySelectInput({
                 <SelectValue placeholder="Select an activity" />
               </SelectTrigger>
               <SelectContent>
+                <SelectItem value={NO_ACTIVITY}>No activity</SelectItem>
                 {activities.map((activity) => (
                   <SelectItem key={activity.id} value={activity.id}>
                     {activity.name}
