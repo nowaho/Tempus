@@ -45,9 +45,14 @@ export function SessionRow({
         </div>
       </td>
       {version === "long" && (
-        <td className="p-2">
-          <OverflowText text={title} />
-        </td>
+        <>
+          <td className="p-2">
+            <OverflowText text={title} />
+          </td>
+          <td className="p-2">
+            <OverflowText text={session.description || "—"} />
+          </td>
+        </>
       )}
       <td className="p-2">
         <OverflowText text={version === "long" ? period : date} />

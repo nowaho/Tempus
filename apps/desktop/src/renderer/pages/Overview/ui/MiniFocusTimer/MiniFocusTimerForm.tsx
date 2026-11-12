@@ -1,12 +1,16 @@
+import { useId } from "react";
 import { useMiniFocusTimerForm } from "./model/useMiniFocusTimerForm";
 import { ActivitySelectInput } from "./ui/ActivitySelectInput";
-import { SessionTitleInput } from "./ui/SessionTitleInput";
 import { Icon } from "@ren/shared/ui/self";
 import { Button } from "@ren/shared/ui/shadcn/button";
+import { Input } from "@ren/shared/ui/shadcn/input";
 import { Textarea } from "@ren/shared/ui/shadcn/textarea";
 
 export function MiniFocusTimerForm() {
   const { form, handleSubmit, activitiesList } = useMiniFocusTimerForm();
+  const titleId = useId();
+  const titleErrorId = `${titleId}-error`;
+  const titleError = form.formState.errors.title?.message;
 
   return (
     <form
@@ -18,11 +22,23 @@ export function MiniFocusTimerForm() {
         control={form.control}
         activities={activitiesList}
       />
-      <SessionTitleInput
-        className="flex w-full flex-col gap-1.5"
-        error={form.formState.errors.title?.message}
-        {...form.register("title")}
-      />
+      <div className="flex w-full flex-col gap-1.5">
+        <label htmlFor={titleId}>Title *</label>
+        <Input
+          id={titleId}
+          type="text"
+          placeholder="What will you focus on?"
+          aria-invalid={!!titleError}
+          aria-describedby={titleError ? titleErrorId : undefined}
+          className="rounded-xl bg-[#1c1c1e]"
+          {...form.register("title")}
+        />
+        {titleError && (
+          <p id={titleErrorId} role="alert" className="text-sm text-destructive">
+            {titleError}
+          </p>
+        )}
+      </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="mini-focus-description">Description *</label>
         <Textarea
