@@ -1,4 +1,9 @@
-import { useFocusTimerContext } from "@ren/features/focusTimer/model/FocusTimerContext.ts";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  selectActiveSessions,
+  selectCurrentSession,
+  selectSession,
+} from "@ren/entities/Session";
 import {
   Select,
   SelectContent,
@@ -7,26 +12,24 @@ import {
 } from "@ren/shared/ui/shadcn/select";
 import { Icon } from "@ren/shared/ui/self";
 
-export function SessionControl({ className }: {className?: string}) {
-  const {
-    isRunning,
-    sessions,
-    selectedSessionId,
-    onSessionSelect,
-    onNewSession,
-  } = useFocusTimerContext();
-  const selectedSession = sessions.find(
-    (session) => session.id === selectedSessionId,
-  );
-  if (sessions.length == 0) return null;
+const NEW_SESSION = "__new_session__";
+
+export function SessionSwitcher({ className }: { className?: string }) {
+  const dispatch = useDispatch();
+  const sessions = useSelector(selectActiveSessions);
+  const selectedSession = useSelector(selectCurrentSession);
+  const isRunning = selectedSession !== null && selectedSession.endedAt === null;
+
+  if (sessions.length === 0) return null;
+
   const showName = sessions.length > 1;
 
   return (
     <div className={className}>
       <Select
-        value={selectedSessionId ?? ""}
+        value={selectedSession?.id ?? ""}
         onValueChange={(id) =>
-          id === "__new_session__" ? onNewSession() : onSessionSelect(id)
+          dispatch(selectSession(id === NEW_SESSION ? null : id))
         }
       >
         <SelectTrigger
@@ -46,7 +49,7 @@ export function SessionControl({ className }: {className?: string}) {
           align={isRunning ? "end" : "start"}
           className="min-w-[var(--radix-select-trigger-width)] max-w-[min(320px,calc(100vw-40px))]"
         >
-          <SelectItem value="__new_session__">
+          <SelectItem value={NEW_SESSION}>
             <Icon name="PlusIcon" />
             Add new session
           </SelectItem>

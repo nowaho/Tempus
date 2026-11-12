@@ -5,28 +5,22 @@ import {
   FocusTimerContext,
   useFocusTimerContext,
   type FocusTimerState,
-  type FocusTimerActions
 } from "../model";
 
 export interface FocusTimerRootProps {
   state: FocusTimerState;
-  actions: FocusTimerActions;
   children: React.ReactNode;
-  controls?: React.ReactNode;
   className?: string
 }
 
 export function Root({
   state,
-  actions,
   children,
-  controls,
   className,
 }: FocusTimerRootProps) {
   return (
-    <FocusTimerContext.Provider value={{ ...state, ...actions }}>
+    <FocusTimerContext.Provider value={state}>
       <div className={className}>
-        {controls}
         {children}
       </div>
     </FocusTimerContext.Provider>

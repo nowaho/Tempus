@@ -1,10 +1,11 @@
-import { useFocusForm } from "./model/useFocusForm";
-import { ActivitySelectInput, SessionTextInput } from "./ui";
+import { useMiniFocusTimerForm } from "./model/useMiniFocusTimerForm";
+import { ActivitySelectInput } from "./ui/ActivitySelectInput";
+import { SessionTextInput } from "./ui/SessionTextInput";
 import { Icon } from "@ren/shared/ui/self";
 import { Button } from "@ren/shared/ui/shadcn/button";
 
-export function FocusForm() {
-  const { form, handleSubmit, activitiesList } = useFocusForm();
+export function MiniFocusTimerForm() {
+  const { form, handleSubmit, activitiesList } = useMiniFocusTimerForm();
 
   return (
     <div className="h-full w-[300px] p-[20px] rounded-3xl border-[1px] border-[#333]">

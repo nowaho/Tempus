@@ -6,11 +6,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@ren/shared/ui/shadcn/select.tsx";
-import type { FocusFormValues } from "../model/focusFormSchema";
+import type { MiniFocusTimerFormValues } from "../model/miniFocusTimerFormSchema";
 import type { Activity } from "@ren/entities/Activity/types.ts";
 
 interface ActivitySelectInputProps {
-  control: Control<FocusFormValues>;
+  control: Control<MiniFocusTimerFormValues>;
   activities: Activity[];
   className?: string;
 }

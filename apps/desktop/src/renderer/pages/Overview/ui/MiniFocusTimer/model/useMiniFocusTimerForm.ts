@@ -1,16 +1,19 @@
 import { useAppDispatch } from "@ren/app/hooks.ts";
 import { useForm } from "react-hook-form";
-import { focusFormSchema, type FocusFormValues } from "./focusFormSchema";
+import {
+  miniFocusTimerFormSchema,
+  type MiniFocusTimerFormValues,
+} from "./miniFocusTimerFormSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { startSession } from "@ren/entities/Session";
 
 import { mockActivities } from "@ren/entities/Activity/api/mocksActivity";
 
-export function useFocusForm() {
+export function useMiniFocusTimerForm() {
   const dispatch = useAppDispatch();
 
-  const form = useForm<FocusFormValues>({
-    resolver: zodResolver(focusFormSchema),
+  const form = useForm<MiniFocusTimerFormValues>({
+    resolver: zodResolver(miniFocusTimerFormSchema),
     defaultValues: { activityId: "", description: "" },
   });
 

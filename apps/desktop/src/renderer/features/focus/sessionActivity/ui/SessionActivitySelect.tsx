@@ -1,4 +1,6 @@
-import { useFocusTimerContext } from "../model";
+import { useDispatch, useSelector } from "react-redux";
+import { mockActivities } from "@ren/entities/Activity";
+import { changeActivity, selectCurrentSession } from "@ren/entities/Session";
 import {
   Select,
   SelectContent,
@@ -9,18 +11,18 @@ import {
 import { Icon } from "@ren/shared/ui/self";
 import { twMerge } from "tailwind-merge";
 
-export function Activity({ className }: {className?: string}) {
-  const { isRunning, activity, activities, onActivitySelect } =
-    useFocusTimerContext();
-  if (!isRunning) return null;
+export function SessionActivitySelect({ className }: { className?: string }) {
+  const dispatch = useDispatch();
+  const session = useSelector(selectCurrentSession);
+
+  if (!session || session.endedAt !== null) return null;
 
   return (
     <Select
-      value={activity?.id ?? ""}
-      disabled={!onActivitySelect}
+      value={session.activity?.id ?? ""}
       onValueChange={(id) => {
-        const selectedActivity = activities.find((option) => option.id === id);
-        if (selectedActivity) onActivitySelect?.(selectedActivity);
+        const activity = mockActivities.find((option) => option.id === id);
+        if (activity) dispatch(changeActivity(activity));
       }}
     >
       <SelectTrigger
@@ -37,7 +39,7 @@ export function Activity({ className }: {className?: string}) {
         align="start"
         className="w-[var(--radix-select-trigger-width)] min-w-0"
       >
-        {activities.map((option) => (
+        {mockActivities.map((option) => (
           <SelectItem key={option.id} value={option.id}>
             <span className="flex items-center gap-3">
               {option.icon && <Icon name={option.icon} />}

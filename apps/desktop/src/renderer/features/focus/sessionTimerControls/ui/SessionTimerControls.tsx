@@ -1,12 +1,13 @@
-import { Button } from "@ren/shared/ui/shadcn/button.tsx";
-import { useFocusTimerContext } from "../model";
 import { twMerge } from "tailwind-merge";
+import { Button } from "@ren/shared/ui/shadcn/button";
+import { useSessionTimerControls } from "../model/useSessionTimerControls";
 
-export function TimerControls({ className }: { className?: string }) {
-  const { isRunning, isPaused, onPause, onResume, onStop } =
-    useFocusTimerContext();
+export function SessionTimerControls({ className }: { className?: string }) {
+  const controls = useSessionTimerControls();
 
-  if (!isRunning) return null;
+  if (!controls) return null;
+
+  const { isPaused, togglePause, stop } = controls;
 
   return (
     <div
@@ -19,7 +20,7 @@ export function TimerControls({ className }: { className?: string }) {
           variant="timer"
           size="md"
           type="button"
-          onClick={onResume}
+          onClick={togglePause}
           className="px-5 py-2.5 text-sm font-semibold"
         >
           <span aria-hidden="true">▶</span> Resume
@@ -29,7 +30,7 @@ export function TimerControls({ className }: { className?: string }) {
           variant="timer"
           size="md"
           type="button"
-          onClick={onPause}
+          onClick={togglePause}
           className="px-5 py-2.5 text-sm font-semibold"
         >
           <span aria-hidden="true">Ⅱ</span> Pause
@@ -39,7 +40,7 @@ export function TimerControls({ className }: { className?: string }) {
         variant="timer"
         size="md"
         type="button"
-        onClick={onStop}
+        onClick={stop}
         className="px-5 py-2.5 text-sm font-semibold text-red-300 hover:bg-red-500/10"
       >
         <span aria-hidden="true">■</span> Stop
