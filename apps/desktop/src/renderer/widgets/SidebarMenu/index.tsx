@@ -1,4 +1,7 @@
-import { useSidebarSize, sidebarMenu } from "./model";
+import { useNavigate } from "react-router-dom";
+import { useStartFocusSession } from "@ren/features/focus/startFocusSession";
+import { ROUTES } from "@ren/shared/model/routes";
+import { useSidebarSize, getSidebarMenu } from "./model";
 import {
   MenuList,
   SidebarMenuLayer,
@@ -10,7 +13,12 @@ import {
 
 export function SidebarMenu() {
   const { compact, toggleSize } = useSidebarSize();
-  const [main, tools, more] = sidebarMenu;
+  const startFocusSession = useStartFocusSession();
+  const navigate = useNavigate();
+  const [main, tools, more] = getSidebarMenu(() => {
+    startFocusSession();
+    navigate(ROUTES.OVERVIEW);
+  });
 
   return (
     <SidebarMenuLayer compact={compact}>

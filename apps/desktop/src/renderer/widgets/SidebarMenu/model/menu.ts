@@ -1,7 +1,7 @@
 import { ROUTES } from "@ren/shared/model/routes";
 import type { MenuListProps } from "../ui/MenuList";
 
-export const sidebarMenu: MenuListProps[] = [
+export const getSidebarMenu = (onStartNow: () => void): MenuListProps[] => [
   {
     title: "Main",
     MenuItemList: [
@@ -36,8 +36,8 @@ export const sidebarMenu: MenuListProps[] = [
     MenuItemList: [
       {
         type: "btn",
-        label: "Start mow",
-        onClick: () => {},
+        label: "Start now",
+        onClick: onStartNow,
         iconName: "Lightning",
       },
       {
