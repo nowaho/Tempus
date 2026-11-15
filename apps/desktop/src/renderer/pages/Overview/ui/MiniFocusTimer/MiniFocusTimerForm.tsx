@@ -1,6 +1,7 @@
 import { useId } from "react";
+import { Controller } from "react-hook-form";
+import { ActivitySelectInput } from "@ren/features/ActivitySelectInput";
 import { useMiniFocusTimerForm } from "./model/useMiniFocusTimerForm";
-import { ActivitySelectInput } from "./ui/ActivitySelectInput";
 import { Icon } from "@ren/shared/ui/self";
 import { Button } from "@ren/shared/ui/shadcn/button";
 import { Input } from "@ren/shared/ui/shadcn/input";
@@ -17,10 +18,22 @@ export function MiniFocusTimerForm() {
       onSubmit={handleSubmit}
       className="flex w-[300px] flex-col gap-4 self-stretch rounded-3xl border border-[#333] p-5"
     >
-      <ActivitySelectInput
-        className="flex w-full flex-col gap-1.5"
+      <Controller
+        name="activityId"
         control={form.control}
-        activities={activitiesList}
+        render={({ field, fieldState }) => (
+          <ActivitySelectInput
+            className="flex w-full flex-col gap-1.5"
+            label="Activity *"
+            activities={activitiesList}
+            name={field.name}
+            value={field.value ?? ""}
+            onValueChange={field.onChange}
+            onBlur={field.onBlur}
+            inputRef={field.ref}
+            error={fieldState.error?.message}
+          />
+        )}
       />
       <div className="flex w-full flex-col gap-1.5">
         <label htmlFor={titleId}>Title *</label>
