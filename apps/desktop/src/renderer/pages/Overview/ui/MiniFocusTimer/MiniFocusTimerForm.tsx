@@ -16,7 +16,7 @@ export function MiniFocusTimerForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex w-[300px] flex-col gap-4 self-stretch rounded-3xl border border-[#333] p-5"
+      className="flex w-[500px] flex-col gap-4 self-stretch rounded-3xl border border-[#333] p-5"
     >
       <Controller
         name="activityId"

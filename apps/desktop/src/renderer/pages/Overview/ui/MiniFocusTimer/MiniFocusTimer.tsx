@@ -17,13 +17,13 @@ export function MiniFocusTimer({ className }: { className?: string }) {
     >
       <FocusTimer.Root
         state={timer}
-        className="relative flex w-fit flex-col items-center gap-5"
+        className="relative flex w-full flex-col items-center gap-5"
       >
         <SessionSwitcher
           className={
             timer.isRunning
-              ? "absolute top-0 left-full ml-5"
-              : "absolute -top-20 left-1/2 -translate-x-1/2"
+              ? "absolute top-0 right-35"
+              : "absolute -top-25 right-0 "
           }
         />
         <FocusTimer.Title />

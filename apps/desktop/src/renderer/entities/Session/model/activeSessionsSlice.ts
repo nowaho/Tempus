@@ -8,6 +8,10 @@ export interface ActiveSessionsState {
   sessions: Session[];
 }
 
+export type ActiveSessionChanges = Partial<
+  Pick<Session, "activity" | "title" | "description" | "startedAt">
+>;
+
 const initialState: ActiveSessionsState = {
   selectedSessionId: null,
   sessions: [],
@@ -46,15 +50,13 @@ export const activeSessionsSlice = createSlice({
       state.selectedSessionId = payload;
       if (payload !== null) ensureSelectedSession(state);
     },
-    /** Replace the current session's activity; null clears the activity. */
-    changeActivity: (
+    updateActiveSession: (
       state,
-      { payload }: PayloadAction<Session["activity"]>,
+      { payload }: PayloadAction<{ id: Session["id"]; changes: ActiveSessionChanges }>,
     ) => {
-      ensureSelectedSession(state);
-      const session = findActiveSession(state);
+      const session = state.sessions.find((item) => item.id === payload.id);
       if (!session) return;
-      session.activity = payload;
+      Object.assign(session, payload.changes);
     },
     /** Remove the current session and select the next. Middleware must read it before next(action). */
     endSession: (state) => {
@@ -94,7 +96,7 @@ export const {
   startSession,
   endSession,
   selectSession,
-  changeActivity,
+  updateActiveSession,
   toggleSession,
 } = activeSessionsSlice.actions;
 type SessionStoreState = { activeSessions: ActiveSessionsState };

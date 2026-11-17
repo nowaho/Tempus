@@ -1,3 +1,4 @@
+import { Layers } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   selectActiveSessions,
@@ -14,39 +15,42 @@ import { Icon } from "@ren/shared/ui/self";
 
 const NEW_SESSION = "__new_session__";
 
-export function SessionSwitcher({ className }: { className?: string }) {
+interface SessionSwitcherProps {
+  className?: string;
+  onAddSession?: () => void;
+}
+
+export function SessionSwitcher({
+  className,
+  onAddSession,
+}: SessionSwitcherProps) {
   const dispatch = useDispatch();
   const sessions = useSelector(selectActiveSessions);
   const selectedSession = useSelector(selectCurrentSession);
-  const isRunning = selectedSession !== null && selectedSession.endedAt === null;
-
-  if (sessions.length === 0) return null;
-
-  const showName = sessions.length > 1;
 
   return (
     <div className={className}>
       <Select
         value={selectedSession?.id ?? ""}
-        onValueChange={(id) =>
-          dispatch(selectSession(id === NEW_SESSION ? null : id))
-        }
+        onValueChange={(id) => {
+          if (id === NEW_SESSION) {
+            dispatch(selectSession(null));
+            onAddSession?.();
+            return;
+          }
+          dispatch(selectSession(id));
+        }}
       >
         <SelectTrigger
           aria-label="Select or add session"
-          className={`max-w-[240px] gap-3 rounded-2xl bg-[var(--custom-gray-800)] px-[26px] text-[16px] font-bold ${!isRunning ? "" : "justify-center [&>svg]:hidden"}`}
+          title="Select or add session"
+          className="w-12 justify-center rounded-xl bg-[var(--custom-gray-800)] p-0 text-foreground transition-colors hover:bg-accent hover:text-accent-foreground data-[size=default]:h-12 data-[state=open]:border-ring dark:bg-[var(--custom-gray-800)] dark:hover:bg-accent [&>svg:last-child]:hidden"
         >
-          {isRunning && !showName ? (
-            <Icon name="PlusIcon" />
-          ) : (
-            <span className="truncate">
-              {selectedSession?.title ?? "Select session"}
-            </span>
-          )}
+          <Layers className="size-6 text-inherit" aria-hidden="true" />
         </SelectTrigger>
         <SelectContent
           position="popper"
-          align={isRunning ? "end" : "start"}
+          align="center"
           className="min-w-[var(--radix-select-trigger-width)] max-w-[min(320px,calc(100vw-40px))]"
         >
           <SelectItem value={NEW_SESSION}>
@@ -54,7 +58,11 @@ export function SessionSwitcher({ className }: { className?: string }) {
             Add new session
           </SelectItem>
           {sessions.map((session) => (
-            <SelectItem key={session.id} value={session.id}>
+            <SelectItem
+              key={session.id}
+              value={session.id}
+              className="data-[state=checked]:bg-accent/60"
+            >
               <span className="flex min-w-0 flex-col items-start">
                 <span className="max-w-[240px] truncate font-semibold">
                   {session.title}

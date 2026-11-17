@@ -9,9 +9,9 @@ export {
   startSession,
   endSession,
   selectSession,
-  changeActivity,
+  updateActiveSession,
   toggleSession,
   selectActiveSessions,
   selectCurrentSession,
 } from "./model/activeSessionsSlice";
-export type { ActiveSessionsState } from "./model/activeSessionsSlice";
+export type { ActiveSessionChanges, ActiveSessionsState } from "./model/activeSessionsSlice";

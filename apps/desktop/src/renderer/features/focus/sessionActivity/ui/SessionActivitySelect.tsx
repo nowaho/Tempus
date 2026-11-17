@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { mockActivities } from "@ren/entities/Activity";
-import { changeActivity, selectCurrentSession } from "@ren/entities/Session";
+import { selectCurrentSession, updateActiveSession } from "@ren/entities/Session";
 import { ActivitySelectInput } from "@ren/features/ActivitySelectInput";
 
 export function SessionActivitySelect({ className }: { className?: string }) {
@@ -13,13 +13,12 @@ export function SessionActivitySelect({ className }: { className?: string }) {
       variant="inline"
       activities={mockActivities}
       value={session.activity?.id ?? ""}
-      onValueChange={(id) => {
-        if (!id) {
-          dispatch(changeActivity(null));
-          return;
-        }
-        const activity = mockActivities.find((option) => option.id === id);
-        if (activity) dispatch(changeActivity(activity));
+      onValueChange={(activityId) => {
+        const activity = activityId
+          ? mockActivities.find((option) => option.id === activityId)
+          : null;
+        if (activity === undefined) return;
+        dispatch(updateActiveSession({ id: session.id, changes: { activity } }));
       }}
       ariaLabel="Session activity"
       placeholder="Select Activity"

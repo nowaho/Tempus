@@ -41,7 +41,7 @@ export function Display({ className }: {className?: string}) {
   return (
     <p
       className={twMerge(
-        "pointer-events-none font-bold text-[64px]",
+        "pointer-events-none font-bold text-[64px] leading-none",
         className,
       )}
     >

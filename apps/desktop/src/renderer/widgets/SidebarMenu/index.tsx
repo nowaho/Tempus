@@ -17,7 +17,7 @@ export function SidebarMenu() {
   const navigate = useNavigate();
   const [main, tools, more] = getSidebarMenu(() => {
     startFocusSession();
-    navigate(ROUTES.OVERVIEW);
+    navigate(ROUTES.SESSIONS);
   });
 
   return (
