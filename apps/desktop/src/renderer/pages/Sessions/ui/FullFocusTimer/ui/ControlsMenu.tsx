@@ -1,4 +1,5 @@
 import { SessionSwitcher } from "@ren/features/focus/sessionSwitcher";
+import { FullscreenToggle } from "@ren/features/focus/fullscreenToggle";
 import { FormVisibleSwitcher } from "@ren/pages/Sessions/ui/FullFocusTimer/ui/FullFocusTimerParts.tsx";
 
 interface ControlsMenuProps {
@@ -15,6 +16,7 @@ export function ControlsMenu({setShowForm, isShowForm}: ControlsMenuProps) {
       rounded-2xl border border-border  p-2 "
     >
       <SessionSwitcher />
+      <FullscreenToggle />
       <FormVisibleSwitcher setShowForm={setShowForm} showForm={isShowForm}/>
     </div>
   );
