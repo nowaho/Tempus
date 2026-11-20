@@ -1,4 +1,6 @@
 import { twMerge } from "tailwind-merge";
+import { useState } from "react";
+import { TimerTextSize } from "@ren/features/focus/timerTextSize";
 import { FocusTimer, useFocusTimer } from "@ren/features/focus/focusTimer";
 import { SessionTimerControls } from "@ren/features/focus/sessionTimerControls";
 import { Button } from "@ren/shared/ui/shadcn/button";
@@ -24,17 +26,15 @@ export function MainLayout({ className, children }: MainLayout) {
 
 export function TimerFocus() {
   const timer = useFocusTimer();
+  const [size, setSize] = useState(128);
 
   return (
     <FocusTimer.Root
       state={timer}
-      className="@container relative flex h-screen min-w-0 flex-1 flex-col items-center justify-center gap-3"
+      className="@container relative flex h-screen max-h-[700px] flex-1 flex-col items-center justify-center gap-3"
     >
-      <FocusTimer.Display
-        className={
-          "text-[min(16cqw,8rem)] leading-none"
-        }
-      />
+      <TimerTextSize size={size} setSize={setSize} className="absolute top-0 right-0" />
+      <FocusTimer.Display style={{ fontSize: `${size}px` }} className="leading-none" />
       <FocusTimer.PauseDuration />
       <SessionTimerControls />
     </FocusTimer.Root>

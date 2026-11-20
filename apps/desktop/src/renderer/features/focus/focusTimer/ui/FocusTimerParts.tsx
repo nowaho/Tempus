@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
 import { formatTime } from "@ren/shared/utils/formatTime";
 import {
@@ -36,10 +36,11 @@ export function Title({
   );
 }
 
-export function Display({ className }: {className?: string}) {
+export function Display({ className, style }: {className?: string; style?: CSSProperties}) {
   const { seconds } = useFocusTimerContext();
   return (
     <p
+      style={style}
       className={twMerge(
         "pointer-events-none font-bold text-[64px] leading-none",
         className,
