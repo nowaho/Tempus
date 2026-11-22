@@ -3,7 +3,7 @@ import {
   endSession,
   selectCurrentSession,
   toggleSession,
-} from "@ren/entities/Session";
+} from "@/entities/Session";
 
 export function useSessionTimerControls() {
   const dispatch = useDispatch();

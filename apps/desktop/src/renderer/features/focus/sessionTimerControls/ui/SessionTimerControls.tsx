@@ -1,5 +1,5 @@
 import { twMerge } from "tailwind-merge";
-import { Button } from "@ren/shared/ui/shadcn/button";
+import { Button } from "@/shared/ui/shadcn/button";
 import { useSessionTimerControls } from "../model/useSessionTimerControls";
 
 export function SessionTimerControls({ className }: { className?: string }) {

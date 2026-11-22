@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
-import { formatTime } from "@ren/shared/utils/formatTime";
+import { formatTime } from "@/shared/utils/formatTime";
 import {
   FocusTimerContext,
   useFocusTimerContext,

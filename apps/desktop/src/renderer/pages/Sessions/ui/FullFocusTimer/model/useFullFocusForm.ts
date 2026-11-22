@@ -2,14 +2,14 @@ import { useEffect, useLayoutEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useController, useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
-import { mockActivities } from "@ren/entities/Activity";
+import { mockActivities } from "@/entities/Activity";
 import {
   updateActiveSession,
   type ActiveSessionChanges,
   type Session,
-} from "@ren/entities/Session";
-import { useStartFocusSession } from "@ren/features/focus/startFocusSession";
-import { useDebouncer } from "@ren/shared/hooks/useDebouncer";
+} from "@/entities/Session";
+import { useStartFocusSession } from "@/features/focus/startFocusSession";
+import { useDebouncer } from "@/shared/hooks/useDebouncer";
 import {
   createFullFocusFormSchema,
   formatSessionStart,

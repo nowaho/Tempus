@@ -5,7 +5,7 @@ import {
   ListControls,
 } from "./ui";
 import desktopIcon from "/desktopIcon.png?url"
-import { windowMenu } from "@ren/shared/ipc/window";
+import { windowMenu } from "@/shared/ipc/window";
 import { useWindowState } from "./model/useWindowState";
 
 const controls: MenuBtnProps[] = [

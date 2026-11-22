@@ -1,8 +1,8 @@
 import { twMerge } from "tailwind-merge";
-import { FocusTimer, useFocusTimer } from "@ren/features/focus/focusTimer";
-import { SessionActivitySelect } from "@ren/features/focus/sessionActivity";
-import { SessionSwitcher } from "@ren/features/focus/sessionSwitcher";
-import { SessionTimerControls } from "@ren/features/focus/sessionTimerControls";
+import { FocusTimer, useFocusTimer } from "@/features/focus/focusTimer";
+import { SessionActivitySelect } from "@/features/focus/sessionActivity";
+import { SessionSwitcher } from "@/features/focus/sessionSwitcher";
+import { SessionTimerControls } from "@/features/focus/sessionTimerControls";
 import { MiniFocusTimerForm } from "./MiniFocusTimerForm";
 
 export function MiniFocusTimer({ className }: { className?: string }) {

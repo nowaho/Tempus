@@ -1,4 +1,4 @@
-import type { IconName } from "@ren/shared/model/icons";
+import type { IconName } from "@/shared/model/icons";
 
 export type Activity = {
    id: string

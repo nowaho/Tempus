@@ -1,4 +1,4 @@
-import { WeeklyChartJs } from "@ren/entities/statistic";
+import { WeeklyChartJs } from "@/entities/statistic";
 import { BestActive, WeeklyAverage, WeeklyResultLayer, WeeklyResultStatsLayer, WeeklyResultTitle } from "./ui";
 
 const LABELS = ["M", "T", "W", "T", "F", "S", "S"];

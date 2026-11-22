@@ -1,5 +1,5 @@
 import { useDispatch } from "react-redux";
-import { startSession, type Session } from "@ren/entities/Session";
+import { startSession, type Session } from "@/entities/Session";
 
 type SessionDetails = Partial<Pick<Session, "activity" | "title" | "description">>;
 

@@ -1,4 +1,4 @@
-import { RecentSession } from "@ren/widgets/RecentSession";
+import { RecentSession } from "@/widgets/RecentSession";
 import { FullFocusTimer } from "./FullFocusTimer/FullFocusTimer";
 
 function SessionsPage() {

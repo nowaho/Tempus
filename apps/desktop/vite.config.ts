@@ -13,8 +13,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), svgr(), cspPlugin()],
   resolve: {
     alias: {
-      "@ren": path.resolve(import.meta.dirname, "./src/renderer"),
-      "@ipc": path.resolve(import.meta.dirname, "./src/shared/ipc"),
+      "@": path.resolve(import.meta.dirname, "./src/renderer"),
+      shared: path.resolve(import.meta.dirname, "./src/shared"),
     },
   },
   base: "./",

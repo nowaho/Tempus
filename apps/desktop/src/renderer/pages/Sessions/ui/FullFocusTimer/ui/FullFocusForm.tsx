@@ -1,4 +1,4 @@
-import type { Session } from "@ren/entities/Session";
+import type { Session } from "@/entities/Session";
 import { useFullFocusForm } from "../model/useFullFocusForm";
 import * as Form from "./FullFocusFormParts";
 

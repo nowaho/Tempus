@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Session } from "@ren/entities/Session";
+import type { Session } from "@/entities/Session";
 
 export function formatSessionStart(timestamp: number) {
   const date = new Date(timestamp);

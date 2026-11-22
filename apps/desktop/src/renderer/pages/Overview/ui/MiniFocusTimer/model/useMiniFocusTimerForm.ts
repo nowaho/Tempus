@@ -4,9 +4,9 @@ import {
   type MiniFocusTimerFormValues,
 } from "./miniFocusTimerFormSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useStartFocusSession } from "@ren/features/focus/startFocusSession";
+import { useStartFocusSession } from "@/features/focus/startFocusSession";
 
-import { mockActivities } from "@ren/entities/Activity";
+import { mockActivities } from "@/entities/Activity";
 
 export function useMiniFocusTimerForm() {
   const startFocusSession = useStartFocusSession();

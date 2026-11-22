@@ -2,9 +2,13 @@
   "compilerOptions": {
     "strict": true,
     "target": "ESNext",
-    "module": "NodeNext",
-    "rootDir": "./src",
-    "outDir": "./dist-electron",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "paths": {
+      "#/*": ["./src/main/*"],
+      "shared/*": ["./src/shared/*"]
+    },
     "skipLibCheck": true,
     "types": [
       "node"
@@ -13,6 +17,6 @@
   "include": [
     "src/app/main",
     "src/main",
-    "src/shared/ipc"
+    "src/shared"
   ]
 }

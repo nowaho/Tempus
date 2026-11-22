@@ -1,5 +1,5 @@
-import { ProgressBar, type ProgressBarProps } from "@ren/shared/ui/self/ProgressBar";
-import { formatMinutes } from "@ren/shared/utils/formatMinutes";
+import { ProgressBar, type ProgressBarProps } from "@/shared/ui/self/ProgressBar";
+import { formatMinutes } from "@/shared/utils/formatMinutes";
 
 export type ActivityProgressBarProps = ProgressBarProps
 

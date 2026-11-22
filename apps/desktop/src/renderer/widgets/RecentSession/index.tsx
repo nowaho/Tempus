@@ -1,5 +1,5 @@
-import type { SessionTableProps } from "@ren/entities/Session";
-import { SessionOptions } from "@ren/features/SessionOptions";
+import type { SessionTableProps } from "@/entities/Session";
+import { SessionOptions } from "@/features/SessionOptions";
 import { useRecentSessions } from "./model/useRecentSessions";
 import * as Recent from "./ui/RecentSessionParts";
 

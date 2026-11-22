@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Maximize, Minimize } from "lucide-react";
-import { Button } from "@ren/shared/ui/shadcn/button";
+import { Button } from "@/shared/ui/shadcn/button";
 
 export function FullscreenToggle() {
   const [isFullscreen, setIsFullscreen] = useState(!!document.fullscreenElement);

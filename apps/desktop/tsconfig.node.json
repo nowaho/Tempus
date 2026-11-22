@@ -5,9 +5,13 @@
     "lib": ["ES2023"],
     "types": ["node"],
     "skipLibCheck": true,
+    "paths": {
+      "shared/*": ["./src/shared/*"]
+    },
 
     /* Bundler mode */
-    "module": "nodenext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
@@ -19,5 +23,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "vite.preload.config.ts", "src/app/preload"]
+  "include": ["vite.config.ts", "vite.electron.config.ts", "src/app/preload"]
 }

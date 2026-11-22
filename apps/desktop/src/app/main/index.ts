@@ -1,11 +1,10 @@
 import { app, BrowserWindow } from "electron";
-import path from "path";
-import { fileURLToPath } from "node:url";
+import path from "node:path";
 import {
   fullScreenKeymap,
   registerMenuIpcHandlers,
   watchWindowState,
-} from "../../main/features/window-controls/index.js";
+} from "#/features/window-controls";
 
 registerMenuIpcHandlers();
 
@@ -17,7 +16,7 @@ const createWindow = () => {
     show: false,
     frame: false,
     webPreferences: {
-      preload: fileURLToPath(new URL("../preload/index.cjs", import.meta.url)),
+      preload: path.join(import.meta.dirname, "../preload/index.cjs"),
     },
   });
   win.maximize()

@@ -1,4 +1,4 @@
-import { ROUTES } from "@ren/shared/model/routes";
+import { ROUTES } from "@/shared/model/routes";
 import type { MenuListProps } from "../ui/MenuList";
 
 export const getSidebarMenu = (onStartNow: () => void): MenuListProps[] => [

@@ -1,6 +1,6 @@
 export {};
 import type { FC, SVGProps } from "react";
-import type { ElectronApi } from "./src/shared/ipc/window";
+import type { ElectronApi } from "shared/ipc/window";
 
 declare global {
   type Icon = FC<SVGProps<SVGSVGElement>>;

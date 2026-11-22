@@ -1,4 +1,4 @@
-import type { Session } from "@ren/entities/Session";
+import type { Session } from "@/entities/Session";
 
 const toSeconds = (milliseconds: number) =>
   Math.max(0, Math.floor(milliseconds / 1000));

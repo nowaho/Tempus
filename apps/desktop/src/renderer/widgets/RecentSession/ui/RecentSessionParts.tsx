@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { twMerge } from "tailwind-merge";
-import { SessionTable, type SessionTableProps } from "@ren/entities/Session";
-import { ROUTES } from "@ren/shared/model/routes";
+import { SessionTable, type SessionTableProps } from "@/entities/Session";
+import { ROUTES } from "@/shared/model/routes";
 
 export function Root({
   children,

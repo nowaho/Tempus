@@ -1,11 +1,11 @@
-import { SessionTable } from "@ren/entities/Session";
-import { SessionOptions } from "@ren/features/SessionOptions";
+import { SessionTable } from "@/entities/Session";
+import { SessionOptions } from "@/features/SessionOptions";
 import { StatisticsPreview } from "./StatisticsPreview";
 import { createTimelinePreviewSessions, sessionTablePreviewSessions } from "../model/previewSessions";
-import { WeeklyChartJs } from "@ren/entities/statistic";
+import { WeeklyChartJs } from "@/entities/statistic";
 import { useState } from "react";
-import { SessionTimeline, timelineRanges, type TimelineRange } from "@ren/widgets/SessionTimeline";
-import { Button } from "@ren/shared/ui/shadcn/button";
+import { SessionTimeline, timelineRanges, type TimelineRange } from "@/widgets/SessionTimeline";
+import { Button } from "@/shared/ui/shadcn/button";
 
 function StatisticsPage() {
   const [timelineRange, setTimelineRange] = useState<TimelineRange>("day");

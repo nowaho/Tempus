@@ -1,6 +1,6 @@
 import { BrowserWindow, ipcMain } from "electron";
 
-import { WINDOW_CHANNELS, type WindowState } from "../../../../shared/ipc/window.js";
+import { WINDOW_CHANNELS, type WindowState } from "shared/ipc/window";
 
 // getter state of window
 export function getWindowState(win: BrowserWindow) {

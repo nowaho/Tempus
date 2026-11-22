@@ -1,6 +1,6 @@
-import { Button } from "@ren/shared/ui/shadcn/button";
+import { Button } from "@/shared/ui/shadcn/button";
 import type { ReactNode } from "react";
-import { useTextOverflow } from "@ren/shared/hooks/useTextOverflow";
+import { useTextOverflow } from "@/shared/hooks/useTextOverflow";
 import { Tooltip } from "radix-ui";
 
 export function OverflowText({

@@ -1,9 +1,9 @@
 import { twMerge } from "tailwind-merge";
 import { useState } from "react";
-import { TimerTextSize } from "@ren/features/focus/timerTextSize";
-import { FocusTimer, useFocusTimer } from "@ren/features/focus/focusTimer";
-import { SessionTimerControls } from "@ren/features/focus/sessionTimerControls";
-import { Button } from "@ren/shared/ui/shadcn/button";
+import { TimerTextSize } from "@/features/focus/timerTextSize";
+import { FocusTimer, useFocusTimer } from "@/features/focus/focusTimer";
+import { SessionTimerControls } from "@/features/focus/sessionTimerControls";
+import { Button } from "@/shared/ui/shadcn/button";
 import { PanelRightClose, PanelRightOpen } from "lucide-react";
 
 interface MainLayout {

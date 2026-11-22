@@ -4,14 +4,14 @@ import {
   selectActiveSessions,
   selectCurrentSession,
   selectSession,
-} from "@ren/entities/Session";
+} from "@/entities/Session";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-} from "@ren/shared/ui/shadcn/select";
-import { Icon } from "@ren/shared/ui/self";
+} from "@/shared/ui/shadcn/select";
+import { Icon } from "@/shared/ui/self";
 
 const NEW_SESSION = "__new_session__";
 

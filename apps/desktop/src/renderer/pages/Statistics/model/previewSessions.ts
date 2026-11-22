@@ -1,4 +1,4 @@
-import type { Session } from "@ren/entities/Session";
+import type { Session } from "@/entities/Session";
 
 export function createTimelinePreviewSessions(now = Date.now()): Session[] {
   const hour = 60 * 60 * 1000;

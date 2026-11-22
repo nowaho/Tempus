@@ -1,8 +1,8 @@
 import { useSessionOptions } from "../model/useSessionOptions";
 import { DropdownMenu } from "radix-ui";
 import { Ellipsis, Copy } from "lucide-react";
-import { Button } from "@ren/shared/ui/shadcn/button";
-import type { Session } from "@ren/entities/Session";
+import { Button } from "@/shared/ui/shadcn/button";
+import type { Session } from "@/entities/Session";
 
 export function SessionOptions({
   session,

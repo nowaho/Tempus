@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { Slider } from "@ren/shared/ui/shadcn/slider";
+import { Slider } from "@/shared/ui/shadcn/slider";
 
 interface TimerTextSizeProps {
   size: number;

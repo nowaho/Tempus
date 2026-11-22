@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import { useStartFocusSession } from "@ren/features/focus/startFocusSession";
-import { ROUTES } from "@ren/shared/model/routes";
+import { useStartFocusSession } from "@/features/focus/startFocusSession";
+import { ROUTES } from "@/shared/model/routes";
 import { useSidebarSize, getSidebarMenu } from "./model";
 import {
   MenuList,

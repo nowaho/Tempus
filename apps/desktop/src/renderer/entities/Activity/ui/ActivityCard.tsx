@@ -1,6 +1,6 @@
 import type { Activity } from "../types";
-import { formatMinutes } from "@ren/shared/utils/formatMinutes";
-import { Icon, ProgressBar } from "@ren/shared/ui/self"
+import { formatMinutes } from "@/shared/utils/formatMinutes";
+import { Icon, ProgressBar } from "@/shared/ui/self"
 
 export function ActivityCard(
   {

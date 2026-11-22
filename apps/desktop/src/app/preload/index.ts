@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer } from "electron";
-import { WINDOW_CHANNELS, type ElectronApi, type WindowState } from "../../shared/ipc/window.js";
+import { WINDOW_CHANNELS, type ElectronApi, type WindowState } from "shared/ipc/window";
 
 const apiElectron: ElectronApi = {
   menu: {

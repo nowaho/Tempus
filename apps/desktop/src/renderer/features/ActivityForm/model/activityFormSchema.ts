@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ICONS } from "@ren/shared/model/icons";
+import { ICONS } from "@/shared/model/icons";
 
 export const activityFormSchema = z.object({
   name: z.string().trim().min(3, "Enter a name with at least 3 characters."),

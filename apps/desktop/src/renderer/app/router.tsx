@@ -1,4 +1,4 @@
-  import {ROUTES} from '@ren/shared/model/routes'
+  import {ROUTES} from '@/shared/model/routes'
   import {createHashRouter} from "react-router-dom"
   import {App} from "../app"
 
@@ -8,19 +8,19 @@
       children: [
         {
           path: ROUTES.OVERVIEW,
-          lazy: () => import("@ren/pages/Overview")
+          lazy: () => import("@/pages/Overview")
         },
         {
           path: ROUTES.SESSIONS,
-          lazy: () => import("@ren/pages/Sessions")
+          lazy: () => import("@/pages/Sessions")
         },
         {
           path: ROUTES.STATISTICS,
-          lazy: () => import("@ren/pages/Statistics")
+          lazy: () => import("@/pages/Statistics")
         },
         {
           path: ROUTES.ACTIVITIES,
-          lazy: () => import("@ren/pages/ActivityPage")
+          lazy: () => import("@/pages/ActivityPage")
         },
         {
           path: ROUTES.SETTINGS,
@@ -28,7 +28,7 @@
         },
         {
           path: "*",
-          lazy: () => import("@ren/pages/NotFound")
+          lazy: () => import("@/pages/NotFound")
         }
       ]
     }

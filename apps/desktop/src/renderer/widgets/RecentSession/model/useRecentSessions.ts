@@ -4,7 +4,7 @@ import {
   type SessionTableProps,
   selectActiveSessions,
   selectCurrentSession,
-} from "@ren/entities/Session";
+} from "@/entities/Session";
 
 export function useRecentSessions(
   version: NonNullable<SessionTableProps["version"]>,

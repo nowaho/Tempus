@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { cn } from "@ren/shared/lib/utils";
+import { cn } from "@/shared/lib/utils";
 
 function Textarea({ className, ...props }: ComponentProps<"textarea">) {
   return (

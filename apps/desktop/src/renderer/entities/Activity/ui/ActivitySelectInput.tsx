@@ -2,15 +2,15 @@ import { X } from "lucide-react";
 import { useId, useRef, type RefCallback } from "react";
 import { twMerge } from "tailwind-merge";
 import type { Activity } from "../types";
-import { Button } from "@ren/shared/ui/shadcn/button";
+import { Button } from "@/shared/ui/shadcn/button";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@ren/shared/ui/shadcn/select";
-import { Icon } from "@ren/shared/ui/self";
+} from "@/shared/ui/shadcn/select";
+import { Icon } from "@/shared/ui/self";
 
 const NO_ACTIVITY = "__no_activity__";
 

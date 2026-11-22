@@ -1,4 +1,4 @@
-import type { Session } from "@ren/entities/Session";
+import type { Session } from "@/entities/Session";
 
 export type TimelineRange = "8h" | "16h" | "day";
 

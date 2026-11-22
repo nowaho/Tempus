@@ -1,5 +1,5 @@
-import {ActivityProgressBar } from "@ren/entities/Activity";
-import type { Activity } from "@ren/entities/Activity";
+import {ActivityProgressBar } from "@/entities/Activity";
+import type { Activity } from "@/entities/Activity";
 import { Link } from "react-router-dom";
 
 interface ActivityPlanListProps {

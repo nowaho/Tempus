@@ -1,5 +1,5 @@
-import { SessionSwitcher } from "@ren/features/focus/sessionSwitcher";
-import { FullscreenToggle } from "@ren/features/focus/fullscreenToggle";
+import { SessionSwitcher } from "@/features/focus/sessionSwitcher";
+import { FullscreenToggle } from "@/features/focus/fullscreenToggle";
 import { FormVisibleSwitcher } from "./FullFocusTimerParts";
 
 interface ControlsMenuProps {

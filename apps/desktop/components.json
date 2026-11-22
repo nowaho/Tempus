@@ -12,10 +12,10 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "components": "@ren/shared",
-    "ui": "@ren/shared/ui/shadcn",
-    "utils": "@ren/shared/lib/utils",
-    "lib": "@ren/shared/lib",
-    "hooks": "@ren/shared/hooks"
+    "components": "@/shared",
+    "ui": "@/shared/ui/shadcn",
+    "utils": "@/shared/lib/utils",
+    "lib": "@/shared/lib",
+    "hooks": "@/shared/hooks"
   }
 }

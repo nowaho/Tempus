@@ -1,4 +1,4 @@
-import { getIconPath, type IconName } from '@ren/shared/model/icons.ts'
+import { getIconPath, type IconName } from '@/shared/model/icons.ts'
 import { twMerge } from 'tailwind-merge'
 
 export interface IconProps {

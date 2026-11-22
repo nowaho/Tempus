@@ -1,8 +1,8 @@
 import {Outlet, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { TopMenuBar } from "@ren/widgets/TopMenuBar";
-import { SidebarMenu } from "@ren/widgets/SidebarMenu";
-import { ROUTES } from "@ren/shared/model/routes";
+import { TopMenuBar } from "@/widgets/TopMenuBar";
+import { SidebarMenu } from "@/widgets/SidebarMenu";
+import { ROUTES } from "@/shared/model/routes";
 
 const sidebarPaths: readonly string[] = [
   ROUTES.OVERVIEW,

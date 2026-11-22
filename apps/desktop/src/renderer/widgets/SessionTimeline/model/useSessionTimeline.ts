@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Session } from "@ren/entities/Session";
+import type { Session } from "@/entities/Session";
 import { getTimelineNavigation, getTimelineTicks, getTimelineWindow, layoutSessions } from "./timeline";
 import type { TimelineRange } from "./timeline";
 

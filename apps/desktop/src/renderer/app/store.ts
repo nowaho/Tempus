@@ -1,5 +1,5 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
-import { activeSessionsReducer } from "@ren/entities/Session";
+import { activeSessionsReducer } from "@/entities/Session";
 
 export const rootReducer = combineReducers({
   activeSessions: activeSessionsReducer,

@@ -1,5 +1,5 @@
 import {ActivityPlanLayer, ActivityPlanList, ActivityPlanTitle} from './ui'
-import { mockActivities } from "@ren/entities/Activity";
+import { mockActivities } from "@/entities/Activity";
 
 export function ActivityPlan({ className, actionClassName }: { className?: string; actionClassName?: string }) {
   return (

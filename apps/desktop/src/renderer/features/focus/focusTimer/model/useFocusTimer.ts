@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { selectCurrentSession } from "@ren/entities/Session";
+import { selectCurrentSession } from "@/entities/Session";
 import { getSessionTiming } from "./getSessionTiming.ts";
 
 export function useFocusTimer() {

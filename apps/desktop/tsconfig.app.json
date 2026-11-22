@@ -9,8 +9,8 @@
     "skipLibCheck": true,
 
     "paths": {
-      "@ren/*": ["./src/renderer/*"],
-      "@ipc/*": ["./src/shared/ipc/*"]
+      "@/*": ["./src/renderer/*"],
+      "shared/*": ["./src/shared/*"]
     },
 
     /* Bundler mode */
