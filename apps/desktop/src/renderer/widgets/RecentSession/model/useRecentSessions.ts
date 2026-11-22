@@ -1,4 +1,4 @@
-import { useAppSelector } from "@ren/app/hooks";
+import { useSelector } from "react-redux";
 import {
   mockSessions,
   type SessionTableProps,
@@ -9,8 +9,8 @@ import {
 export function useRecentSessions(
   version: NonNullable<SessionTableProps["version"]>,
 ) {
-  const activeSessions = useAppSelector(selectActiveSessions);
-  const selectedSession = useAppSelector(selectCurrentSession);
+  const activeSessions = useSelector(selectActiveSessions);
+  const selectedSession = useSelector(selectCurrentSession);
   const currentSession =
     selectedSession?.endedAt === null ? selectedSession : null;
   const sessionsById = new Map(

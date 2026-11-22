@@ -6,7 +6,7 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useStartFocusSession } from "@ren/features/focus/startFocusSession";
 
-import { mockActivities } from "@ren/entities/Activity/api/mocksActivity";
+import { mockActivities } from "@ren/entities/Activity";
 
 export function useMiniFocusTimerForm() {
   const startFocusSession = useStartFocusSession();

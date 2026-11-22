@@ -1,4 +1,4 @@
-import type { Activity } from "./types";
+import type { Activity } from "../types";
 import { formatMinutes } from "@ren/shared/utils/formatMinutes";
 import { Icon, ProgressBar } from "@ren/shared/ui/self"
 

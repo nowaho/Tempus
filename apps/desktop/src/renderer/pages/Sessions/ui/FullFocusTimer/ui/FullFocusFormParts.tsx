@@ -1,6 +1,6 @@
 import { useId, type ComponentProps } from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
-import { ActivitySelectInput } from "@ren/features/ActivitySelectInput";
+import { ActivitySelectInput } from "@ren/entities/Activity";
 import { Button } from "@ren/shared/ui/shadcn/button";
 import { Input } from "@ren/shared/ui/shadcn/input";
 import { Label } from "@ren/shared/ui/shadcn/label";

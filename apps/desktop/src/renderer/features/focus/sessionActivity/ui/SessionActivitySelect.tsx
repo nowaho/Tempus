@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { mockActivities } from "@ren/entities/Activity";
 import { selectCurrentSession, updateActiveSession } from "@ren/entities/Session";
-import { ActivitySelectInput } from "@ren/features/ActivitySelectInput";
+import { ActivitySelectInput } from "@ren/entities/Activity";
 
 export function SessionActivitySelect({ className }: { className?: string }) {
   const dispatch = useDispatch();

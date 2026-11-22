@@ -1,12 +1,11 @@
 import { app, BrowserWindow } from "electron";
 import path from "path";
-import { isDev } from "./util.js";
-import { getPreloadPath } from "./pathResoler.js";
+import { fileURLToPath } from "node:url";
 import {
   fullScreenKeymap,
   registerMenuIpcHandlers,
   watchWindowState,
-} from "./menu.js";
+} from "../../main/features/window-controls/index.js";
 
 registerMenuIpcHandlers();
 
@@ -18,12 +17,12 @@ const createWindow = () => {
     show: false,
     frame: false,
     webPreferences: {
-      preload: getPreloadPath(),
+      preload: fileURLToPath(new URL("../preload/index.cjs", import.meta.url)),
     },
   });
   win.maximize()
   win.show()
-  if (isDev()) {
+  if (process.env.NODE_ENV === "development") {
     win.loadURL("http://localhost:5123");
   } else {
     win.loadFile(path.join(app.getAppPath(), "/dist-react/index.html"));

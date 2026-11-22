@@ -1,7 +1,7 @@
  import {ActivityPlan} from "@ren/widgets/ActivityPlan";
  import { WeeklyResult } from "@ren/widgets/WeeklyResult";
  import { RecentSession } from "@ren/widgets/RecentSession";
- import { StatsHeader, MiniFocusTimer } from "./ui";
+ import { StatsHeader, MiniFocusTimer } from "./index";
 
 function OverviewPage() {
   return (

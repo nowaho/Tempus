@@ -5,24 +5,25 @@ import {
   ListControls,
 } from "./ui";
 import desktopIcon from "/desktopIcon.png?url"
-import { useWindowState } from "@ren/shared/hooks/useWindowState";
+import { windowMenu } from "@ren/shared/ipc/window";
+import { useWindowState } from "./model/useWindowState";
 
 const controls: MenuBtnProps[] = [
   {
     role: "minimize",
-    onClick: () => window.electron.menu.minimize(),
+    onClick: () => windowMenu.minimize(),
     children: <>&#8211;</>,
     label: "Minimize"
   },
   {
     role: "toggleMaximize",
-    onClick: () => window.electron.menu.toggleMaximize(),
+    onClick: () => windowMenu.toggleMaximize(),
     children: <>&#9633;</>,
     label: "toggleMaximize"
   },
   {
     role: "close",
-    onClick: () => window.electron.menu.close(),
+    onClick: () => windowMenu.close(),
     children: <>&#10005;</>,
     label: "Close"
   },

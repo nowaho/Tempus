@@ -1,10 +1,6 @@
 import { BrowserWindow, ipcMain } from "electron";
 
-export interface WindowState {
-  isMinimized: boolean;
-  isMaximized: boolean;
-  isFullScreen: boolean;
-}
+import { WINDOW_CHANNELS, type WindowState } from "../../../../shared/ipc/window.js";
 
 // getter state of window
 export function getWindowState(win: BrowserWindow) {
@@ -21,7 +17,7 @@ export function watchWindowState(win: BrowserWindow) {
   // send current state
   const send = () => {
     if (win.isDestroyed()) return;
-    win.webContents.send("window:state", getWindowState(win));
+    win.webContents.send(WINDOW_CHANNELS.state, getWindowState(win));
   };
 
   // window state listeners
@@ -49,28 +45,28 @@ export function fullScreenKeymap(win: BrowserWindow) {
     }
 
     // send new state
-    win.webContents.send("window:state", getWindowState(win));
+    win.webContents.send(WINDOW_CHANNELS.state, getWindowState(win));
   });
 }
 
 // register window state handlers like minimize, toggleMaximize, close
 export function registerMenuIpcHandlers() {
-  ipcMain.on("window:minimize", (e) => {
+  ipcMain.on(WINDOW_CHANNELS.minimize, (e) => {
     BrowserWindow.fromWebContents(e.sender)?.minimize();
   });
 
-  ipcMain.on("window:toggleMaximize", (e) => {
+  ipcMain.on(WINDOW_CHANNELS.toggleMaximize, (e) => {
     const win = BrowserWindow.fromWebContents(e.sender);
     if (!win) return;
     if (win.isMaximized()) win.unmaximize();
     else win.maximize();
   });
 
-  ipcMain.on("window:close", (e) => {
+  ipcMain.on(WINDOW_CHANNELS.close, (e) => {
     BrowserWindow.fromWebContents(e.sender)?.close();
   });
 
-  ipcMain.handle("window:getState", (e): WindowState => {
+  ipcMain.handle(WINDOW_CHANNELS.getState, (e): WindowState => {
     const win = BrowserWindow.fromWebContents(e.sender);
     if (!win) throw new Error("Window not found");
     return getWindowState(win);

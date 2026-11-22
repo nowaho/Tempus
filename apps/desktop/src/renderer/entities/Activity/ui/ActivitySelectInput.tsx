@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import { useId, useRef, type RefCallback } from "react";
 import { twMerge } from "tailwind-merge";
-import type { Activity } from "@ren/entities/Activity";
+import type { Activity } from "../types";
 import { Button } from "@ren/shared/ui/shadcn/button";
 import {
   Select,

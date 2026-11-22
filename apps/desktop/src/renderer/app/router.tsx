@@ -8,19 +8,19 @@
       children: [
         {
           path: ROUTES.OVERVIEW,
-          lazy: () => import("@ren/pages/Overview/Overview.page")
+          lazy: () => import("@ren/pages/Overview")
         },
         {
           path: ROUTES.SESSIONS,
-          lazy: () => import("@ren/pages/Sessions/Sessions.page")
+          lazy: () => import("@ren/pages/Sessions")
         },
         {
           path: ROUTES.STATISTICS,
-          lazy: () => import("@ren/pages/Statistics/Statistics.page")
+          lazy: () => import("@ren/pages/Statistics")
         },
         {
           path: ROUTES.ACTIVITIES,
-          lazy: () => import("@ren/pages/ActivityPage/Activity.page")
+          lazy: () => import("@ren/pages/ActivityPage")
         },
         {
           path: ROUTES.SETTINGS,
@@ -28,7 +28,7 @@
         },
         {
           path: "*",
-          lazy: () => import("@ren/pages/NotFound/NotFound.page")
+          lazy: () => import("@ren/pages/NotFound")
         }
       ]
     }

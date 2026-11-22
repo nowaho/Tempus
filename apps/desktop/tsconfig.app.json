@@ -9,9 +9,8 @@
     "skipLibCheck": true,
 
     "paths": {
-      "@/*": ["./src/*"],
       "@ren/*": ["./src/renderer/*"],
-      "@main/*": ["./src/main/*"]
+      "@ipc/*": ["./src/shared/ipc/*"]
     },
 
     /* Bundler mode */
@@ -28,6 +27,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"],
-  "exclude": ["src/main"]
+  "include": ["src/app/renderer", "src/renderer"]
 }

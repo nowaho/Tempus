@@ -8,17 +8,19 @@ import { cspPlugin } from "./cspConfig.ts";
 
 // https://vite.dev/config/
 export default defineConfig({
+  root: path.resolve(import.meta.dirname, "src/app/renderer"),
+  publicDir: path.resolve(import.meta.dirname, "public"),
   plugins: [react(), tailwindcss(), svgr(), cspPlugin()],
   resolve: {
     alias: {
-      "@": path.resolve(import.meta.dirname, "./src"),
       "@ren": path.resolve(import.meta.dirname, "./src/renderer"),
-      "@main": path.resolve(import.meta.dirname, "./src/main"),
+      "@ipc": path.resolve(import.meta.dirname, "./src/shared/ipc"),
     },
   },
   base: "./",
   build: {
-    outDir: "dist-react",
+    outDir: path.resolve(import.meta.dirname, "dist-react"),
+    emptyOutDir: true,
   },
   server: {
     port: 5123,

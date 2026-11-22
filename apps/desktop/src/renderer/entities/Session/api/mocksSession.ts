@@ -1,4 +1,4 @@
-import { mockActivities } from "@ren/entities/Activity";
+import { mockActivities } from "@ren/entities/Activity/@x/session";
 import type { Session } from "../types";
 
 export const mockSessions: Session[] = [

@@ -1,8 +1,8 @@
 import { SessionTable } from "@ren/entities/Session";
 import { SessionOptions } from "@ren/features/SessionOptions";
-import { StatisticsPreview } from "./ui/StatisticsPreview";
-import { createTimelinePreviewSessions, sessionTablePreviewSessions } from "./model/previewSessions";
-import { WeeklyChartJs } from "@ren/entities/statistic/ui";
+import { StatisticsPreview } from "./StatisticsPreview";
+import { createTimelinePreviewSessions, sessionTablePreviewSessions } from "../model/previewSessions";
+import { WeeklyChartJs } from "@ren/entities/statistic";
 import { useState } from "react";
 import { SessionTimeline, timelineRanges, type TimelineRange } from "@ren/widgets/SessionTimeline";
 import { Button } from "@ren/shared/ui/shadcn/button";

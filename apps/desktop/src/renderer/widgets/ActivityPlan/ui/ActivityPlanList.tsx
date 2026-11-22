@@ -1,4 +1,4 @@
-import {ActivityProgressBar } from "@ren/entities/Activity/ui";
+import {ActivityProgressBar } from "@ren/entities/Activity";
 import type { Activity } from "@ren/entities/Activity";
 import { Link } from "react-router-dom";
 

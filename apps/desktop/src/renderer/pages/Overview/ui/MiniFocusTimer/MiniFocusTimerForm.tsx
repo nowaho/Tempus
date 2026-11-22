@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { Controller } from "react-hook-form";
-import { ActivitySelectInput } from "@ren/features/ActivitySelectInput";
+import { ActivitySelectInput } from "@ren/entities/Activity";
 import { useMiniFocusTimerForm } from "./model/useMiniFocusTimerForm";
 import { Icon } from "@ren/shared/ui/self";
 import { Button } from "@ren/shared/ui/shadcn/button";

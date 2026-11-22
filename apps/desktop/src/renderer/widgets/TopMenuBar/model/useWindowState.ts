@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
-type WindowState = Awaited<ReturnType<typeof window.electron.menu.getState>>;
+import type { WindowState } from "@ipc/window";
+import { windowMenu } from "@ren/shared/ipc/window";
 
 export function useWindowState() {
   const [state, setState] = useState<WindowState>({
@@ -10,8 +11,8 @@ export function useWindowState() {
   });
 
   useEffect(() => {
-    window.electron.menu.getState().then(setState);
-    return window.electron.menu.onStateChange(setState);
+    windowMenu.getState().then(setState);
+    return windowMenu.onStateChange(setState);
   }, []);
 
   return state;

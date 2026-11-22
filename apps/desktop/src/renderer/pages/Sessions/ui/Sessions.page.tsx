@@ -1,5 +1,5 @@
 import { RecentSession } from "@ren/widgets/RecentSession";
-import { FullFocusTimer } from "@ren/pages/Sessions/ui/FullFocusTimer/FullFocusTimer.tsx";
+import { FullFocusTimer } from "./FullFocusTimer/FullFocusTimer";
 
 function SessionsPage() {
   return (

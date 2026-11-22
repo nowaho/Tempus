@@ -1,5 +1,5 @@
 import { ActivityCard, mockActivities } from "@ren/entities/Activity";
-import { ActivityPageHeader } from "./ui";
+import { ActivityPageHeader } from "./index";
 import { Button } from "@ren/shared/ui/shadcn/button";
 import { useState } from "react";
 import { ActivityForm } from "@ren/features/ActivityForm";

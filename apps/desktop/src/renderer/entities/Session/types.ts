@@ -1,4 +1,4 @@
-import type { Activity } from "@ren/entities/Activity";
+import type { Activity } from "@ren/entities/Activity/@x/session";
 
 export interface Session {
   /** Unique identifier of the session. */
