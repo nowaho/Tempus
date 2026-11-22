@@ -21,10 +21,10 @@ const createWindow = () => {
   });
   win.maximize()
   win.show()
-  if (process.env.NODE_ENV === "development") {
-    win.loadURL("http://localhost:5123");
+  if (process.env['ELECTRON_RENDERER_URL']) {
+    void win.loadURL(process.env['ELECTRON_RENDERER_URL']);
   } else {
-    win.loadFile(path.join(app.getAppPath(), "/dist-react/index.html"));
+    void win.loadFile(path.join(app.getAppPath(), "dist-react/index.html"));
   }
 
   fullScreenKeymap(win);

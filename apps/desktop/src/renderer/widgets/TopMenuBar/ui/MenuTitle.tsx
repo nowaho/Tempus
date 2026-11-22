@@ -1,13 +1,14 @@
+import type { Image } from "shared/types";
+
 interface MenuTitleProps {
-  imgUrl: string;
-  altText: string;
+  image: Image;
   title: string;
 }
 
-export function MenuTitle({ imgUrl, altText, title }: MenuTitleProps) {
+export function MenuTitle({ image, title }: MenuTitleProps) {
   return (
     <span className="flex items-center gap-2 p-2  text-white">
-      <img src={imgUrl} alt={altText} height={20} width={20} />
+      <img {...image} />
       {title}
     </span>
   );

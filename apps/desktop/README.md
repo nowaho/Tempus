@@ -1,6 +1,6 @@
 # Tempus Desktop
 
-Run `npm run dev` from `apps/desktop` to start Vite and Electron. Use `npm run build` to check and build the React renderer, `npm run transpile:electron` to build main and preload, or `npm run dist:win` to package both builds for Windows.
+Run `npm run dev` from `apps/desktop` to start Vite and Electron together. Renderer edits use Vite HMR. Main edits restart Electron, and preload edits reload the renderer. Use `npm run build` to type-check and build all three entry points, `npm run preview` to open the built app, or `npm run dist:win` to build and package the Windows app.
 
 ## Source layout
 
@@ -29,6 +29,6 @@ Within the renderer, slices can import from lower layers. Import another slice t
 
 When someone clicks the maximize button, the top menu calls the renderer IPC adapter. The adapter calls `window.electron.menu.toggleMaximize()`, which preload exposes via Electron's context bridge. Preload sends the shared channel to the native window handler. The handler acts on the window associated with the sender, and window state updates travel back through the bridge.
 
-Vite resolves aliases while bundling main and preload. It emits preload as a single CommonJS file so it can load inside Electron's sandbox. The main build loads that file relative to its own location, including when the application is packaged.
+`electron.vite.config.ts` configures the three processes with `electron-vite`. The development server passes its URL to main through `ELECTRON_RENDERER_URL`. Preload is built as a single CommonJS file so it can load inside Electron's sandbox. The main build loads that file relative to its own location, including when the application is packaged.
 
 [Feature-Sliced Design for Electron](https://fsd.how/docs/guides/tech/with-electron/) · [Electron process model](https://www.electronjs.org/docs/latest/tutorial/process-model)

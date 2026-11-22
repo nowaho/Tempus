@@ -35,7 +35,10 @@ export function TopMenuBar() {
   return (
     <>
       <TopMenuBarLayer isFullScreen={isFullScreen}>
-        <MenuTitle imgUrl={desktopIcon} altText="" title="Tempus" />
+        <MenuTitle
+          image={{ src: desktopIcon, alt: "", height: 20, width: 20 }}
+          title="Tempus"
+        />
         <ListControls controls={controls} />
       </TopMenuBarLayer>
     </>

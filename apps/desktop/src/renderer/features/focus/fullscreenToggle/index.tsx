@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Maximize, Minimize } from "lucide-react";
 import { Button } from "@/shared/ui/shadcn/button";
+import type { Icon } from "shared/types";
 
 export function FullscreenToggle() {
   const [isFullscreen, setIsFullscreen] = useState(!!document.fullscreenElement);
@@ -26,7 +27,7 @@ export function FullscreenToggle() {
   }
 
   const label = isFullscreen ? "Exit fullscreen" : "Enter fullscreen";
-  const Icon = isFullscreen ? Minimize : Maximize;
+  const ToggleIcon: Icon = isFullscreen ? Minimize : Maximize;
 
   return (
     <>
@@ -39,7 +40,7 @@ export function FullscreenToggle() {
         onClick={toggleFullscreen}
         className="size-12 rounded-xl bg-[var(--custom-gray-800)] text-foreground [&_svg]:size-6"
       >
-        <Icon aria-hidden="true" />
+        <ToggleIcon aria-hidden="true" />
       </Button>
       {error && <span role="alert" className="max-w-48 text-xs text-destructive">{error}</span>}
     </>

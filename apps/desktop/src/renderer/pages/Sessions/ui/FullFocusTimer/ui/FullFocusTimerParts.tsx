@@ -5,6 +5,7 @@ import { FocusTimer, useFocusTimer } from "@/features/focus/focusTimer";
 import { SessionTimerControls } from "@/features/focus/sessionTimerControls";
 import { Button } from "@/shared/ui/shadcn/button";
 import { PanelRightClose, PanelRightOpen } from "lucide-react";
+import type { Icon } from "shared/types";
 
 interface MainLayout {
   className?: string;
@@ -46,7 +47,7 @@ export function FormVisibleSwitcher({ showForm, setShowForm, }: {
   setShowForm: (visible: boolean) => void;
 }) {
   const label = showForm ? "Hide form" : "Show form";
-  const Icon = showForm ? PanelRightClose : PanelRightOpen;
+  const ToggleIcon: Icon = showForm ? PanelRightClose : PanelRightOpen;
 
   return (
     <Button
@@ -59,7 +60,7 @@ export function FormVisibleSwitcher({ showForm, setShowForm, }: {
       onClick={() => setShowForm(!showForm)}
       className="size-12 rounded-xl bg-[var(--custom-gray-800)] text-foreground [&_svg]:size-6"
     >
-      <Icon aria-hidden="true" />
+      <ToggleIcon aria-hidden="true" />
     </Button>
   );
 }
