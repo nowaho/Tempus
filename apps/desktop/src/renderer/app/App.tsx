@@ -1,7 +1,7 @@
 import {Outlet, useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
 import { TopMenuBar } from "@/widgets/TopMenuBar";
 import { SidebarMenu } from "@/widgets/SidebarMenu";
+import { useWindowState } from "@/shared/ipc/useWindowState";
 import { ROUTES } from "@/shared/model/routes";
 
 const sidebarPaths: readonly string[] = [
@@ -14,19 +14,13 @@ const sidebarPaths: readonly string[] = [
 
 export function App() {
   const { pathname } = useLocation();
-  const [isFullscreen, setIsFullscreen] = useState(!!document.fullscreenElement);
+  const { isFullScreen } = useWindowState();
 
-  useEffect(() => {
-    const sync = () => setIsFullscreen(!!document.fullscreenElement);
-    document.addEventListener("fullscreenchange", sync);
-    return () => document.removeEventListener("fullscreenchange", sync);
-  }, []);
-
-  const showSidebar = sidebarPaths.includes(pathname) && !isFullscreen;
+  const showSidebar = sidebarPaths.includes(pathname) && !isFullScreen;
 
   return (
     <div className="flex flex-col h-screen bg-(image:--bg-linear-main) bg-cover bg-center bg-no-repeat bg-fixed">
-      <TopMenuBar />
+      <TopMenuBar isFullScreen={isFullScreen} />
       <div className="flex flex-row h-full gap-[17px] p-[17px] overflow-y-auto">
         {showSidebar && <SidebarMenu />}
         <Outlet />

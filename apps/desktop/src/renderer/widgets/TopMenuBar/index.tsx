@@ -6,7 +6,6 @@ import {
 } from "./ui";
 import desktopIcon from "/desktopIcon.png?url"
 import { windowMenu } from "@/shared/ipc/window";
-import { useWindowState } from "./model/useWindowState";
 
 const controls: MenuBtnProps[] = [
   {
@@ -29,9 +28,7 @@ const controls: MenuBtnProps[] = [
   },
 ];
 
-export function TopMenuBar() {
-  const { isFullScreen } = useWindowState();
-
+export function TopMenuBar({ isFullScreen }: { isFullScreen: boolean }) {
   return (
     <>
       <TopMenuBarLayer isFullScreen={isFullScreen}>

@@ -3,7 +3,7 @@ import { BrowserWindow, ipcMain } from "electron";
 import { WINDOW_CHANNELS, type WindowState } from "shared/ipc/window";
 
 // getter state of window
-export function getWindowState(win: BrowserWindow) {
+export function getWindowState(win: BrowserWindow): WindowState {
   return {
     isMinimized: win.isMinimized(),
     isMaximized: win.isMaximized(),
@@ -29,6 +29,10 @@ export function watchWindowState(win: BrowserWindow) {
   win.on("leave-full-screen", send);
 }
 
+function toggleFullscreen(win: BrowserWindow) {
+  win.setFullScreen(!win.isFullScreen());
+}
+
 // Show full screen and hide full screen by F11 and Escape
 export function fullScreenKeymap(win: BrowserWindow) {
   win.webContents.on("before-input-event", (event, input) => {
@@ -37,15 +41,12 @@ export function fullScreenKeymap(win: BrowserWindow) {
 
     // toggle full screen logic
     if (input.key === "F11") {
-      win.setFullScreen(!win.isFullScreen());
+      toggleFullscreen(win);
       event.preventDefault();
     } else if (input.key === "Escape" && win.isFullScreen()) {
       win.setFullScreen(false);
       event.preventDefault();
     }
-
-    // send new state
-    win.webContents.send(WINDOW_CHANNELS.state, getWindowState(win));
   });
 }
 
@@ -60,6 +61,12 @@ export function registerMenuIpcHandlers() {
     if (!win) return;
     if (win.isMaximized()) win.unmaximize();
     else win.maximize();
+  });
+
+  ipcMain.handle(WINDOW_CHANNELS.toggleFullscreen, (event) => {
+    const win = BrowserWindow.fromWebContents(event.sender);
+    if (!win) throw new Error("Window not found");
+    toggleFullscreen(win);
   });
 
   ipcMain.on(WINDOW_CHANNELS.close, (e) => {

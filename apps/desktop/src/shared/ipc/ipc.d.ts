@@ -1,4 +1,4 @@
-import type { ElectronApi } from "./window";
+import type { ElectronApi } from "./api";
 
 declare global {
   interface Window {
