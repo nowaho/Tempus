@@ -28,16 +28,14 @@ const controls: MenuBtnProps[] = [
   },
 ];
 
-export function TopMenuBar({ isFullScreen }: { isFullScreen: boolean }) {
+export function TopMenuBar() {
   return (
-    <>
-      <TopMenuBarLayer isFullScreen={isFullScreen}>
-        <MenuTitle
-          image={{ src: desktopIcon, alt: "", height: 20, width: 20 }}
-          title="Tempus"
-        />
-        <ListControls controls={controls} />
-      </TopMenuBarLayer>
-    </>
+    <TopMenuBarLayer>
+      <MenuTitle
+        image={{ src: desktopIcon, alt: "", height: 20, width: 20 }}
+        title="Tempus"
+      />
+      <ListControls controls={controls} />
+    </TopMenuBarLayer>
   );
 }
