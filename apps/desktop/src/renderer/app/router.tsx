@@ -24,7 +24,7 @@
         },
         {
           path: ROUTES.SETTINGS,
-          element: <div>Settings</div>
+          lazy: () => import("@/pages/Settings")
         },
         {
           path: "*",

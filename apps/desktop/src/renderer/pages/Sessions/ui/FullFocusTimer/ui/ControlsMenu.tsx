@@ -1,13 +1,14 @@
 import { SessionSwitcher } from "@/features/focus/sessionSwitcher";
 import { FullscreenToggle } from "@/features/focus/fullscreenToggle";
 import { FormVisibleSwitcher } from "./FullFocusTimerParts";
+import { TimerSettingsDialog } from "./TimerSettingsDialog";
 
 interface ControlsMenuProps {
   setShowForm: (visible: boolean) => void
   isShowForm: boolean
 }
 
-export function ControlsMenu({setShowForm, isShowForm}: ControlsMenuProps) {
+export function ControlsMenu({ setShowForm, isShowForm }: ControlsMenuProps) {
   return (
     <div
       role="group"
@@ -17,7 +18,8 @@ export function ControlsMenu({setShowForm, isShowForm}: ControlsMenuProps) {
     >
       <SessionSwitcher />
       <FullscreenToggle />
-      <FormVisibleSwitcher setShowForm={setShowForm} showForm={isShowForm}/>
+      <FormVisibleSwitcher setShowForm={setShowForm} showForm={isShowForm} />
+      <TimerSettingsDialog />
     </div>
   );
 }
