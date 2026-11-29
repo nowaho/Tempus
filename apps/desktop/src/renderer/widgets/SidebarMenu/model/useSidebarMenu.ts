@@ -1,6 +1,6 @@
 import { matchPath, useLocation } from "react-router-dom";
-import { useSidebarPreferences } from "@/shared/hooks/useSidebarPreferences";
 import { ROUTES } from "@/shared/model/routes";
+import { usePreference } from "@/shared/model/preferences";
 
 // Routes such as the not-found page use the app layout without a sidebar.
 const allowedSidebarPaths = [
@@ -13,10 +13,13 @@ const allowedSidebarPaths = [
 
 export function useSidebarMenu(isFullScreen: boolean) {
   const { pathname } = useLocation();
-  const { isShowSidebarInSessionsFullscreen } = useSidebarPreferences();
+  const [showSidebarInSessionsFullscreen] = usePreference(
+    "sessions",
+    "showSidebarInSessionsFullscreen",
+  );
 
   const isSidebarInAllowedPaths = allowedSidebarPaths.some((path) => matchPath(path, pathname));
   const isSessionsFullscreen = isFullScreen && Boolean(matchPath(ROUTES.SESSIONS, pathname));
 
-  return isSidebarInAllowedPaths && (!isSessionsFullscreen || isShowSidebarInSessionsFullscreen);
+  return isSidebarInAllowedPaths && (!isSessionsFullscreen || showSidebarInSessionsFullscreen);
 }

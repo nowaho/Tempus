@@ -1,12 +1,10 @@
-import { SidebarFullscreenPreference } from "@/features/sidebarPreferences";
+import { SessionDisplayPreferences } from "@/features/focus/sessionDisplayPreferences";
 
 export function Component() {
   return (
-    <section className="flex flex-col gap-4">
+    <section className="flex w-full min-w-0 max-w-lg flex-col gap-4">
       <h1 className="text-xl font-semibold">Settings</h1>
-      <form>
-        <SidebarFullscreenPreference />
-      </form>
+      <SessionDisplayPreferences />
     </section>
   );
 }

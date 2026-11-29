@@ -1,5 +1,5 @@
 import { Settings } from "lucide-react";
-import { SidebarFullscreenPreference } from "@/features/sidebarPreferences";
+import { SessionDisplayPreferences } from "@/features/focus/sessionDisplayPreferences";
 import { Button } from "@/shared/ui/shadcn/button";
 import {
   Dialog,
@@ -25,7 +25,7 @@ export function TimerSettingsDialog() {
       <DialogContent aria-describedby={undefined}>
         <DialogTitle className="text-2xl">Timer settings</DialogTitle>
         <div className="mt-4">
-          <SidebarFullscreenPreference />
+          <SessionDisplayPreferences />
         </div>
       </DialogContent>
     </Dialog>

@@ -1,8 +1,8 @@
 import { twMerge } from "tailwind-merge";
-import { useState } from "react";
 import { TimerTextSize } from "@/features/focus/timerTextSize";
 import { FocusTimer, useFocusTimer } from "@/features/focus/focusTimer";
 import { SessionTimerControls } from "@/features/focus/sessionTimerControls";
+import { usePreference } from "@/shared/model/preferences";
 import { Button } from "@/shared/ui/shadcn/button";
 import { PanelRightClose, PanelRightOpen } from "lucide-react";
 import type { Icon } from "shared/types";
@@ -27,25 +27,24 @@ export function MainLayout({ className, children }: MainLayout) {
 
 export function TimerFocus() {
   const timer = useFocusTimer();
-  const [size, setSize] = useState(128);
+  const [textSize] = usePreference("sessions", "timerTextSize");
+  const [showTimerControls] = usePreference("sessions", "showTimerControls");
 
   return (
     <FocusTimer.Root
       state={timer}
       className="@container relative flex h-screen max-h-[700px] flex-1 flex-col items-center justify-center gap-3"
     >
-      <TimerTextSize size={size} setSize={setSize} className="absolute top-0 right-0" />
-      <FocusTimer.Display style={{ fontSize: `${size}px` }} className="leading-none" />
+      <TimerTextSize className="absolute top-0 right-0"/>
+      <FocusTimer.Display style={{ fontSize: `${textSize}px` }} className="leading-none" />
       <FocusTimer.PauseDuration />
-      <SessionTimerControls />
+      {showTimerControls && <SessionTimerControls />}
     </FocusTimer.Root>
   );
 }
 
-export function FormVisibleSwitcher({ showForm, setShowForm, }: {
-  showForm: boolean;
-  setShowForm: (visible: boolean) => void;
-}) {
+export function FormVisibleSwitcher() {
+  const [showForm, setShowForm] = usePreference("sessions", "showForm");
   const label = showForm ? "Hide form" : "Show form";
   const ToggleIcon: Icon = showForm ? PanelRightClose : PanelRightOpen;
 
