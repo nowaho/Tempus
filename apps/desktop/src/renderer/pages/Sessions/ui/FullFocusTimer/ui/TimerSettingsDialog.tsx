@@ -1,5 +1,5 @@
 import { Settings } from "lucide-react";
-import { SessionDisplayPreferences } from "@/features/focus/sessionDisplayPreferences";
+import { SessionDisplayPreferences } from "@/features/settings/sessionDisplayPreferences";
 import { Button } from "@/shared/ui/shadcn/button";
 import {
   Dialog,
@@ -24,7 +24,7 @@ export function TimerSettingsDialog() {
       </DialogTrigger>
       <DialogContent aria-describedby={undefined}>
         <DialogTitle className="text-2xl">Timer settings</DialogTitle>
-        <div className="mt-4">
+        <div className="mt-3 divide-y divide-border">
           <SessionDisplayPreferences />
         </div>
       </DialogContent>

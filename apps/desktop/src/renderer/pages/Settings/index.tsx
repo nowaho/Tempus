@@ -1,10 +1,10 @@
-import { SessionDisplayPreferences } from "@/features/focus/sessionDisplayPreferences";
+import { SettingsPreferences } from "./widgets/SettingsPreferences";
 
 export function Component() {
   return (
-    <section className="flex w-full min-w-0 max-w-lg flex-col gap-4">
+    <section className="flex w-full min-w-0 max-w-lg flex-col gap-3">
       <h1 className="text-xl font-semibold">Settings</h1>
-      <SessionDisplayPreferences />
+      <SettingsPreferences />
     </section>
   );
 }

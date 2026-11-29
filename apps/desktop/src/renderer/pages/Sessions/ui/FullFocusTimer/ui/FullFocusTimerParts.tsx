@@ -1,11 +1,11 @@
 import { twMerge } from "tailwind-merge";
-import { TimerTextSize } from "@/features/focus/timerTextSize";
 import { FocusTimer, useFocusTimer } from "@/features/focus/focusTimer";
 import { SessionTimerControls } from "@/features/focus/sessionTimerControls";
 import { usePreference } from "@/shared/model/preferences";
 import { Button } from "@/shared/ui/shadcn/button";
 import { PanelRightClose, PanelRightOpen } from "lucide-react";
 import type { Icon } from "shared/types";
+import { useFullTimerPreference } from "../model/useFullTimerPreference";
 
 interface MainLayout {
   className?: string;
@@ -27,17 +27,15 @@ export function MainLayout({ className, children }: MainLayout) {
 
 export function TimerFocus() {
   const timer = useFocusTimer();
-  const [textSize] = usePreference("sessions", "timerTextSize");
-  const [showTimerControls] = usePreference("sessions", "showTimerControls");
+  const { timerTextSize, showPauseDuration, showTimerControls } = useFullTimerPreference();
 
   return (
     <FocusTimer.Root
       state={timer}
-      className="@container relative flex h-screen max-h-[700px] flex-1 flex-col items-center justify-center gap-3"
+      className="@container flex h-screen max-h-[700px] flex-1 flex-col items-center justify-center gap-3"
     >
-      <TimerTextSize className="absolute top-0 right-0"/>
-      <FocusTimer.Display style={{ fontSize: `${textSize}px` }} className="leading-none" />
-      <FocusTimer.PauseDuration />
+      <FocusTimer.Display style={{ fontSize: `${timerTextSize}px` }} className="leading-none" />
+      {showPauseDuration && <FocusTimer.PauseDuration />}
       {showTimerControls && <SessionTimerControls />}
     </FocusTimer.Root>
   );

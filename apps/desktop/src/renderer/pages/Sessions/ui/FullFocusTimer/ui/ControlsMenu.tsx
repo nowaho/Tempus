@@ -1,5 +1,5 @@
 import { SessionSwitcher } from "@/features/focus/sessionSwitcher";
-import { FullscreenToggle } from "@/features/focus/fullscreenToggle";
+import { FullscreenToggle } from "@/features/fullscreenToggle";
 import { FormVisibleSwitcher } from "./FullFocusTimerParts";
 import { TimerSettingsDialog } from "./TimerSettingsDialog";
 

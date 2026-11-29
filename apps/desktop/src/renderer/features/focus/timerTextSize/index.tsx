@@ -1,25 +1,49 @@
-import { useId } from "react";
-import { SESSION_TIMER_TEXT_SIZE_LIMITS, usePreference } from "@/shared/model/preferences";
-import { Slider } from "@/shared/ui/shadcn/slider";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { SESSION_TIMER_TEXT_SIZE_LIMITS, sessionPreferenceText } from "@/shared/model/preferences";
+import { PreferenceRow } from "@/shared/ui/self";
+import { Button } from "@/shared/ui/shadcn/button";
+import { Input } from "@/shared/ui/shadcn/input";
 
-export function TimerTextSize({className}: {className?: string}) {
-  const [size, setSize] = usePreference("sessions", "timerTextSize");
-  const inputId = useId();
+const { min, max } = SESSION_TIMER_TEXT_SIZE_LIMITS;
+const timerTextSizeFormSchema = z.object({
+  textSize: z.number().int().min(min).max(max),
+});
+
+type TimerTextSizeFormValues = z.infer<typeof timerTextSizeFormSchema>;
+
+export function TimerTextSize({ size, onApply }: { size: number; onApply: (size: number) => void }) {
+  const form = useForm<TimerTextSizeFormValues>({
+    resolver: zodResolver(timerTextSizeFormSchema),
+    defaultValues: { textSize: size },
+  });
+
+  const handleSubmit = form.handleSubmit((data) => {
+    onApply(data.textSize);
+  });
 
   return (
-    <div className={className}>
-      <label id={inputId} className="block text-center text-xs text-muted-foreground">
-        Timer text size · {size} px
-      </label>
-      <Slider
-        aria-labelledby={inputId}
-        value={[size]}
-        onValueChange={([value]) => setSize(value)}
-        min={SESSION_TIMER_TEXT_SIZE_LIMITS.min}
-        max={SESSION_TIMER_TEXT_SIZE_LIMITS.max}
-        step={1}
-        className="mt-3 w-48"
-      />
-    </div>
+    <form onSubmit={handleSubmit}>
+      <PreferenceRow {...sessionPreferenceText.timerTextSize} className="max-sm:grid-cols-1">
+        {(controlProps) => (
+          <div className="flex items-center gap-2">
+            <Input
+              {...controlProps}
+              {...form.register("textSize", { valueAsNumber: true })}
+              type="number"
+              min={min}
+              max={max}
+              step={1}
+              required
+              className="w-28"
+            />
+            <Button type="submit" variant="outline" className="h-9 rounded-md px-3 py-0 text-sm">
+              Apply
+            </Button>
+          </div>
+        )}
+      </PreferenceRow>
+    </form>
   );
 }

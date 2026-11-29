@@ -7,6 +7,7 @@ const sessionsSchema = z.object({
   showSidebarInSessionsFullscreen: z.catch(z.boolean(), false),
   showForm: z.catch(z.boolean(), true),
   showTimerControls: z.catch(z.boolean(), true),
+  showPauseDuration: z.catch(z.boolean(), true),
   timerTextSize: z.catch(
     z.int().check(
       z.minimum(SESSION_TIMER_TEXT_SIZE_LIMITS.min),
