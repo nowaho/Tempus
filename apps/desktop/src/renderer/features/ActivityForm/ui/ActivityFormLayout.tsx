@@ -1,18 +1,13 @@
 import type { ReactNode } from "react";
 import { ICONS } from "@/shared/model/icons";
-import { Icon } from "@/shared/ui/self/Icon";
-import { Textarea } from "@/shared/ui/shadcn/textarea";
-import { Input } from "@/shared/ui/shadcn/input";
-import { Label } from "@/shared/ui/shadcn/label";
-import { Button } from "@/shared/ui/shadcn/button";
-import { RadioGroup, RadioGroupItem } from "@/shared/ui/shadcn/radio-group";
+import { Button, Icon, Input, Label, RadioGroup, RadioGroupItem, Textarea } from "@/shared/ui";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/shared/ui/shadcn/select";
+} from "@/shared/ui";
 
 import { Controller } from "react-hook-form";
 import {

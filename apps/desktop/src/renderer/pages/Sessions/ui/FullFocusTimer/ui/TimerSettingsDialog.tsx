@@ -1,12 +1,12 @@
 import { Settings } from "lucide-react";
 import { SessionDisplayPreferences } from "@/features/settings/sessionDisplayPreferences";
-import { Button } from "@/shared/ui/shadcn/button";
+import { Button } from "@/shared/ui";
 import {
   Dialog,
   DialogContent,
   DialogTitle,
   DialogTrigger,
-} from "@/shared/ui/shadcn/dialog";
+} from "@/shared/ui";
 
 export function TimerSettingsDialog() {
   return (

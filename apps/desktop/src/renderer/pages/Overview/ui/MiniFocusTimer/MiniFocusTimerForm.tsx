@@ -3,9 +3,7 @@ import { Controller } from "react-hook-form";
 import { ActivitySelectInput } from "@/entities/Activity";
 import { useMiniFocusTimerForm } from "./model/useMiniFocusTimerForm";
 import { Icon } from "@/shared/ui/self";
-import { Button } from "@/shared/ui/shadcn/button";
-import { Input } from "@/shared/ui/shadcn/input";
-import { Textarea } from "@/shared/ui/shadcn/textarea";
+import { Button, Input, Textarea } from "@/shared/ui";
 
 export function MiniFocusTimerForm() {
   const { form, handleSubmit, activitiesList } = useMiniFocusTimerForm();

@@ -1,8 +1,7 @@
-import { Button } from "@/shared/ui/shadcn/button";
+import { Button, Icon } from "@/shared/ui";
 import { NavLink } from "react-router-dom";
 import type { Route } from "@/shared/model/routes.ts";
 import type { IconName } from "@/shared/model/icons";
-import { Icon } from "@/shared/ui/self/Icon";
 
 export interface SidebarBtnProps {
   type: "btn";

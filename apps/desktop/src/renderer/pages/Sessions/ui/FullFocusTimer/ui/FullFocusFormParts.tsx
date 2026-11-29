@@ -1,10 +1,7 @@
 import { useId, type ComponentProps } from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { ActivitySelectInput } from "@/entities/Activity";
-import { Button } from "@/shared/ui/shadcn/button";
-import { Input } from "@/shared/ui/shadcn/input";
-import { Label } from "@/shared/ui/shadcn/label";
-import { Textarea } from "@/shared/ui/shadcn/textarea";
+import { Button, Input, Label, Textarea } from "@/shared/ui";
 
 export function Root({
   children,

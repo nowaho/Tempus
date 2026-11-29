@@ -1,4 +1,4 @@
-export { Icon, type IconProps } from './Icon'
-export { ProgressBar, type ProgressBarProps } from './ProgressBar'
-export { PreferenceRow } from './PreferenceRow'
-export { PreferenceItem } from './PreferenceItem'
+export * from "./Icon";
+export * from "./ProgressBar";
+export * from "./PreferenceRow";
+export * from "./PreferenceItem";

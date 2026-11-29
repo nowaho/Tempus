@@ -10,7 +10,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-} from "@/shared/ui/shadcn/select";
+} from "@/shared/ui";
 import { Icon } from "@/shared/ui/self";
 
 const NEW_SESSION = "__new_session__";

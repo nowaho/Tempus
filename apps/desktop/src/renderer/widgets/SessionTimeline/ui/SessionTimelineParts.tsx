@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import { cn } from "@/shared/lib/utils";
-import { TooltipProvider } from "@/shared/ui/shadcn/tooltip";
+import { Button, TooltipProvider } from "@/shared/ui";
 import { formatClockTime } from "@/shared/utils/formatDate";
 import { timelineRanges } from "../model/ranges";
 import { TimelineContext, useTimelineContext } from "../model/TimelineContext";
@@ -8,7 +8,6 @@ import { useSessionTimeline } from "../model/useSessionTimeline";
 import type { TimelineOptions } from "../model/useSessionTimeline";
 import { TimelineSession } from "./TimelineSession";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "@/shared/ui/shadcn/button";
 
 export type TimelineRootProps = TimelineOptions & Omit<ComponentProps<"section">, keyof TimelineOptions>;
 

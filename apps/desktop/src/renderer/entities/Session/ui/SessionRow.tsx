@@ -1,6 +1,6 @@
 import type { Session } from "../types";
 import { getSessionDisplay } from "../model/getSessionDisplay";
-import { Icon } from "@/shared/ui/self/Icon";
+import { Icon } from "@/shared/ui";
 import { OverflowText } from "./OverflowText";
 import type { SessionTableProps } from "./SessionTable";
 

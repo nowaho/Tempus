@@ -1,5 +1,5 @@
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
-import { Button } from "@/shared/ui/shadcn/button";
+import { Button } from "@/shared/ui";
 
 interface SidebarSizeToggleProps {
   compact: boolean;

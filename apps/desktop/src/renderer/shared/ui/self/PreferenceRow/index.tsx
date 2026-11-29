@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from "react";
 import { cn } from "@/shared/lib/utils";
-import { Label } from "@/shared/ui/shadcn/label";
+import { Label } from "@/shared/ui/shadcn";
 
 interface PreferenceRowProps {
   title: string;

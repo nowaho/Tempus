@@ -1,4 +1,4 @@
-import { Button } from "@/shared/ui/shadcn/button";
+import { Button } from "@/shared/ui";
 export interface MenuBtnProps {
   onClick: () => void;
   children: React.ReactNode;

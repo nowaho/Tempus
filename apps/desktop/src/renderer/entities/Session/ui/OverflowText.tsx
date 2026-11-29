@@ -1,4 +1,4 @@
-import { Button } from "@/shared/ui/shadcn/button";
+import { Button } from "@/shared/ui";
 import type { ReactNode } from "react";
 import { useTextOverflow } from "@/shared/hooks/useTextOverflow";
 import { Tooltip } from "radix-ui";

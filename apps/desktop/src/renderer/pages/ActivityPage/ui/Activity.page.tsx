@@ -1,6 +1,6 @@
 import { ActivityCard, mockActivities } from "@/entities/Activity";
 import { ActivityPageHeader } from "./index";
-import { Button } from "@/shared/ui/shadcn/button";
+import { Button } from "@/shared/ui";
 import { useState } from "react";
 import { ActivityForm } from "@/features/ActivityForm";
 import {
@@ -9,7 +9,7 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "@/shared/ui/shadcn/dialog";
+} from "@/shared/ui";
 
 function ActivityPage() {
   const [open, setOpen] = useState(false);

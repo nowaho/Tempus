@@ -1,4 +1,4 @@
-import { Icon } from "@/shared/ui/self/Icon";
+import { Icon } from "@/shared/ui";
 import type { IconName } from "@/shared/model/icons";
 
 export type StatsCardProps = {

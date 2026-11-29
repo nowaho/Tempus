@@ -5,7 +5,7 @@ import { createTimelinePreviewSessions, sessionTablePreviewSessions } from "../m
 import { WeeklyChartJs } from "@/entities/statistic";
 import { useState } from "react";
 import { SessionTimeline, timelineRanges, type TimelineRange } from "@/widgets/SessionTimeline";
-import { Button } from "@/shared/ui/shadcn/button";
+import { Button } from "@/shared/ui";
 
 function StatisticsPage() {
   const [timelineRange, setTimelineRange] = useState<TimelineRange>("day");

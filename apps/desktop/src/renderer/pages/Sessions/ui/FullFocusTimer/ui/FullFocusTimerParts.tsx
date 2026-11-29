@@ -2,7 +2,7 @@ import { twMerge } from "tailwind-merge";
 import { FocusTimer, useFocusTimer } from "@/features/focus/focusTimer";
 import { SessionTimerControls } from "@/features/focus/sessionTimerControls";
 import { usePreference } from "@/shared/model/preferences";
-import { Button } from "@/shared/ui/shadcn/button";
+import { Button } from "@/shared/ui";
 import { PanelRightClose, PanelRightOpen } from "lucide-react";
 import type { Icon } from "shared/types";
 import { useFullTimerPreference } from "../model/useFullTimerPreference";

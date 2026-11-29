@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Maximize, Minimize } from "lucide-react";
 import { useWindowState } from "@/shared/ipc/useWindowState.ts";
 import { windowMenu } from "@/shared/ipc/window.ts";
-import { Button } from "@/shared/ui/shadcn/button.tsx";
+import { Button } from "@/shared/ui";
 import type { Icon } from "shared/types";
 
 export function FullscreenToggle() {

@@ -1,5 +1,5 @@
 import type { Session } from "@/entities/Session";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui/shadcn/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui";
 import { formatDate } from "@/shared/utils/formatDate";
 import { formatTime } from "@/shared/utils/formatTime";
 import { TIMELINE_ROW_HEIGHT } from "../model/useSessionTimeline";
