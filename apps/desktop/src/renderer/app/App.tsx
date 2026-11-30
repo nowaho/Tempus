@@ -3,6 +3,7 @@ import { TopMenuBar } from "@/widgets/TopMenuBar";
 import { SidebarMenu } from "@/widgets/SidebarMenu";
 import { useSidebarMenu } from "@/widgets/SidebarMenu/model/useSidebarMenu";
 import { useWindowState } from "@/shared/ipc/useWindowState";
+import { NotificationContainer } from "./NotificationContainer";
 
 export function App() {
   const { isFullScreen } = useWindowState();
@@ -15,6 +16,7 @@ export function App() {
         {showSidebar && <SidebarMenu />}
         <Outlet />
       </div>
+      <NotificationContainer />
     </div>
   );
 }
