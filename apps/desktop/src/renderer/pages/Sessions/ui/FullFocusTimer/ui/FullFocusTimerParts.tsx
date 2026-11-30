@@ -32,7 +32,7 @@ export function TimerFocus() {
   return (
     <FocusTimer.Root
       state={timer}
-      className="@container flex h-screen max-h-[700px] flex-1 flex-col items-center justify-center gap-3"
+      className="@container flex h-screen max-h-[800px] flex-1 flex-col items-center justify-center gap-3"
     >
       <FocusTimer.Display style={{ fontSize: `${timerTextSize}px` }} className="leading-none" />
       {showPauseDuration && <FocusTimer.PauseDuration />}

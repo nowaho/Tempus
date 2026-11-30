@@ -1,26 +1,28 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { SESSION_TIMER_TEXT_SIZE_LIMITS, sessionPreferenceText } from "@/shared/model/preferences";
-import { PreferenceRow } from "@/shared/ui/self";
-import { Button } from "@/shared/ui/shadcn/button";
-import { Input } from "@/shared/ui/shadcn/input";
+import { SESSION_TIMER_TEXT_SIZE_LIMITS, usePreference } from "@/shared/model/preferences";
+import {sessionPreferenceText} from '../../model/sessionPreferenceText.ts'
+import { Button, Input, PreferenceRow } from "@/shared/ui";
 
 const { min, max } = SESSION_TIMER_TEXT_SIZE_LIMITS;
+
 const timerTextSizeFormSchema = z.object({
   textSize: z.number().int().min(min).max(max),
 });
 
 type TimerTextSizeFormValues = z.infer<typeof timerTextSizeFormSchema>;
 
-export function TimerTextSize({ size, onApply }: { size: number; onApply: (size: number) => void }) {
+export function TimerTextSize() {
+  const [size, setSize] = usePreference("sessions", "timerTextSize")
+
   const form = useForm<TimerTextSizeFormValues>({
     resolver: zodResolver(timerTextSizeFormSchema),
     defaultValues: { textSize: size },
   });
 
   const handleSubmit = form.handleSubmit((data) => {
-    onApply(data.textSize);
+    setSize(data.textSize);
   });
 
   return (

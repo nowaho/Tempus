@@ -1,11 +1,23 @@
-import { SESSION_TIMER_TEXT_SIZE_LIMITS } from "./schema";
+import {
+  SESSION_TIMER_TEXT_SIZE_LIMITS,
+  type UiPreferences,
+} from "@/shared/model/preferences/schema.ts";
 
 const { min, max } = SESSION_TIMER_TEXT_SIZE_LIMITS;
 
-export const sessionPreferenceText = {
+export interface SessionPreferenceLabel {
+  title: string;
+  description: string;
+}
+
+export type SessionPreferenceText = {
+  [K in keyof UiPreferences["sessions"]]: SessionPreferenceLabel;
+};
+
+export const sessionPreferenceText: SessionPreferenceText = {
   showSidebarInSessionsFullscreen: {
-    title: "Show sidebar in Sessions fullscreen",
-    description: "Keep the sidebar available for navigation while Sessions is fullscreen.",
+    title: "Show sidebar in fullscreen",
+    description: "Keep the sidebar available for navigation while page Sessions is fullscreen.",
   },
   showForm: {
     title: "Show session form",
@@ -23,4 +35,4 @@ export const sessionPreferenceText = {
     title: "Timer text size (px)",
     description: `Resize the countdown text (${min}–${max} px).`,
   },
-} as const;
+};

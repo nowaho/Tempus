@@ -5,14 +5,16 @@ import { FullFocusForm } from "./ui/FullFocusForm";
 import { MainLayout, TimerFocus } from "./ui/FullFocusTimerParts";
 import { ControlsMenu } from "./ui/ControlsMenu";
 
-export function FullFocusTimer({ className }: { className?: string }) {
+export function FullFocusTimer() {
   const session = useSelector(selectCurrentSession);
   const [showForm] = usePreference("sessions", "showForm");
 
   return (
-    <MainLayout className={className}>
+    <MainLayout >
       <TimerFocus />
-      {showForm && <FullFocusForm key={session?.id ?? "new-session"} session={session} />}
+      {showForm && (
+        <FullFocusForm key={session?.id ?? "new-session"} session={session} />
+      )}
       <ControlsMenu />
     </MainLayout>
   );

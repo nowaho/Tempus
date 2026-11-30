@@ -6,14 +6,14 @@ import { Button, Input, Label, Textarea } from "@/shared/ui";
 export function Root({
   children,
   onSubmit,
-}: Pick<ComponentProps<"form">, "children" | "onSubmit">) {
+}: Pick<ComponentProps<"form">, "children" | "onSubmit" | "className">) {
   const headingId = useId();
 
   return (
     <form
       aria-labelledby={headingId}
       onSubmit={onSubmit}
-      className="flex w-full min-w-0 flex-col gap-4 rounded-3xl border border-border p-5 lg:max-w-[300px]"
+      className={`flex w-full min-w-0 flex-col gap-4 rounded-3xl border border-border p-5 lg:max-w-[300px] `}
     >
       <h2 id={headingId} className="text-lg font-semibold">
         Session details

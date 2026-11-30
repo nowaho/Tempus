@@ -1,6 +1,6 @@
 import { z } from "zod/mini";
 
-export const SESSION_TIMER_TEXT_SIZE_LIMITS = { min: 32, max: 256 } as const;
+export const SESSION_TIMER_TEXT_SIZE_LIMITS = { min: 32, max: 325 } as const;
 
 // Each field's fallback is its default for missing or invalid saved values.
 const sessionsSchema = z.object({
@@ -27,4 +27,11 @@ export const preferencesSchema = z.object({
   sidebar: z.catch(sidebarSchema, () => sidebarSchema.parse({})),
 });
 
+// /** All top-level group keys: "sessions" | "sidebar" */
+// export type UiPreferenceGroup = keyof UiPreferences;
+//
+// /** All option keys across every group: "showForm" | "timerTextSize" | "compact" | … */
+// export type UiPreferenceKey = {
+//   [G in UiPreferenceGroup]: keyof UiPreferences[G];
+// }[UiPreferenceGroup];
 export type UiPreferences = z.infer<typeof preferencesSchema>;
