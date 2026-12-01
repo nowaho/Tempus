@@ -1,4 +1,5 @@
 import { app, BrowserWindow } from "electron";
+import { closeDb } from "#/shared/db";
 import { createWindow } from "./create-window";
 import { attachWindowHandlers, registerIpcHandlers } from "./ipc-handlers";
 
@@ -22,4 +23,8 @@ app.on("window-all-closed", () => {
   if (process.platform !== "darwin") {
     app.quit();
   }
+});
+
+app.on("will-quit", () => {
+  closeDb();
 });

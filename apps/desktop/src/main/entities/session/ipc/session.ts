@@ -1,0 +1,37 @@
+import { ipcMain } from "electron";
+import type { CreateSessionDto, UpdateSessionDto } from "shared/types";
+import { subscribe } from "#/shared/db/change-emitter";
+import { DB_CHANNELS } from "shared/ipc/db";
+import {
+  createSession,
+  deleteSession,
+  getActiveSessions,
+  getAllSessions,
+  getSessionById,
+  updateSession,
+} from "../model/repository";
+
+export function registerSessionIpcHandlers(): void {
+  ipcMain.handle(DB_CHANNELS.sessions.getAll, (_event, page?: number) =>
+    getAllSessions(page),
+  );
+  ipcMain.handle(DB_CHANNELS.sessions.getActive, () => getActiveSessions());
+  ipcMain.handle(DB_CHANNELS.sessions.getById, (_event, id: string) =>
+    getSessionById(id),
+  );
+  ipcMain.handle(DB_CHANNELS.sessions.create, (_event, dto: CreateSessionDto) =>
+    createSession(dto),
+  );
+  ipcMain.handle(
+    DB_CHANNELS.sessions.update,
+    (_event, id: string, dto: UpdateSessionDto) => updateSession(id, dto),
+  );
+  ipcMain.handle(DB_CHANNELS.sessions.delete, (_event, id: string) =>
+    deleteSession(id),
+  );
+
+  // Subscribe the renderer to session change notifications so the UI can update.
+  ipcMain.on(DB_CHANNELS.sessions.changed, (event) => {
+    subscribe(DB_CHANNELS.sessions.changed, event.sender);
+  });
+}

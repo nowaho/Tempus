@@ -1,4 +1,6 @@
 import type { BrowserWindow } from "electron";
+import { registerActivityIpcHandlers } from "#/entities/activity";
+import { registerSessionIpcHandlers } from "#/entities/session";
 import {
   fullScreenKeymap,
   registerMenuIpcHandlers,
@@ -7,6 +9,8 @@ import {
 
 export function registerIpcHandlers() {
   registerMenuIpcHandlers();
+  registerActivityIpcHandlers();
+  registerSessionIpcHandlers();
 }
 
 export function attachWindowHandlers(win: BrowserWindow) {
