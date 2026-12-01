@@ -1,0 +1,49 @@
+export interface ActivityRecord {
+  id: string;
+  name: string;
+  icon: string;
+  color?: string;
+  description?: string;
+  plannedMinutes?: number;
+  totalMinutes?: number;
+  createdAt?: string;
+}
+
+export type CreateActivityDto = Omit<ActivityRecord, "id" | "createdAt"> & {
+  id?: string;
+  createdAt?: string;
+};
+
+export type UpdateActivityDto = Partial<Omit<ActivityRecord, "id">>;
+
+export interface SessionRecord {
+  id: string;
+  activity: ActivityRecord | null;
+  title: string;
+  description?: string;
+  pausedDuration: number;
+  startedAt: number;
+  pausedAt: number | null;
+  endedAt: number | null;
+}
+
+export interface CreateSessionDto {
+  id?: string;
+  activityId: string | null;
+  title: string;
+  description?: string;
+  pausedDuration?: number;
+  startedAt: number;
+  pausedAt?: number | null;
+  endedAt?: number | null;
+}
+
+export interface UpdateSessionDto {
+  activityId?: string | null;
+  title?: string;
+  description?: string;
+  pausedDuration?: number;
+  startedAt?: number;
+  pausedAt?: number | null;
+  endedAt?: number | null;
+}

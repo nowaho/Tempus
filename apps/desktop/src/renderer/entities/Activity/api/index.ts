@@ -1,1 +1,2 @@
-export * from './mocksActivity.ts'
+export * from "./mocksActivity.ts";
+export { activityApi } from "./activityApi";
