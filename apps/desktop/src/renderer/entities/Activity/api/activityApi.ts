@@ -1,10 +1,14 @@
-import type { CreateActivityDto, UpdateActivityDto } from "shared/types";
+import type {
+  CreateActivityDto,
+  Paginated,
+  UpdateActivityDto,
+} from "shared/types";
 import type { Activity } from "../types";
 
 export const activityApi = {
-  getAll: async (): Promise<Activity[]> => {
-    const records = await window.electron.db.activities.getAll();
-    return records as Activity[];
+  getAll: async (page?: number): Promise<Paginated<Activity>> => {
+    const result = await window.electron.db.activities.getAll(page);
+    return result as Paginated<Activity>;
   },
   getById: async (id: string): Promise<Activity | null> => {
     const record = await window.electron.db.activities.getById(id);
