@@ -1,6 +1,6 @@
 import { Button } from "@/shared/ui";
 import type { ReactNode } from "react";
-import { useTextOverflow } from "@/shared/hooks/useTextOverflow";
+import { useTextOverflow } from "@/shared/lib/hooks/useTextOverflow";
 import { Tooltip } from "radix-ui";
 
 export function OverflowText({

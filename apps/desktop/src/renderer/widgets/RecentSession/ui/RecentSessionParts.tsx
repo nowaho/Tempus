@@ -21,8 +21,21 @@ export function Root({
   );
 }
 
-export function Title() {
-  return <h2 className="boardsTitle text-left">Recent Sessions</h2>;
+interface TableHeaderProps {
+  version: SessionTableProps["version"]
+  text?: string
+  children?: React.ReactNode
+}
+
+export function Header({version, children, text}: TableHeaderProps) {
+  return (
+    <>
+      <div className="boardsTitle flex flex-row justify-between">
+        <h2 className="text-left">{text}</h2>
+        { version == "long" && children}
+      </div>
+    </>
+  );
 }
 
 export function Content({ children }: { children: ReactNode }) {

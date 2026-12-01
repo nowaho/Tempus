@@ -9,7 +9,7 @@ import {
   type Session,
 } from "@/entities/Session";
 import { useStartFocusSession } from "@/features/focus/startFocusSession";
-import { useDebouncer } from "@/shared/hooks/useDebouncer";
+import { useDebouncer } from "@/shared/lib/hooks/useDebouncer";
 import {
   createFullFocusFormSchema,
   formatSessionStart,
