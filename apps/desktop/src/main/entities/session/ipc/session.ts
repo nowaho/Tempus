@@ -9,7 +9,9 @@ import {
 } from "../model/repository";
 
 export function registerSessionIpcHandlers(): void {
-  ipcMain.handle("db:sessions:getAll", () => getAllSessions());
+  ipcMain.handle("db:sessions:getAll", (_event, page?: number) =>
+    getAllSessions(page),
+  );
   ipcMain.handle("db:sessions:getById", (_event, id: string) =>
     getSessionById(id),
   );

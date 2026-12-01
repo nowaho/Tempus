@@ -9,7 +9,9 @@ import {
 } from "../model/repository";
 
 export function registerActivityIpcHandlers(): void {
-  ipcMain.handle("db:activities:getAll", () => getAllActivities());
+  ipcMain.handle("db:activities:getAll", (_event, page?: number) =>
+    getAllActivities(page),
+  );
   ipcMain.handle("db:activities:getById", (_event, id: string) =>
     getActivityById(id),
   );

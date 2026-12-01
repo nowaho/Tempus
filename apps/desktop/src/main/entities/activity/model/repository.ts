@@ -2,9 +2,10 @@ import crypto from "node:crypto";
 import type {
   ActivityRecord,
   CreateActivityDto,
+  Paginated,
   UpdateActivityDto,
 } from "shared/types";
-import { getDb } from "#/shared/db";
+import { getDb, pageBounds, paginatedResult } from "#/shared/db";
 
 interface ActivityRow {
   id: string;
@@ -32,12 +33,20 @@ export function mapActivityRow(row: ActivityRow): ActivityRecord {
   };
 }
 
-export function getAllActivities(): ActivityRecord[] {
+export function getAllActivities(page?: number): Paginated<ActivityRecord> {
   const db = getDb();
+  const { limit, offset } = pageBounds(page);
+  const total = (
+    db.prepare("SELECT COUNT(*) AS count FROM activities").get() as {
+      count: number;
+    }
+  ).count;
   const rows = db
-    .prepare("SELECT * FROM activities ORDER BY created_at DESC")
-    .all() as ActivityRow[];
-  return rows.map(mapActivityRow);
+    .prepare(
+      "SELECT * FROM activities ORDER BY created_at DESC LIMIT ? OFFSET ?",
+    )
+    .all(limit, offset) as ActivityRow[];
+  return paginatedResult(page, total, rows.map(mapActivityRow));
 }
 
 export function getActivityById(id: string): ActivityRecord | null {

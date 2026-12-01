@@ -47,3 +47,17 @@ export interface UpdateSessionDto {
   pausedAt?: number | null;
   endedAt?: number | null;
 }
+
+export const PAGE_SIZE = 15;
+
+export interface Pages {
+  page: number;
+  perPage: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface Paginated<T> {
+  data: T[];
+  pages: Pages;
+}

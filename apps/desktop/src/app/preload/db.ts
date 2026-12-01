@@ -9,7 +9,8 @@ import type {
 
 export const dbApi: DbApi = {
   activities: {
-    getAll: () => ipcRenderer.invoke("db:activities:getAll"),
+    getAll: (page?: number) =>
+      ipcRenderer.invoke("db:activities:getAll", page),
     getById: (id: string) => ipcRenderer.invoke("db:activities:getById", id),
     create: (dto: CreateActivityDto) =>
       ipcRenderer.invoke("db:activities:create", dto),
@@ -18,7 +19,7 @@ export const dbApi: DbApi = {
     delete: (id: string) => ipcRenderer.invoke("db:activities:delete", id),
   },
   sessions: {
-    getAll: () => ipcRenderer.invoke("db:sessions:getAll"),
+    getAll: (page?: number) => ipcRenderer.invoke("db:sessions:getAll", page),
     getById: (id: string) => ipcRenderer.invoke("db:sessions:getById", id),
     create: (dto: CreateSessionDto) =>
       ipcRenderer.invoke("db:sessions:create", dto),

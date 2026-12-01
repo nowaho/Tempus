@@ -31,4 +31,6 @@ When someone clicks the maximize button, the top menu calls the renderer IPC ada
 
 `electron.vite.config.ts` configures the three processes with `electron-vite`. The development server passes its URL to main through `ELECTRON_RENDERER_URL`. Preload is built as a single CommonJS file so it can load inside Electron's sandbox. The main build loads that file relative to its own location, including when the application is packaged.
 
+The local SQLite store, its IPC channels, and the preload bridge are described in [docs/main-preload-db.md](docs/main-preload-db.md).
+
 [Feature-Sliced Design for Electron](https://fsd.how/docs/guides/tech/with-electron/) · [Electron process model](https://www.electronjs.org/docs/latest/tutorial/process-model)

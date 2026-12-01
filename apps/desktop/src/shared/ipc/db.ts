@@ -2,6 +2,7 @@ import type {
   ActivityRecord,
   CreateActivityDto,
   CreateSessionDto,
+  Paginated,
   SessionRecord,
   UpdateActivityDto,
   UpdateSessionDto,
@@ -9,7 +10,7 @@ import type {
 
 export interface DbApi {
   activities: {
-    getAll: () => Promise<ActivityRecord[]>;
+    getAll: (page?: number) => Promise<Paginated<ActivityRecord>>;
     getById: (id: string) => Promise<ActivityRecord | null>;
     create: (dto: CreateActivityDto) => Promise<ActivityRecord>;
     update: (
@@ -19,7 +20,7 @@ export interface DbApi {
     delete: (id: string) => Promise<boolean>;
   };
   sessions: {
-    getAll: () => Promise<SessionRecord[]>;
+    getAll: (page?: number) => Promise<Paginated<SessionRecord>>;
     getById: (id: string) => Promise<SessionRecord | null>;
     create: (dto: CreateSessionDto) => Promise<SessionRecord>;
     update: (

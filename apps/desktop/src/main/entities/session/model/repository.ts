@@ -2,10 +2,11 @@ import crypto from "node:crypto";
 import type {
   ActivityRecord,
   CreateSessionDto,
+  Paginated,
   SessionRecord,
   UpdateSessionDto,
 } from "shared/types";
-import { getDb } from "#/shared/db";
+import { getDb, pageBounds, paginatedResult } from "#/shared/db";
 
 interface SessionJoinedRow {
   id: string;
@@ -81,12 +82,20 @@ function mapSessionRow(row: SessionJoinedRow): SessionRecord {
   };
 }
 
-export function getAllSessions(): SessionRecord[] {
+export function getAllSessions(page?: number): Paginated<SessionRecord> {
   const db = getDb();
+  const { limit, offset } = pageBounds(page);
+  const total = (
+    db.prepare("SELECT COUNT(*) AS count FROM sessions").get() as {
+      count: number;
+    }
+  ).count;
   const rows = db
-    .prepare(`${SESSION_SELECT_QUERY} ORDER BY s.started_at DESC`)
-    .all() as SessionJoinedRow[];
-  return rows.map(mapSessionRow);
+    .prepare(
+      `${SESSION_SELECT_QUERY} ORDER BY s.started_at DESC LIMIT ? OFFSET ?`,
+    )
+    .all(limit, offset) as SessionJoinedRow[];
+  return paginatedResult(page, total, rows.map(mapSessionRow));
 }
 
 export function getSessionById(id: string): SessionRecord | null {
