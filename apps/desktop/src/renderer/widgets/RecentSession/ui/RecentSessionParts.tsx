@@ -40,7 +40,7 @@ export function Table(props: SessionTableProps) {
 export function MoreLink() {
   return (
     <Link
-      to={ROUTES.SESSIONS}
+      to={`${ROUTES.SESSIONS}#recent-sessions`}
       className="shrink-0 self-center rounded text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
     >
       See more
