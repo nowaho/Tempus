@@ -1,7 +1,7 @@
 import type { Session } from "@/entities/Session";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui";
-import { formatDate } from "@/shared/utils/formatDate";
-import { formatTime } from "@/shared/utils/formatTime";
+import { formatDate } from "@/shared/lib/utils/formatDate";
+import { formatTime } from "@/shared/lib/utils/formatTime";
 import { TIMELINE_ROW_HEIGHT } from "../model/useSessionTimeline";
 import type { layoutSessions } from "../model/timeline";
 

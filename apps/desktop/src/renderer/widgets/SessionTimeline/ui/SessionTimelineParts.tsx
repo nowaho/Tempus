@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import { cn } from "@/shared/lib/utils";
 import { Button, TooltipProvider } from "@/shared/ui";
-import { formatClockTime } from "@/shared/utils/formatDate";
+import { formatClockTime } from "@/shared/lib/utils/formatDate";
 import { timelineRanges } from "../model/ranges";
 import { TimelineContext, useTimelineContext } from "../model/TimelineContext";
 import { useSessionTimeline } from "../model/useSessionTimeline";

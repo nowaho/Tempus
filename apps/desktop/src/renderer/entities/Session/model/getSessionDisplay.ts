@@ -1,7 +1,7 @@
 import type { Session } from "../types";
-import { formatMinutes } from "@/shared/utils/formatMinutes";
+import { formatMinutes } from "@/shared/lib/utils/formatMinutes";
 
-import { formatDate } from "@/shared/utils/formatDate";
+import { formatDate } from "@/shared/lib/utils/formatDate";
 
 export function getSessionDisplay(session: Session) {
   const {
