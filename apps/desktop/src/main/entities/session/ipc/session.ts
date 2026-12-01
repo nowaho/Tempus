@@ -3,6 +3,7 @@ import type { CreateSessionDto, UpdateSessionDto } from "shared/types";
 import {
   createSession,
   deleteSession,
+  getActiveSessions,
   getAllSessions,
   getSessionById,
   updateSession,
@@ -12,6 +13,7 @@ export function registerSessionIpcHandlers(): void {
   ipcMain.handle("db:sessions:getAll", (_event, page?: number) =>
     getAllSessions(page),
   );
+  ipcMain.handle("db:sessions:getActive", () => getActiveSessions());
   ipcMain.handle("db:sessions:getById", (_event, id: string) =>
     getSessionById(id),
   );

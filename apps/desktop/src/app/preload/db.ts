@@ -20,6 +20,7 @@ export const dbApi: DbApi = {
   },
   sessions: {
     getAll: (page?: number) => ipcRenderer.invoke("db:sessions:getAll", page),
+    getActive: () => ipcRenderer.invoke("db:sessions:getActive"),
     getById: (id: string) => ipcRenderer.invoke("db:sessions:getById", id),
     create: (dto: CreateSessionDto) =>
       ipcRenderer.invoke("db:sessions:create", dto),

@@ -98,6 +98,16 @@ export function getAllSessions(page?: number): Paginated<SessionRecord> {
   return paginatedResult(page, total, rows.map(mapSessionRow));
 }
 
+export function getActiveSessions(): SessionRecord[] {
+  const db = getDb();
+  const rows = db
+    .prepare(
+      `${SESSION_SELECT_QUERY} WHERE s.ended_at IS NULL ORDER BY s.started_at ASC`,
+    )
+    .all() as SessionJoinedRow[];
+  return rows.map(mapSessionRow);
+}
+
 export function getSessionById(id: string): SessionRecord | null {
   const db = getDb();
   const row = db
