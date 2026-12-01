@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import type { WindowState } from "shared/ipc/window";
+import { showNotification } from "@/shared/model/notification";
 import { windowMenu } from "./window";
 
 export function useWindowState() {
@@ -22,7 +23,14 @@ export function useWindowState() {
         if (waitingForInitialState) setState(initialState);
       },
       (error: unknown) => {
-        if (waitingForInitialState) console.error("Unable to read window state", error);
+        if (waitingForInitialState) {
+          console.error("Unable to read window state", error);
+          showNotification({
+            title: "Window state unavailable",
+            message: "Could not read initial window state from the main process.",
+            type: "error",
+          });
+        }
       },
     );
 

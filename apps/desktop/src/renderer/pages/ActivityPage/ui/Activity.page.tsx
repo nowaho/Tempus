@@ -3,6 +3,7 @@ import { ActivityPageHeader } from "./index";
 import { Button } from "@/shared/ui";
 import { useState } from "react";
 import { ActivityForm } from "@/features/ActivityForm";
+import { showNotification } from "@/shared/model/notification";
 import {
   Dialog,
   DialogContent,
@@ -33,7 +34,16 @@ function ActivityPage() {
               <DialogDescription className="sr-only">
                 Set the name, icon, color and planned time for your activity.
               </DialogDescription>
-              <ActivityForm onSubmit={() => setOpen(false)} />
+              <ActivityForm
+                onSubmit={(data) => {
+                  setOpen(false);
+                  showNotification({
+                    title: "Activity created",
+                    message: data.name,
+                    type: "success",
+                  });
+                }}
+              />
             </DialogContent>
           </Dialog>
         }

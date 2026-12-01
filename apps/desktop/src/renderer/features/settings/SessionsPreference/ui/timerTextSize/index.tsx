@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { SESSION_TIMER_TEXT_SIZE_LIMITS, usePreference } from "@/shared/model/preferences";
+import { showNotification } from "@/shared/model/notification";
 import {sessionPreferenceText} from '../../model/sessionPreferenceText.ts'
 import { Button, Input, PreferenceRow } from "@/shared/ui";
 
@@ -23,6 +24,11 @@ export function TimerTextSize() {
 
   const handleSubmit = form.handleSubmit((data) => {
     setSize(data.textSize);
+    showNotification({
+      title: "Timer text size updated",
+      message: `Set to ${data.textSize}px.`,
+      type: "success",
+    });
   });
 
   return (

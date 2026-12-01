@@ -4,6 +4,7 @@ import {
   selectCurrentSession,
   toggleSession,
 } from "@/entities/Session";
+import { showNotification } from "@/shared/model/notification";
 
 export function useSessionTimerControls() {
   const dispatch = useDispatch();
@@ -14,6 +15,13 @@ export function useSessionTimerControls() {
   return {
     isPaused: session.pausedAt !== null,
     togglePause: () => dispatch(toggleSession()),
-    stop: () => dispatch(endSession()),
+    stop: () => {
+      dispatch(endSession());
+      showNotification({
+        title: "Focus session finished",
+        message: session.title,
+        type: "success",
+      });
+    },
   };
 }
