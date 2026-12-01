@@ -1,4 +1,4 @@
-import { SettingsSwitch, TimerTextSize } from "@/features/settings/SessionsPreference/ui";
+import { SettingsSwitch, TimerTextSize } from "@/features/settings";
 
 /** Settings that affect which parts of the fullscreen session timer are visible. */
 export function SessionsPreference() {

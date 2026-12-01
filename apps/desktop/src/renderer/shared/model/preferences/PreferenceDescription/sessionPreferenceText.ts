@@ -1,7 +1,7 @@
 import {
   SESSION_TIMER_TEXT_SIZE_LIMITS,
   type UiPreferences,
-} from "@/shared/model/preferences/schema.ts";
+} from "../schema";
 
 const { min, max } = SESSION_TIMER_TEXT_SIZE_LIMITS;
 

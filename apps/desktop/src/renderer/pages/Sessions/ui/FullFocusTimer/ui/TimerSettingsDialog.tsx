@@ -1,5 +1,5 @@
 import { Settings } from "lucide-react";
-import { SessionsPreference } from "@/features/settings/SessionsPreference";
+import { SessionsPreference } from "@/widgets/SessionsPreference";
 import { Button } from "@/shared/ui";
 import {
   Dialog,
