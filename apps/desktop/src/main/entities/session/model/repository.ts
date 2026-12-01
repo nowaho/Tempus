@@ -7,6 +7,8 @@ import type {
   UpdateSessionDto,
 } from "shared/types";
 import { getDb, pageBounds, paginatedResult } from "#/shared/db";
+import { publish } from "#/shared/db/change-emitter";
+import { DB_CHANNELS } from "shared/ipc/db";
 
 interface SessionJoinedRow {
   id: string;
@@ -134,7 +136,9 @@ export function createSession(dto: CreateSessionDto): SessionRecord {
     endedAt: dto.endedAt ?? null,
   });
 
-  return getSessionById(id)!;
+  const record = getSessionById(id)!;
+  publish(DB_CHANNELS.sessions.changed, record);
+  return record;
 }
 
 export function updateSession(
@@ -172,11 +176,17 @@ export function updateSession(
     endedAt: dto.endedAt !== undefined ? dto.endedAt : existing.endedAt,
   });
 
-  return getSessionById(id);
+  const record = getSessionById(id);
+  if (record) publish(DB_CHANNELS.sessions.changed, record);
+  return record;
 }
 
 export function deleteSession(id: string): boolean {
+  const record = getSessionById(id);
   const db = getDb();
   const result = db.prepare("DELETE FROM sessions WHERE id = ?").run(id);
+  if (result.changes > 0 && record) {
+    publish(DB_CHANNELS.sessions.changed, record);
+  }
   return result.changes > 0;
 }

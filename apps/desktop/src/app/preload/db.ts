@@ -1,8 +1,11 @@
-import { ipcRenderer } from "electron";
+import { ipcRenderer, type IpcRendererEvent } from "electron";
 import type { DbApi } from "shared/ipc/db";
+import { DB_CHANNELS } from "shared/ipc/db";
 import type {
+  ActivityRecord,
   CreateActivityDto,
   CreateSessionDto,
+  SessionRecord,
   UpdateActivityDto,
   UpdateSessionDto,
 } from "shared/types";
@@ -10,22 +13,49 @@ import type {
 export const dbApi: DbApi = {
   activities: {
     getAll: (page?: number) =>
-      ipcRenderer.invoke("db:activities:getAll", page),
-    getById: (id: string) => ipcRenderer.invoke("db:activities:getById", id),
+      ipcRenderer.invoke(DB_CHANNELS.activities.getAll, page),
+    getById: (id: string) =>
+      ipcRenderer.invoke(DB_CHANNELS.activities.getById, id),
     create: (dto: CreateActivityDto) =>
-      ipcRenderer.invoke("db:activities:create", dto),
+      ipcRenderer.invoke(DB_CHANNELS.activities.create, dto),
     update: (id: string, dto: UpdateActivityDto) =>
-      ipcRenderer.invoke("db:activities:update", id, dto),
-    delete: (id: string) => ipcRenderer.invoke("db:activities:delete", id),
+      ipcRenderer.invoke(DB_CHANNELS.activities.update, id, dto),
+    delete: (id: string) =>
+      ipcRenderer.invoke(DB_CHANNELS.activities.delete, id),
+    onChange: (callback: (record: ActivityRecord) => void) => {
+      const listener = (_event: IpcRendererEvent, record: ActivityRecord) =>
+        callback(record);
+      ipcRenderer.on(DB_CHANNELS.activities.changed, listener);
+      return () => {
+        ipcRenderer.removeListener(
+          DB_CHANNELS.activities.changed,
+          listener,
+        );
+      };
+    },
   },
   sessions: {
-    getAll: (page?: number) => ipcRenderer.invoke("db:sessions:getAll", page),
-    getActive: () => ipcRenderer.invoke("db:sessions:getActive"),
-    getById: (id: string) => ipcRenderer.invoke("db:sessions:getById", id),
+    getAll: (page?: number) =>
+      ipcRenderer.invoke(DB_CHANNELS.sessions.getAll, page),
+    getActive: () => ipcRenderer.invoke(DB_CHANNELS.sessions.getActive),
+    getById: (id: string) =>
+      ipcRenderer.invoke(DB_CHANNELS.sessions.getById, id),
     create: (dto: CreateSessionDto) =>
-      ipcRenderer.invoke("db:sessions:create", dto),
+      ipcRenderer.invoke(DB_CHANNELS.sessions.create, dto),
     update: (id: string, dto: UpdateSessionDto) =>
-      ipcRenderer.invoke("db:sessions:update", id, dto),
-    delete: (id: string) => ipcRenderer.invoke("db:sessions:delete", id),
+      ipcRenderer.invoke(DB_CHANNELS.sessions.update, id, dto),
+    delete: (id: string) =>
+      ipcRenderer.invoke(DB_CHANNELS.sessions.delete, id),
+    onChange: (callback: (record: SessionRecord) => void) => {
+      const listener = (_event: IpcRendererEvent, record: SessionRecord) =>
+        callback(record);
+      ipcRenderer.on(DB_CHANNELS.sessions.changed, listener);
+      return () => {
+        ipcRenderer.removeListener(
+          DB_CHANNELS.sessions.changed,
+          listener,
+        );
+      };
+    },
   },
 };

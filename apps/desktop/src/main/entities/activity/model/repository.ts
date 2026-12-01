@@ -6,6 +6,8 @@ import type {
   UpdateActivityDto,
 } from "shared/types";
 import { getDb, pageBounds, paginatedResult } from "#/shared/db";
+import { publish } from "#/shared/db/change-emitter";
+import { DB_CHANNELS } from "shared/ipc/db";
 
 interface ActivityRow {
   id: string;
@@ -76,7 +78,9 @@ export function createActivity(dto: CreateActivityDto): ActivityRecord {
     createdAt,
   });
 
-  return getActivityById(id)!;
+  const record = getActivityById(id)!;
+  publish(DB_CHANNELS.activities.changed, record);
+  return record;
 }
 
 export function updateActivity(
@@ -115,11 +119,17 @@ export function updateActivity(
         : (existing.totalMinutes ?? null),
   });
 
-  return getActivityById(id);
+  const record = getActivityById(id);
+  if (record) publish(DB_CHANNELS.activities.changed, record);
+  return record;
 }
 
 export function deleteActivity(id: string): boolean {
+  const record = getActivityById(id);
   const db = getDb();
   const result = db.prepare("DELETE FROM activities WHERE id = ?").run(id);
+  if (result.changes > 0 && record) {
+    publish(DB_CHANNELS.activities.changed, record);
+  }
   return result.changes > 0;
 }
