@@ -1,5 +1,6 @@
 import { app, BrowserWindow } from "electron";
 import { closeDb } from "#/shared/db";
+import { seedDatabase } from "#/shared/db/seed";
 import { createWindow } from "./create-window";
 import { attachWindowHandlers, registerIpcHandlers } from "./ipc-handlers";
 
@@ -10,6 +11,7 @@ function openWindow() {
 }
 
 void app.whenReady().then(() => {
+  seedDatabase();
   openWindow();
 
   app.on("activate", () => {
