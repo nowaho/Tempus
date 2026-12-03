@@ -1,6 +1,10 @@
 import { useSelector } from "react-redux";
-import {
-  mockSessions,
+import { useAsync } from "@/shared/hooks";
+import { sessionApi } from "@/entities/Session/api";
+import { selectActiveSessions, selectCurrentSession } from "@/entities/Session";
+import type { Session } from "@/entities/Session/types";
+
+export function useRecentSessions(
   type SessionTableProps,
   selectActiveSessions,
   selectCurrentSession,
@@ -9,17 +13,17 @@ import {
 export function useRecentSessions(
   version: NonNullable<SessionTableProps["version"]>,
 ) {
-  const activeSessions = useSelector(selectActiveSessions);
+  const { data, error, isLoading } = useAsync<Session[]>(() =>
+    sessionApi.getAll(),
+  );
   const selectedSession = useSelector(selectCurrentSession);
-  const currentSession =
-    selectedSession?.endedAt === null ? selectedSession : null;
-  const sessionsById = new Map(
-    [...mockSessions, ...activeSessions].map((session) => [
-      session.id,
+  const currentSessionId =
+    selectedSession?.id;
+    allSessions = [...sessionsFromApi];
       session,
     ]),
   );
-  const history = [...sessionsById.values()]
+  const history = allSessions
     .filter((session) => session.id !== currentSession?.id)
     .sort((a, b) => (b.endedAt ?? b.startedAt) - (a.endedAt ?? a.startedAt));
   const sessions = currentSession ? [currentSession, ...history] : history;
@@ -27,5 +31,7 @@ export function useRecentSessions(
   return {
     visibleSessions: version === "short" ? sessions.slice(0, 5) : sessions,
     showSeeMore: version === "short" && sessions.length > 5,
+    isLoading,
+    error,
   };
 }
