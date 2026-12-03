@@ -37,7 +37,20 @@ export function mapActivityRow(row: ActivityRow): ActivityRecord {
 
 export function getAllActivities(page?: number): Paginated<ActivityRecord> {
   const db = getDb();
-  const { limit, offset } = pageBounds(page);
+  const bounds = pageBounds(page);
+  
+  // If no page provided (bounds.limit is undefined), return all data
+  if (bounds.limit === undefined) {
+    const total = (
+      db.prepare("SELECT COUNT(*) AS count FROM activities").get() as {
+        count: number;
+      }
+    ).count;
+    const rows = db.prepare("SELECT * FROM activities ORDER BY created_at DESC").all() as ActivityRow[];
+    return paginatedResult(page, total, rows.map(mapActivityRow));
+  }
+  
+  const { limit, offset } = bounds;
   const total = (
     db.prepare("SELECT COUNT(*) AS count FROM activities").get() as {
       count: number;

@@ -3,6 +3,8 @@ import { closeDb } from "#/shared/db";
 import { seedDatabase } from "#/shared/db/seed";
 import { createWindow } from "./create-window";
 import { attachWindowHandlers, registerIpcHandlers } from "./ipc-handlers";
+import path from "node:path";
+import fs from "node:fs";
 
 registerIpcHandlers();
 
@@ -29,4 +31,17 @@ app.on("window-all-closed", () => {
 
 app.on("will-quit", () => {
   closeDb();
+  // In development mode, delete the database file on app quit
+  // to ensure fresh data on next run
+  if (!app.isPackaged) {
+    const dbPath = path.join(app.getPath("userData"), "tempus.db");
+    try {
+      if (fs.existsSync(dbPath)) {
+        fs.unlinkSync(dbPath);
+        console.log("Development: Database deleted on app quit:", dbPath);
+      }
+    } catch (error) {
+      console.error("Failed to delete database:", error);
+    }
+  }
 });

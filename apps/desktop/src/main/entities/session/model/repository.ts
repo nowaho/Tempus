@@ -86,7 +86,20 @@ function mapSessionRow(row: SessionJoinedRow): SessionRecord {
 
 export function getAllSessions(page?: number): Paginated<SessionRecord> {
   const db = getDb();
-  const { limit, offset } = pageBounds(page);
+  const bounds = pageBounds(page);
+  
+  // If no page provided (bounds.limit is undefined), return all data
+  if (bounds.limit === undefined) {
+    const total = (
+      db.prepare("SELECT COUNT(*) AS count FROM sessions").get() as {
+        count: number;
+      }
+    ).count;
+    const rows = db.prepare(`${SESSION_SELECT_QUERY} ORDER BY s.started_at DESC`).all() as SessionJoinedRow[];
+    return paginatedResult(page, total, rows.map(mapSessionRow));
+  }
+  
+  const { limit, offset } = bounds;
   const total = (
     db.prepare("SELECT COUNT(*) AS count FROM sessions").get() as {
       count: number;

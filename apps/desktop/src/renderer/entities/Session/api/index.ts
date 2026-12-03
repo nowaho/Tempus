@@ -1,2 +1,2 @@
 export { mockSessions } from "./mocksSession";
-export { sessionApi } from "./sessionApi";
+export { useSessionDetail, useSessions } from "./sessionHooks";

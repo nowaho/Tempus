@@ -43,8 +43,9 @@ export function Content({ children }: { children: ReactNode }) {
 }
 
 export function Table(props: SessionTableProps) {
+  const {version} = props
   return (
-    <div className="min-w-0 overflow-auto">
+    <div className={`${version === "long" && "min-h-[650px]"} min-w-0 overflow-auto`}>
       <SessionTable {...props} />
     </div>
   );

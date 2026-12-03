@@ -58,6 +58,6 @@ export interface Pages {
 }
 
 export interface Paginated<T> {
-  data: T[];
+  items: T[];
   pages: Pages;
 }
