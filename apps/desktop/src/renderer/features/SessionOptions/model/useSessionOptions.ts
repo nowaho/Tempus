@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { showNotification } from "@/shared/model/notification";
+import { type Session, useSessionDelete } from "@/entities/Session";
 
-export function useSessionOptions(sessionId: string, summary: string) {
+export function useSessionOptions(session: Session, summary: string) {
   const [status, setStatus] = useState("");
+  const mutationDelete = useSessionDelete()
   const copy = async (value: string, label: string) => {
     try {
       await navigator.clipboard.writeText(value);
@@ -24,13 +26,23 @@ export function useSessionOptions(sessionId: string, summary: string) {
     }
   };
 
+  const deleteMut = async (label: string) => (
+    mutationDelete.mutate(session.id),
+    showNotification({
+      title: ` Session was deleted  `,
+      message: `Your session \" ${label} \" was deleted`,
+      type: "success",
+    })
+  );
+
   return {
     status,
     copyDetails: () => {
       void copy(summary, "Session details");
     },
     copyId: () => {
-      void copy(sessionId, "Session ID");
+      void copy(session.id, "Session ID");
     },
+    deleteMut: () => deleteMut(session.title),
   };
 }

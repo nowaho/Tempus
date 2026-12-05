@@ -1,6 +1,6 @@
 import { useSessionOptions } from "../model/useSessionOptions";
 import { DropdownMenu } from "radix-ui";
-import { Ellipsis, Copy } from "lucide-react";
+import { Ellipsis, Copy, Trash } from "lucide-react";
 import { Button } from "@/shared/ui";
 import type { Session } from "@/entities/Session";
 
@@ -11,12 +11,13 @@ export function SessionOptions({
   session: Session;
   summary: string;
 }) {
-  const { status, copyDetails, copyId } = useSessionOptions(
-    session.id,
+  const { status,deleteMut, copyDetails, copyId } = useSessionOptions(
+    session,
     summary,
   );
   const itemClass =
     "flex cursor-pointer items-center gap-2 rounded px-3 py-2 text-sm outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground";
+
 
   return (
     <>
@@ -43,6 +44,9 @@ export function SessionOptions({
             </DropdownMenu.Item>
             <DropdownMenu.Item className={itemClass} onSelect={copyId}>
               <Copy size={14} aria-hidden="true" /> Copy session ID
+            </DropdownMenu.Item>
+            <DropdownMenu.Item className={itemClass + " text-red-400"} onSelect={deleteMut}>
+              <Trash size={14} aria-hidden="true"/> Delete Session
             </DropdownMenu.Item>
           </DropdownMenu.Content>
         </DropdownMenu.Portal>
