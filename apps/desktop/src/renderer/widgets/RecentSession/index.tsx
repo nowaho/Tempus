@@ -28,8 +28,6 @@ export function RecentSession(props: RecentSessionProps) {
   } = useRecentSessions(version, index + 1);
   const isPrev = index !== 0
 
-  console.log("isPreview: " + !isPrev, "isNext: " + isNext );
-
   if (isLoading) {
     return (
       <Recent.Root className={className}>

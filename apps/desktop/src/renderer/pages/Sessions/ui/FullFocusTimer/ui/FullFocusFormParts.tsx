@@ -1,7 +1,7 @@
 import { useId, type ComponentProps } from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { ActivitySelectInput } from "@/entities/Activity";
-import { Button, Input, Label, Textarea } from "@/shared/ui";
+import { Input, Label, Textarea } from "@/shared/ui";
 
 export function Root({
   children,
@@ -61,14 +61,6 @@ export function Description({
       <Label htmlFor={id}>Description</Label>
       <Textarea id={id} rows={3} {...input} className="max-h-[150px]" />
     </div>
-  );
-}
-
-export function StartButton({ disabled }: { disabled: boolean }) {
-  return (
-    <Button type="submit" size="md" disabled={disabled} className="w-full">
-      Start session
-    </Button>
   );
 }
 

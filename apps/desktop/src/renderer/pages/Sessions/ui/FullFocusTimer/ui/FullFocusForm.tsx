@@ -1,6 +1,7 @@
 import type { Session } from "@/entities/Session";
 import { useFullFocusForm } from "../model/useFullFocusForm";
 import * as Form from "./FullFocusFormParts";
+import { StartActiveButton } from "@/features/focus/startFocusSession";
 
 type FullFocusFormProps = {
   session: Session | null
@@ -23,7 +24,7 @@ export function FullFocusForm({ session, className }: FullFocusFormProps ) {
           timeError={errors.startTime?.message}
         />
       ) : (
-        <Form.StartButton disabled={isSubmitting} />
+        <StartActiveButton disabled={isSubmitting}/>
       )}
     </Form.Root>
   );

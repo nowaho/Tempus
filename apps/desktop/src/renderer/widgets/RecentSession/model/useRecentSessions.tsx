@@ -7,14 +7,11 @@ export function useRecentSessions(
   page = 1,
 ) {
   const { data, isLoading, error } = useSessions(page);
-  // page size will always 15, cuz answer from the server with pagination 15 records
 
   const sessions = data?.items ?? [];
   const total = data?.pages.total ?? 0
   const isNext =
     data?.pages?.totalPages != null && page < data.pages.totalPages;
-
-  console.log("is next: " + isNext);
 
   const visibleSessions =
     version === "short"

@@ -2,8 +2,8 @@ import { useId } from "react";
 import { Controller } from "react-hook-form";
 import { ActivitySelectInput } from "@/entities/Activity";
 import { useMiniFocusTimerForm } from "./model/useMiniFocusTimerForm";
-import { Icon } from "@/shared/ui/self";
-import { Button, Input, Textarea } from "@/shared/ui";
+import { Input, Textarea } from "@/shared/ui";
+import { StartActiveButton } from "@/features/focus/startFocusSession";
 
 export function MiniFocusTimerForm() {
   const { form, handleSubmit, activitiesList } = useMiniFocusTimerForm();
@@ -59,9 +59,7 @@ export function MiniFocusTimerForm() {
           {...form.register("description")}
         />
       </div>
-      <Button className="mt-auto w-full gap-3 font-bold" type="submit" size="md">
-        <Icon name="PlusIcon" /> <span>Start focus</span>
-      </Button>
+      <StartActiveButton />
     </form>
   );
 }
