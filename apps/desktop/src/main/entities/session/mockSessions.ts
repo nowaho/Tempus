@@ -181,7 +181,7 @@ export const mockSessions: Session[] = [
     description: "Document the activity tracking feature",
     startedAt: Date.parse("2026-10-29T15:00:00+01:00"),
     pausedAt: null,
-    endedAt: Date.parse("2026-10-29T16:00:00+01:00"),
+    endedAt: null,
     pausedDuration: 15 * 60 * 1000,
   },
 ];
