@@ -10,6 +10,13 @@ export function useSessions(page = 1) {
   });
 }
 
+export function useActiveSessions() {
+  return useQuery({
+    queryKey: sessionKeys.lists(0),
+    queryFn: () => sessionApi.getActive(),
+  });
+}
+
 export function useSessionDetail(id: string) {
   return useQuery({
     queryKey: sessionKeys.detail(id),
@@ -58,6 +65,23 @@ export function useSessionUpdate() {
       });
     },
   });
+}
+
+/**
+ * Hook for endSession an existing session
+ */
+export function useSessionEnd() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (id: string) =>
+      sessionApi.update(id, { endedAt: Date.now() }),
+
+    onSuccess: (_, id) => {
+      queryClient.invalidateQueries({ queryKey: sessionKeys.detail(id) })
+      queryClient.invalidateQueries({ queryKey: sessionKeys.all })
+    },
+  })
 }
 
 /**

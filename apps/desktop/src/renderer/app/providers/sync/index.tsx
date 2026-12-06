@@ -1,1 +1,9 @@
-export {SessionsSync} from './SessionSync.tsx'
+import {SessionsSync} from './SessionSync'
+
+export function SyncProviders() {
+  return (
+    <>
+      <SessionsSync />
+    </>
+  )
+}
