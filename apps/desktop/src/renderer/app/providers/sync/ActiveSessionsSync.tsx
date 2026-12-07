@@ -1,9 +1,8 @@
-// src/app/providers/SessionsSync.tsx
 import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { useActiveSessions, setSessions } from '@/entities/Session'
 
-export function SessionsSync() {
+export function ActiveSessionsSync() {
   const dispatch = useDispatch()
   const { data } = useActiveSessions()
 

@@ -1,9 +1,9 @@
-import {SessionsSync} from './SessionSync'
+import { ActiveSessionsSync } from "./ActiveSessionsSync.tsx";
 
 export function SyncProviders() {
   return (
     <>
-      <SessionsSync />
+      <ActiveSessionsSync />
     </>
   )
 }
