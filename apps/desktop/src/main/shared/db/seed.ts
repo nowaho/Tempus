@@ -17,7 +17,7 @@ const toRequiredTimestamp = (
   return toTimestamp(value) ?? fallback;
 };
 
-const DEFAULT_ACTIVITIES: CreateActivityDto[] = mockActivities.slice(0, 5).map(
+const DEFAULT_ACTIVITIES: CreateActivityDto[] = mockActivities.map(
   (activity) => ({
     id: activity.id,
     name: activity.name,

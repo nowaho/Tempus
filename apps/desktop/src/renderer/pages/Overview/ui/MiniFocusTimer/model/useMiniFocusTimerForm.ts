@@ -12,6 +12,8 @@ export function useMiniFocusTimerForm() {
   const { data } = useActivities(0);
   const activities = data?.items ?? [];
 
+  console.log(data)
+
   const form = useForm<MiniFocusTimerFormValues>({
     resolver: zodResolver(miniFocusTimerFormSchema),
     defaultValues: { activityId: "", title: "", description: "" },

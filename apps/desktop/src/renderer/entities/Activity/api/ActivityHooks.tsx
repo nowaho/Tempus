@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { CreateActivityDto } from "shared/types";
 import { activityKeys } from "./activityKeys";
 import { activityApi } from "./activityApi";
 
@@ -14,6 +15,20 @@ export function useActivitiesDetail(id: string) {
     queryKey: activityKeys.detail(id),
     queryFn: () => activityApi.getById(id),
     enabled: Boolean(id),
+  });
+}
+
+export function useActivityCreate() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (dto: CreateActivityDto) => activityApi.create(dto),
+    onSuccess: (created) => {
+      queryClient.setQueryData(activityKeys.detail(created.id), created);
+      queryClient.invalidateQueries({
+        queryKey: activityKeys.all,
+      });
+    },
   });
 }
 
