@@ -6,7 +6,12 @@ import { Input, Textarea } from "@/shared/ui";
 import { StartActiveButton } from "@/features/focus/startFocusSession";
 
 export function MiniFocusTimerForm() {
-  const { form, handleSubmit, activitiesList } = useMiniFocusTimerForm();
+  const {
+    form,
+    handleSubmit,
+    activitiesList,
+    isActivitiesReady,
+  } = useMiniFocusTimerForm();
   const titleId = useId();
   const titleErrorId = `${titleId}-error`;
   const titleError = form.formState.errors.title?.message;
@@ -59,7 +64,7 @@ export function MiniFocusTimerForm() {
           {...form.register("description")}
         />
       </div>
-      <StartActiveButton />
+      <StartActiveButton disabled={!isActivitiesReady} />
     </form>
   );
 }

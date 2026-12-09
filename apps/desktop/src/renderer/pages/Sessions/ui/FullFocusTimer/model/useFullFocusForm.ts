@@ -1,7 +1,7 @@
 import { useCallback, useLayoutEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useController, useForm } from "react-hook-form";
-import { useActivities } from "@/entities/Activity/api";
+import { useActivities } from "@/entities/Activity";
 import type { Session } from "@/entities/Session";
 import { useDebouncer } from "@/shared/lib/hooks/useDebouncer";
 import {

@@ -1,25 +1,26 @@
-import { mockActivities } from "@/entities/Activity";
+import {
+  ActivitySelectInput,
+  useActivities,
+} from "@/entities/Activity";
 import { useCurrentSession, useSessionUpdate } from "@/entities/Session";
-import { ActivitySelectInput } from "@/entities/Activity";
 
 export function SessionActivitySelect({ className }: { className?: string }) {
+  const { data } = useActivities(0);
   const session = useCurrentSession();
   const updateSession = useSessionUpdate();
+
   if (!session || session.endedAt !== null) return null;
+  if (!data) return null;
 
   return (
     <ActivitySelectInput
       variant="inline"
-      activities={mockActivities}
+      activities={data.items}
       value={session.activity?.id ?? ""}
       onValueChange={(activityId) => {
-        const activity = activityId
-          ? mockActivities.find((option) => option.id === activityId)
-          : null;
-        if (activity === undefined) return;
         updateSession.mutate({
           id: session.id,
-          data: { activityId: activity?.id ?? null },
+          data: { activityId: activityId || null },
         });
       }}
       ariaLabel="Session activity"

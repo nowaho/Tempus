@@ -1,34 +1,40 @@
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useActivities } from "@/entities/Activity";
+import { useStartFocusSession } from "@/features/focus/startFocusSession";
 import {
   miniFocusTimerFormSchema,
   type MiniFocusTimerFormValues,
 } from "./miniFocusTimerFormSchema";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useStartFocusSession } from "@/features/focus/startFocusSession";
-
-import { mockActivities } from "@/entities/Activity";
 
 export function useMiniFocusTimerForm() {
   const startFocusSession = useStartFocusSession();
+  const { data } = useActivities(0);
+  const activities = data?.items ?? [];
 
   const form = useForm<MiniFocusTimerFormValues>({
     resolver: zodResolver(miniFocusTimerFormSchema),
     defaultValues: { activityId: "", title: "", description: "" },
   });
 
-  const handleSubmit = form.handleSubmit((data) => {
-    const selectedActivity = mockActivities.find(
-      (activity) => activity.id === data.activityId,
-    );
-    if (data.activityId && !selectedActivity) return;
+  const handleSubmit = form.handleSubmit((values) => {
+    const selectedActivity = values.activityId
+      ? activities.find((activity) => activity.id === values.activityId)
+      : null;
+    if (values.activityId && !selectedActivity) return;
 
     startFocusSession({
       activity: selectedActivity,
-      title: data.title,
-      description: data.description,
+      title: values.title,
+      description: values.description,
     });
     form.reset();
   });
 
-  return { form, handleSubmit, activitiesList: mockActivities };
+  return {
+    form,
+    handleSubmit,
+    activitiesList: activities,
+    isActivitiesReady: Boolean(data),
+  };
 }
