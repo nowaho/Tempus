@@ -1,7 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import type { CreateSessionDto, UpdateSessionDto } from "shared/types";
+import type { Session } from "../types";
 import { sessionApi } from "./sessionApi";
 import { sessionKeys } from "./sessionKeys";
-import type { CreateSessionDto, UpdateSessionDto } from "shared/types";
 
 export function useSessions(page = 1) {
   return useQuery({
@@ -32,15 +33,19 @@ export function useSessionCreate() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (data: CreateSessionDto) =>
-      sessionApi.create(data),
-    onSuccess: () => {
+    mutationFn: (data: CreateSessionDto) => sessionApi.create(data),
+    onSuccess: (created) => {
+      queryClient.setQueryData<Session[]>(
+        sessionKeys.lists(0),
+        (sessions = []) =>
+          sessions.some((session) => session.id === created.id)
+            ? sessions
+            : [...sessions, created],
+      );
+      queryClient.setQueryData(sessionKeys.detail(created.id), created);
       queryClient.invalidateQueries({
         queryKey: sessionKeys.all,
       });
-      queryClient.invalidateQueries({
-        queryKey: sessionKeys.lists(0)
-      })
     },
   });
 }
@@ -59,10 +64,17 @@ export function useSessionUpdate() {
       id: string;
       data: UpdateSessionDto;
     }) => sessionApi.update(id, data),
-    onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({
-        queryKey: sessionKeys.detail(id),
-      });
+    onSuccess: (updated, { id }) => {
+      if (updated) {
+        queryClient.setQueryData<Session[]>(
+          sessionKeys.lists(0),
+          (sessions) =>
+            sessions?.map((session) =>
+              session.id === id ? updated : session,
+            ),
+        );
+        queryClient.setQueryData(sessionKeys.detail(id), updated);
+      }
       queryClient.invalidateQueries({
         queryKey: sessionKeys.all,
       });
@@ -74,17 +86,24 @@ export function useSessionUpdate() {
  * Hook for endSession an existing session
  */
 export function useSessionEnd() {
-  const queryClient = useQueryClient()
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (id: string) =>
       sessionApi.update(id, { endedAt: Date.now() }),
 
-    onSuccess: (_, id) => {
-      queryClient.invalidateQueries({ queryKey: sessionKeys.detail(id) })
-      queryClient.invalidateQueries({ queryKey: sessionKeys.all })
+    onSuccess: (updated, id) => {
+      queryClient.setQueryData<Session[]>(
+        sessionKeys.lists(0),
+        (sessions) => sessions?.filter((session) => session.id !== id),
+      );
+      if (updated) {
+        queryClient.setQueryData(sessionKeys.detail(id), updated);
+      }
+      queryClient.invalidateQueries({ queryKey: sessionKeys.detail(id) });
+      queryClient.invalidateQueries({ queryKey: sessionKeys.all });
     },
-  })
+  });
 }
 
 /**
@@ -95,7 +114,12 @@ export function useSessionDelete() {
 
   return useMutation({
     mutationFn: (id: string) => sessionApi.delete(id),
-    onSuccess: () => {
+    onSuccess: (_deleted, id) => {
+      queryClient.setQueryData<Session[]>(
+        sessionKeys.lists(0),
+        (sessions) => sessions?.filter((session) => session.id !== id),
+      );
+      queryClient.removeQueries({ queryKey: sessionKeys.detail(id) });
       queryClient.invalidateQueries({
         queryKey: sessionKeys.all,
       });

@@ -5,13 +5,8 @@ export type { SessionTableProps } from "./ui/SessionTable";
 export {
   default as activeSessionsReducer,
   activeSessionsSlice,
-  setSessions,
-  startSession,
-  endSession,
   selectSession,
-  updateActiveSession,
-  toggleSession,
-  selectActiveSessions,
-  selectCurrentSession,
+  selectSelectedSessionId,
 } from "./model/activeSessionsSlice";
-export type { ActiveSessionChanges, ActiveSessionsState } from "./model/activeSessionsSlice";
+export type { ActiveSessionsState } from "./model/activeSessionsSlice";
+export { useCurrentSession } from "./model/useCurrentSession";

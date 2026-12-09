@@ -1,15 +1,11 @@
 import { useCallback } from "react";
-import { useDispatch } from "react-redux";
-import {
-  updateActiveSession,
-  type ActiveSessionChanges,
-  type Session,
-} from "@/entities/Session";
+import type { UpdateSessionDto } from "shared/types";
+import { type Session, useSessionUpdate } from "@/entities/Session";
 import { useStartFocusSession } from "@/features/focus/startFocusSession";
 import type { FullFocusFormValues } from "./fullFocusFormSchema";
 
 export function useFullFocusFormSubmit(session: Session | null) {
-  const dispatch = useDispatch();
+  const updateSession = useSessionUpdate();
   const startFocusSession = useStartFocusSession();
 
   return useCallback(
@@ -19,9 +15,9 @@ export function useFullFocusFormSubmit(session: Session | null) {
         return;
       }
 
-      const changes: ActiveSessionChanges = {};
+      const changes: UpdateSessionDto = {};
       if (values.activity?.id !== session.activity?.id) {
-        changes.activity = values.activity;
+        changes.activityId = values.activity?.id ?? null;
       }
       if (values.title !== session.title) {
         changes.title = values.title;
@@ -37,9 +33,9 @@ export function useFullFocusFormSubmit(session: Session | null) {
       }
 
       if (Object.keys(changes).length > 0) {
-        dispatch(updateActiveSession({ id: session.id, changes }));
+        updateSession.mutate({ id: session.id, data: changes });
       }
     },
-    [dispatch, session, startFocusSession],
+    [session, startFocusSession, updateSession],
   );
 }

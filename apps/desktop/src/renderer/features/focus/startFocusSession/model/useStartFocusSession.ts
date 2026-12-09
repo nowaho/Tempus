@@ -1,41 +1,42 @@
 import { useDispatch } from "react-redux";
-import { startSession, type Session, useSessionCreate } from "@/entities/Session";
+import {
+  selectSession,
+  type Session,
+  useSessionCreate,
+} from "@/entities/Session";
 import { showNotification } from "@/shared/model/notification";
 
 type SessionDetails = Partial<Pick<Session, "activity" | "title" | "description">>;
 
 export function useStartFocusSession() {
   const dispatch = useDispatch();
-  const mutationCreate = useSessionCreate()
+  const createSession = useSessionCreate();
 
   return ({ activity, title, description }: SessionDetails = {}) => {
     const sessionTitle = title || "Untitled session";
-    const defaults = {
-      id: crypto.randomUUID(),
-      title: sessionTitle,
-      description: description || undefined,
-      startedAt: Date.now(),
-      pausedAt: null,
-      endedAt: null,
-      pausedDuration: 0,
-    }
+    const id = crypto.randomUUID();
 
-    mutationCreate.mutate({
-      activityId: activity ? activity.id : null ,
-      ...defaults
-    })
-
-    dispatch(
-      startSession({
-        activity: activity ?? null,
-        ...defaults
-      }),
+    createSession.mutate(
+      {
+        id,
+        activityId: activity?.id ?? null,
+        title: sessionTitle,
+        description: description || undefined,
+        startedAt: Date.now(),
+        pausedAt: null,
+        endedAt: null,
+        pausedDuration: 0,
+      },
+      {
+        onSuccess: (created) => {
+          dispatch(selectSession(created.id));
+          showNotification({
+            title: "Focus session started",
+            message: sessionTitle,
+            type: "info",
+          });
+        },
+      },
     );
-
-    showNotification({
-      title: "Focus session started",
-      message: sessionTitle,
-      type: "info",
-    });
   };
 }

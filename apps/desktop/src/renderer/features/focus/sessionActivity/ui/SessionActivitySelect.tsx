@@ -1,11 +1,10 @@
-import { useDispatch, useSelector } from "react-redux";
 import { mockActivities } from "@/entities/Activity";
-import { selectCurrentSession, updateActiveSession } from "@/entities/Session";
+import { useCurrentSession, useSessionUpdate } from "@/entities/Session";
 import { ActivitySelectInput } from "@/entities/Activity";
 
 export function SessionActivitySelect({ className }: { className?: string }) {
-  const dispatch = useDispatch();
-  const session = useSelector(selectCurrentSession);
+  const session = useCurrentSession();
+  const updateSession = useSessionUpdate();
   if (!session || session.endedAt !== null) return null;
 
   return (
@@ -18,7 +17,10 @@ export function SessionActivitySelect({ className }: { className?: string }) {
           ? mockActivities.find((option) => option.id === activityId)
           : null;
         if (activity === undefined) return;
-        dispatch(updateActiveSession({ id: session.id, changes: { activity } }));
+        updateSession.mutate({
+          id: session.id,
+          data: { activityId: activity?.id ?? null },
+        });
       }}
       ariaLabel="Session activity"
       placeholder="Select Activity"

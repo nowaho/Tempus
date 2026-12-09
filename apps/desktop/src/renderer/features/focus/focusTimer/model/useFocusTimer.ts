@@ -1,10 +1,9 @@
 import { useLayoutEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import { selectCurrentSession } from "@/entities/Session";
+import { useCurrentSession } from "@/entities/Session";
 import { getSessionTiming } from "./getSessionTiming.ts";
 
 export function useFocusTimer() {
-  const session = useSelector(selectCurrentSession);
+  const session = useCurrentSession();
   // A paused session still counts as running until it ends.
   const isRunning = session !== null && session.endedAt === null;
   const [now, setNow] = useState(() => Date.now());

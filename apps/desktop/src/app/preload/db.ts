@@ -23,6 +23,8 @@ export const dbApi: DbApi = {
     delete: (id: string) =>
       ipcRenderer.invoke(DB_CHANNELS.activities.delete, id),
     onChange: (callback: (record: ActivityRecord) => void) => {
+      // Ask main to subscribe this renderer before listening for events.
+      ipcRenderer.send(DB_CHANNELS.activities.changed);
       const listener = (_event: IpcRendererEvent, record: ActivityRecord) =>
         callback(record);
       ipcRenderer.on(DB_CHANNELS.activities.changed, listener);
@@ -47,6 +49,8 @@ export const dbApi: DbApi = {
     delete: (id: string) =>
       ipcRenderer.invoke(DB_CHANNELS.sessions.delete, id),
     onChange: (callback: (record: SessionRecord) => void) => {
+      // Ask main to subscribe this renderer before listening for events.
+      ipcRenderer.send(DB_CHANNELS.sessions.changed);
       const listener = (_event: IpcRendererEvent, record: SessionRecord) =>
         callback(record);
       ipcRenderer.on(DB_CHANNELS.sessions.changed, listener);

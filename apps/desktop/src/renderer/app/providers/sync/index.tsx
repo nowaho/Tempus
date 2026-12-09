@@ -1,9 +1,5 @@
-import { ActiveSessionsSync } from "./ActiveSessionsSync.tsx";
+import { DbChangeSync } from "./DbChangeSync";
 
 export function SyncProviders() {
-  return (
-    <>
-      <ActiveSessionsSync />
-    </>
-  )
+  return <DbChangeSync />;
 }

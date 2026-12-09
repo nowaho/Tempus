@@ -1,9 +1,9 @@
 import { Layers } from "lucide-react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import {
-  selectActiveSessions,
-  selectCurrentSession,
   selectSession,
+  useActiveSessions,
+  useCurrentSession,
 } from "@/entities/Session";
 import {
   Select,
@@ -25,8 +25,8 @@ export function SessionSwitcher({
   onAddSession,
 }: SessionSwitcherProps) {
   const dispatch = useDispatch();
-  const sessions = useSelector(selectActiveSessions);
-  const selectedSession = useSelector(selectCurrentSession);
+  const { data: sessions = [] } = useActiveSessions();
+  const selectedSession = useCurrentSession();
 
   return (
     <div className={className}>
