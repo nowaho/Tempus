@@ -82,7 +82,7 @@ function ActivityPage() {
         </p>
       )}
       {data && (
-        <div className="grid lg:grid-cols-3 w-full gap-4 sm:grid-cols-2">
+        <div className="grid lg:grid-cols-3 w-full gap-4 gap-x-6 sm:grid-cols-2">
           {data.items.map((activity) => (
             <ActivityCard key={activity.id} {...activity} />
           ))}

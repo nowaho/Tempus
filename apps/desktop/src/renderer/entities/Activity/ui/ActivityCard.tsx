@@ -13,7 +13,7 @@ export function ActivityCard(
   } : Activity) {
   return (
     <article className="flex flex-col items-center justify-center
-    h-full max-h-[350px] gap-2 p-10 max-w-[400px] w-full
+    h-[350px] gap-2 p-10 min-w-[300px] max-w-[500px] w-full
     rounded-[30px] glass-effect"
     >
       <div className="flex flex-row justify-center p-6 glass-effect rounded-full">

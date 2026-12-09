@@ -7,7 +7,7 @@ function Layout({children}: {children: React.ReactNode}) {
 }
  function Content({children}: {children: React.ReactNode}) {
 return(
-  <main className="flex flex-row h-full gap-[17px] p-[17px] overflow-y-auto">
+  <main className="flex flex-row h-full gap-x-5 p-5 overflow-y-auto">
     {children}
   </main>
 )
