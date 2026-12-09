@@ -87,14 +87,10 @@ export function ActivitySelectInput({
           {!inline && <SelectItem value={NO_ACTIVITY}>No activity</SelectItem>}
           {activities.map((activity) => (
             <SelectItem key={activity.id} value={activity.id}>
-              {inline ? (
-                <span className="flex items-center gap-3">
-                  {activity.icon && <Icon name={activity.icon} />}
-                  {activity.name}
-                </span>
-              ) : (
-                activity.name
-              )}
+              <span className={twMerge("flex items-center", inline ? "gap-3" : "gap-2")}>
+                {activity.icon && <Icon name={activity.icon} />}
+                {activity.name}
+              </span>
             </SelectItem>
           ))}
         </SelectContent>
