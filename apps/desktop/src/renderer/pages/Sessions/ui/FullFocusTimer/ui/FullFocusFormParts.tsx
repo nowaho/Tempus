@@ -1,11 +1,20 @@
 import { useId, type ComponentProps } from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { ActivitySelectInput } from "@/entities/Activity";
-import { Input, Label, Textarea } from "@/shared/ui";
+import { cn } from "@/shared/lib/utils";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  Input,
+  Textarea,
+} from "@/shared/ui";
 
 export function Root({
   children,
   onSubmit,
+  className,
 }: Pick<ComponentProps<"form">, "children" | "onSubmit" | "className">) {
   const headingId = useId();
 
@@ -13,12 +22,15 @@ export function Root({
     <form
       aria-labelledby={headingId}
       onSubmit={onSubmit}
-      className={`flex w-full min-w-0 flex-col gap-4 rounded-3xl border border-border p-5 lg:max-w-[300px] `}
+      className={cn(
+        "flex w-full min-w-0 flex-col gap-4 rounded-3xl border border-border p-5 lg:max-w-[300px]",
+        className,
+      )}
     >
       <h2 id={headingId} className="text-lg font-semibold">
         Session details
       </h2>
-      {children}
+      <FieldGroup className="gap-4">{children}</FieldGroup>
     </form>
   );
 }
@@ -42,10 +54,10 @@ export function Title({ input }: { input: UseFormRegisterReturn<"title"> }) {
   const id = useId();
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <Label htmlFor={id}>Title</Label>
+    <Field className="gap-1.5">
+      <FieldLabel htmlFor={id}>Title</FieldLabel>
       <Input id={id} placeholder="What will you focus on?" {...input} />
-    </div>
+    </Field>
   );
 }
 
@@ -57,10 +69,10 @@ export function Description({
   const id = useId();
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <Label htmlFor={id}>Description</Label>
+    <Field className="gap-1.5">
+      <FieldLabel htmlFor={id}>Description</FieldLabel>
       <Textarea id={id} rows={3} {...input} className="max-h-[150px]" />
-    </div>
+    </Field>
   );
 }
 
@@ -102,23 +114,13 @@ interface StartFieldProps {
 
 function StartField({ label, type, input, error }: StartFieldProps) {
   const id = useId();
-  const errorId = `${id}-error`;
+  const hasError = Boolean(error);
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <Label htmlFor={id}>{label}</Label>
-      <Input
-        id={id}
-        type={type}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? errorId : undefined}
-        {...input}
-      />
-      {error && (
-        <p id={errorId} className="text-xs text-destructive">
-          {error}
-        </p>
-      )}
-    </div>
+    <Field className="gap-1.5" data-invalid={hasError || undefined}>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      <Input id={id} type={type} aria-invalid={hasError} {...input} />
+      {error && <FieldError className="text-xs">{error}</FieldError>}
+    </Field>
   );
 }

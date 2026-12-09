@@ -38,6 +38,9 @@ export function useSessionCreate() {
       queryClient.invalidateQueries({
         queryKey: sessionKeys.all,
       });
+      queryClient.invalidateQueries({
+        queryKey: sessionKeys.lists(0)
+      })
     },
   });
 }

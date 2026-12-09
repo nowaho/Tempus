@@ -1,14 +1,8 @@
-import { useEffect, useLayoutEffect } from "react";
+import { useCallback, useLayoutEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useController, useForm } from "react-hook-form";
-import { useDispatch } from "react-redux";
-import { mockActivities } from "@/entities/Activity";
-import {
-  updateActiveSession,
-  type ActiveSessionChanges,
-  type Session,
-} from "@/entities/Session";
-import { useStartFocusSession } from "@/features/focus/startFocusSession";
+import { useActivities } from "@/entities/Activity/api";
+import type { Session } from "@/entities/Session";
 import { useDebouncer } from "@/shared/lib/hooks/useDebouncer";
 import {
   createFullFocusFormSchema,
@@ -16,16 +10,12 @@ import {
   type FullFocusFormInput,
   type FullFocusFormValues,
 } from "./fullFocusFormSchema";
+import { useFullFocusFormSubmit } from "./useFullFocusFormSubmit";
 
 export function useFullFocusForm(session: Session | null) {
-  const dispatch = useDispatch();
-  const startFocusSession = useStartFocusSession();
-
-  const activities =
-    session?.activity &&
-    !mockActivities.some(({ id }) => id === session.activity?.id)
-      ? [...mockActivities, session.activity]
-      : mockActivities;
+  const submitForm = useFullFocusFormSubmit(session);
+  const { data } = useActivities(0);
+  const activities = data?.items ?? [];
 
   const form = useForm<FullFocusFormInput, unknown, FullFocusFormValues>({
     resolver: zodResolver(
@@ -42,65 +32,48 @@ export function useFullFocusForm(session: Session | null) {
       ...(session ? formatSessionStart(session.startedAt) : {}),
     },
   });
+
   const {
-    subscribe,
     register,
     control,
     formState: { errors, isSubmitting },
   } = form;
 
-  const activity = useController({ name: "activityId", control });
-
-  const handleSubmit = form.handleSubmit((values) => {
-    if (!session) {
-      startFocusSession(values);
-      return;
-    }
-
-    const changes: ActiveSessionChanges = {};
-    if (values.activity?.id !== session.activity?.id)
-      changes.activity = values.activity;
-    if (values.title !== session.title) changes.title = values.title;
-    if (values.description !== (session.description ?? ""))
-      changes.description = values.description;
-    if (
-      values.startedAt !== undefined &&
-      values.startedAt !== session.startedAt
-    )
-      changes.startedAt = values.startedAt;
-
-    if (Object.keys(changes).length > 0) {
-      dispatch(updateActiveSession({ id: session.id, changes }));
-    }
-  });
-
+  const handleSubmit = form.handleSubmit(submitForm);
   const { schedule, flush } = useDebouncer(() => void handleSubmit(), 500);
 
   const isEditing = session !== null;
-  useEffect(() => {
-    if (!isEditing) return;
-
-    return subscribe({
-      formState: { values: true },
-      callback: ({ name }) => {
-        if (name) schedule();
-      },
-    });
-  }, [isEditing, schedule, subscribe]);
+  const handleFieldChange = useCallback(() => {
+    if (isEditing) {
+      schedule();
+    }
+  }, [isEditing, schedule]);
 
   // Submit pending edits for this session before its form is replaced.
   useLayoutEffect(() => flush, [flush]);
 
+  const activity = useController({ name: "activityId", control });
+
+  if (!data) return null;
+
   return {
     handleSubmit,
-    register,
-    errors,
     isSubmitting,
+    errors,
+    fields: {
+      title: register("title", { onChange: handleFieldChange }),
+      description: register("description", { onChange: handleFieldChange }),
+      startDate: register("startDate", { onChange: handleFieldChange }),
+      startTime: register("startTime", { onChange: handleFieldChange }),
+    },
     activity: {
       activities,
       name: activity.field.name,
       value: activity.field.value,
-      onValueChange: activity.field.onChange,
+      onValueChange: (value: string) => {
+        activity.field.onChange(value);
+        handleFieldChange();
+      },
       onBlur: activity.field.onBlur,
       inputRef: activity.field.ref,
       error: activity.fieldState.error?.message,
