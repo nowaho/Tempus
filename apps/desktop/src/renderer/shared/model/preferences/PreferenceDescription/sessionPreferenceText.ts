@@ -31,6 +31,10 @@ export const sessionPreferenceText: SessionPreferenceText = {
     title: "Show pause duration",
     description: "Display the pause time beneath the large timer.",
   },
+  selectFirstActiveSession: {
+    title: "Select first active session",
+    description: "Automatically open the first active session instead of starting on the new session form.",
+  },
   timerTextSize: {
     title: "Timer text size (px)",
     description: `Resize the countdown text (${min}–${max} px).`,

@@ -8,6 +8,7 @@ const sessionsSchema = z.object({
   showForm: z.catch(z.boolean(), true),
   showTimerControls: z.catch(z.boolean(), true),
   showPauseDuration: z.catch(z.boolean(), true),
+  selectFirstActiveSession: z.catch(z.boolean(), true),
   timerTextSize: z.catch(
     z.int().check(
       z.minimum(SESSION_TIMER_TEXT_SIZE_LIMITS.min),

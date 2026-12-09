@@ -12,6 +12,7 @@ export function useCurrentSession(): Session | null {
   const { data: sessions = [] } = useActiveSessions();
 
   if (selectedSessionId === null) return null;
+  if (selectedSessionId === "first") return sessions[0] ?? null;
   return (
     sessions.find((session) => session.id === selectedSessionId) ??
     sessions[0] ??

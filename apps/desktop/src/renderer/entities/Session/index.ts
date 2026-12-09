@@ -6,6 +6,7 @@ export {
   default as activeSessionsReducer,
   activeSessionsSlice,
   selectSession,
+  selectFirstSession,
   selectSelectedSessionId,
 } from "./model/activeSessionsSlice";
 export type { ActiveSessionsState } from "./model/activeSessionsSlice";

@@ -7,6 +7,7 @@ export function SessionsPreference() {
       <SettingsSwitch option={"showTimerControls"} />
       <SettingsSwitch option={"showForm"} />
       <SettingsSwitch option={"showPauseDuration"} />
+      <SettingsSwitch option={"selectFirstActiveSession"} />
       <SettingsSwitch option={"showSidebarInSessionsFullscreen"} />
       <TimerTextSize />
     </>
