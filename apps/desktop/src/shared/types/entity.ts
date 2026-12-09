@@ -7,6 +7,7 @@ export type Activity = {
   color?: string;
   description?: string
   plannedMinutes?: number
+  /** Derived total focus time in minutes, calculated from completed sessions. */
   totalMinutes?: number
   createdAt?: string
 }

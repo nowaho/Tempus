@@ -13,6 +13,8 @@ export function DbChangeSync() {
   useEffect(() => {
     const unsubscribeSessions = window.electron.db.sessions.onChange(() => {
       void queryClient.invalidateQueries({ queryKey: sessionKeys.all });
+      // Activity totals are derived from session durations.
+      void queryClient.invalidateQueries({ queryKey: activityKeys.all });
     });
     const unsubscribeActivities = window.electron.db.activities.onChange(() => {
       void queryClient.invalidateQueries({ queryKey: activityKeys.all });

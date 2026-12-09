@@ -5,7 +5,12 @@ import type {
   Paginated,
   UpdateActivityDto,
 } from "shared/types";
-import { getDb, pageBounds, paginatedResult } from "#/shared/db";
+import {
+  getDb,
+  pageBounds,
+  paginatedResult,
+  sessionFocusMsSql,
+} from "#/shared/db";
 import { publish } from "#/shared/db/change-emitter";
 import { DB_CHANNELS } from "shared/ipc/db";
 
@@ -16,9 +21,33 @@ interface ActivityRow {
   color: string | null;
   description: string | null;
   planned_minutes: number | null;
-  total_minutes: number | null;
+  total_minutes: number;
   created_at: string;
 }
+
+/**
+ * `total_minutes` is not stored: it is the sum of the tracked duration of every
+ * completed session linked to the activity, expressed in whole minutes.
+ */
+const ACTIVITY_SELECT_QUERY = `
+  SELECT
+    a.id,
+    a.name,
+    a.icon,
+    a.color,
+    a.description,
+    a.planned_minutes,
+    a.created_at,
+    CAST(
+      COALESCE((
+        SELECT SUM(${sessionFocusMsSql("ses")})
+        FROM sessions AS ses
+        WHERE ses.activity_id = a.id AND ses.ended_at IS NOT NULL
+      ), 0) / 60000
+      AS INTEGER
+    ) AS total_minutes
+  FROM activities AS a
+`;
 
 export function mapActivityRow(row: ActivityRow): ActivityRecord {
   return {
@@ -30,7 +59,7 @@ export function mapActivityRow(row: ActivityRow): ActivityRecord {
     ...(row.planned_minutes !== null
       ? { plannedMinutes: row.planned_minutes }
       : {}),
-    ...(row.total_minutes !== null ? { totalMinutes: row.total_minutes } : {}),
+    totalMinutes: row.total_minutes,
     createdAt: row.created_at,
   };
 }
@@ -46,7 +75,9 @@ export function getAllActivities(page?: number): Paginated<ActivityRecord> {
         count: number;
       }
     ).count;
-    const rows = db.prepare("SELECT * FROM activities ORDER BY created_at DESC").all() as ActivityRow[];
+    const rows = db
+      .prepare(`${ACTIVITY_SELECT_QUERY} ORDER BY a.created_at DESC`)
+      .all() as ActivityRow[];
     return paginatedResult(page, total, rows.map(mapActivityRow));
   }
   
@@ -58,7 +89,7 @@ export function getAllActivities(page?: number): Paginated<ActivityRecord> {
   ).count;
   const rows = db
     .prepare(
-      "SELECT * FROM activities ORDER BY created_at DESC LIMIT ? OFFSET ?",
+      `${ACTIVITY_SELECT_QUERY} ORDER BY a.created_at DESC LIMIT ? OFFSET ?`,
     )
     .all(limit, offset) as ActivityRow[];
   return paginatedResult(page, total, rows.map(mapActivityRow));
@@ -67,7 +98,7 @@ export function getAllActivities(page?: number): Paginated<ActivityRecord> {
 export function getActivityById(id: string): ActivityRecord | null {
   const db = getDb();
   const row = db
-    .prepare("SELECT * FROM activities WHERE id = ?")
+    .prepare(`${ACTIVITY_SELECT_QUERY} WHERE a.id = ?`)
     .get(id) as ActivityRow | undefined;
   return row ? mapActivityRow(row) : null;
 }
@@ -78,8 +109,8 @@ export function createActivity(dto: CreateActivityDto): ActivityRecord {
   const createdAt = dto.createdAt ?? new Date().toISOString();
 
   db.prepare(
-    `INSERT INTO activities (id, name, icon, color, description, planned_minutes, total_minutes, created_at)
-     VALUES (@id, @name, @icon, @color, @description, @plannedMinutes, @totalMinutes, @createdAt)`,
+    `INSERT INTO activities (id, name, icon, color, description, planned_minutes, created_at)
+     VALUES (@id, @name, @icon, @color, @description, @plannedMinutes, @createdAt)`,
   ).run({
     id,
     name: dto.name,
@@ -87,7 +118,6 @@ export function createActivity(dto: CreateActivityDto): ActivityRecord {
     color: dto.color ?? null,
     description: dto.description ?? null,
     plannedMinutes: dto.plannedMinutes ?? null,
-    totalMinutes: dto.totalMinutes ?? null,
     createdAt,
   });
 
@@ -110,8 +140,7 @@ export function updateActivity(
          icon = @icon,
          color = @color,
          description = @description,
-         planned_minutes = @plannedMinutes,
-         total_minutes = @totalMinutes
+         planned_minutes = @plannedMinutes
      WHERE id = @id`,
   ).run({
     id,
@@ -126,10 +155,6 @@ export function updateActivity(
       dto.plannedMinutes !== undefined
         ? dto.plannedMinutes
         : (existing.plannedMinutes ?? null),
-    totalMinutes:
-      dto.totalMinutes !== undefined
-        ? dto.totalMinutes
-        : (existing.totalMinutes ?? null),
   });
 
   const record = getActivityById(id);

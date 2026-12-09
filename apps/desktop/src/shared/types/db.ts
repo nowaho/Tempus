@@ -5,16 +5,22 @@ export interface ActivityRecord {
   color?: string;
   description?: string;
   plannedMinutes?: number;
+  /** Derived total focus time in minutes, calculated from completed sessions. */
   totalMinutes?: number;
   createdAt?: string;
 }
 
-export type CreateActivityDto = Omit<ActivityRecord, "id" | "createdAt"> & {
+export type CreateActivityDto = Omit<
+  ActivityRecord,
+  "id" | "createdAt" | "totalMinutes"
+> & {
   id?: string;
   createdAt?: string;
 };
 
-export type UpdateActivityDto = Partial<Omit<ActivityRecord, "id">>;
+export type UpdateActivityDto = Partial<
+  Omit<ActivityRecord, "id" | "totalMinutes">
+>;
 
 export interface SessionRecord {
   id: string;

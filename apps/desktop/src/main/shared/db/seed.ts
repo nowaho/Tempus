@@ -25,7 +25,6 @@ const DEFAULT_ACTIVITIES: CreateActivityDto[] = mockActivities.map(
     color: activity.color,
     description: activity.description,
     plannedMinutes: activity.plannedMinutes,
-    totalMinutes: activity.totalMinutes,
   })
 );
 

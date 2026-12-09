@@ -16,7 +16,6 @@ function initSchema(db: Database.Database): void {
       color TEXT,
       description TEXT,
       planned_minutes INTEGER,
-      total_minutes INTEGER,
       created_at TEXT NOT NULL
     );
 

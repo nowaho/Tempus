@@ -6,7 +6,12 @@ import type {
   SessionRecord,
   UpdateSessionDto,
 } from "shared/types";
-import { getDb, pageBounds, paginatedResult } from "#/shared/db";
+import {
+  getDb,
+  pageBounds,
+  paginatedResult,
+  sessionFocusMsSql,
+} from "#/shared/db";
 import { publish } from "#/shared/db/change-emitter";
 import { DB_CHANNELS } from "shared/ipc/db";
 
@@ -45,7 +50,14 @@ const SESSION_SELECT_QUERY = `
     a.color AS act_color,
     a.description AS act_description,
     a.planned_minutes AS act_planned_minutes,
-    a.total_minutes AS act_total_minutes,
+    CAST(
+      COALESCE((
+        SELECT SUM(${sessionFocusMsSql("ses")})
+        FROM sessions AS ses
+        WHERE ses.activity_id = a.id AND ses.ended_at IS NOT NULL
+      ), 0) / 60000
+      AS INTEGER
+    ) AS act_total_minutes,
     a.created_at AS act_created_at
   FROM sessions s
   LEFT JOIN activities a ON s.activity_id = a.id
