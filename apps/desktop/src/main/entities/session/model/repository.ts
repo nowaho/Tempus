@@ -2,14 +2,17 @@ import crypto from "node:crypto";
 import type {
   ActivityRecord,
   CreateSessionDto,
-  Paginated,
+  Paged,
+  SessionListQuery,
   SessionRecord,
+  SessionSortField,
   UpdateSessionDto,
 } from "shared/types";
 import {
   getDb,
-  pageBounds,
+  orderByClause,
   paginatedResult,
+  resolveMeta,
   sessionFocusMsSql,
 } from "#/shared/db";
 import { publish } from "#/shared/db/change-emitter";
@@ -24,6 +27,7 @@ interface SessionJoinedRow {
   started_at: number;
   paused_at: number | null;
   ended_at: number | null;
+  focus_ms: number;
   act_id: string | null;
   act_name: string | null;
   act_icon: string | null;
@@ -44,6 +48,10 @@ const SESSION_SELECT_QUERY = `
     s.started_at,
     s.paused_at,
     s.ended_at,
+    CASE
+      WHEN s.ended_at IS NOT NULL THEN ${sessionFocusMsSql("s")}
+      ELSE 0
+    END AS focus_ms,
     a.id AS act_id,
     a.name AS act_name,
     a.icon AS act_icon,
@@ -62,6 +70,14 @@ const SESSION_SELECT_QUERY = `
   FROM sessions s
   LEFT JOIN activities a ON s.activity_id = a.id
 `;
+
+const SESSION_SORT_COLUMNS: Record<SessionSortField, string> = {
+  startedAt: "s.started_at",
+  endedAt: "s.ended_at",
+  title: "s.title",
+  activity: "a.name",
+  duration: "focus_ms",
+};
 
 function mapSessionRow(row: SessionJoinedRow): SessionRecord {
   let activity: ActivityRecord | null = null;
@@ -96,33 +112,34 @@ function mapSessionRow(row: SessionJoinedRow): SessionRecord {
   };
 }
 
-export function getAllSessions(page?: number): Paginated<SessionRecord> {
+export function getAllSessions(
+  query?: SessionListQuery,
+): Paged<SessionRecord, SessionSortField> {
   const db = getDb();
-  const bounds = pageBounds(page);
-  
-  // If no page provided (bounds.limit is undefined), return all data
-  if (bounds.limit === undefined) {
-    const total = (
-      db.prepare("SELECT COUNT(*) AS count FROM sessions").get() as {
-        count: number;
-      }
-    ).count;
-    const rows = db.prepare(`${SESSION_SELECT_QUERY} ORDER BY s.started_at DESC`).all() as SessionJoinedRow[];
-    return paginatedResult(page, total, rows.map(mapSessionRow));
-  }
-  
-  const { limit, offset } = bounds;
+  const resolved = resolveMeta(query?.meta, SESSION_SORT_COLUMNS);
+  const orderBy = orderByClause(
+    resolved.sort,
+    SESSION_SORT_COLUMNS,
+    "s.started_at DESC",
+    "s.id ASC",
+  );
+
   const total = (
     db.prepare("SELECT COUNT(*) AS count FROM sessions").get() as {
       count: number;
     }
   ).count;
-  const rows = db
-    .prepare(
-      `${SESSION_SELECT_QUERY} ORDER BY s.started_at DESC LIMIT ? OFFSET ?`,
-    )
-    .all(limit, offset) as SessionJoinedRow[];
-  return paginatedResult(page, total, rows.map(mapSessionRow));
+
+  const rows =
+    resolved.limit === undefined || resolved.offset === undefined
+      ? (db
+          .prepare(`${SESSION_SELECT_QUERY} ${orderBy}`)
+          .all() as SessionJoinedRow[])
+      : (db
+          .prepare(`${SESSION_SELECT_QUERY} ${orderBy} LIMIT ? OFFSET ?`)
+          .all(resolved.limit, resolved.offset) as SessionJoinedRow[]);
+
+  return paginatedResult(resolved, total, rows.map(mapSessionRow));
 }
 
 export function getActiveSessions(): SessionRecord[] {

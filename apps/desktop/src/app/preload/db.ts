@@ -2,9 +2,11 @@ import { ipcRenderer, type IpcRendererEvent } from "electron";
 import type { DbApi } from "shared/ipc/db";
 import { DB_CHANNELS } from "shared/ipc/db";
 import type {
+  ActivityListQuery,
   ActivityRecord,
   CreateActivityDto,
   CreateSessionDto,
+  SessionListQuery,
   SessionRecord,
   UpdateActivityDto,
   UpdateSessionDto,
@@ -12,8 +14,8 @@ import type {
 
 export const dbApi: DbApi = {
   activities: {
-    getAll: (page?: number) =>
-      ipcRenderer.invoke(DB_CHANNELS.activities.getAll, page),
+    getAll: (query?: ActivityListQuery) =>
+      ipcRenderer.invoke(DB_CHANNELS.activities.getAll, query),
     getById: (id: string) =>
       ipcRenderer.invoke(DB_CHANNELS.activities.getById, id),
     create: (dto: CreateActivityDto) =>
@@ -37,8 +39,8 @@ export const dbApi: DbApi = {
     },
   },
   sessions: {
-    getAll: (page?: number) =>
-      ipcRenderer.invoke(DB_CHANNELS.sessions.getAll, page),
+    getAll: (query?: SessionListQuery) =>
+      ipcRenderer.invoke(DB_CHANNELS.sessions.getAll, query),
     getActive: () => ipcRenderer.invoke(DB_CHANNELS.sessions.getActive),
     getById: (id: string) =>
       ipcRenderer.invoke(DB_CHANNELS.sessions.getById, id),

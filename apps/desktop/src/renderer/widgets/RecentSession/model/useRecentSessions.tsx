@@ -6,12 +6,12 @@ export function useRecentSessions(
   version: NonNullable<SessionTableProps["version"]>,
   page = 1,
 ) {
-  const { data, isLoading, error } = useSessions(page);
+  const { data, isLoading, error } = useSessions({ meta: { page } });
 
   const sessions = data?.items ?? [];
-  const total = data?.pages.total ?? 0
+  const total = data?.meta.total ?? 0;
   const isNext =
-    data?.pages?.totalPages != null && page < data.pages.totalPages;
+    data?.meta.totalPages != null && page < data.meta.totalPages;
 
   const visibleSessions =
     version === "short"

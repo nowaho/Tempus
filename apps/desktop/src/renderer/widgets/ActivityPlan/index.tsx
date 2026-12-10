@@ -2,7 +2,7 @@ import {ActivityPlanLayer, ActivityPlanList, ActivityPlanTitle} from './ui'
 import { useActivities } from "@/entities/Activity";
 
 export function ActivityPlan({ className, actionClassName }: { className?: string; actionClassName?: string }) {
-  const { data } = useActivities(0);
+  const { data } = useActivities();
 
   return (
     <ActivityPlanLayer className={className}>

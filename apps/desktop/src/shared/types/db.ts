@@ -54,16 +54,4 @@ export interface UpdateSessionDto {
   endedAt?: number | null;
 }
 
-export const PAGE_SIZE = 15;
 
-export interface Pages {
-  page: number;
-  perPage: number;
-  total: number;
-  totalPages: number;
-}
-
-export interface Paginated<T> {
-  items: T[];
-  pages: Pages;
-}

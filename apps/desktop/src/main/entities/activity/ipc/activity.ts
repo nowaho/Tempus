@@ -1,5 +1,9 @@
 import { ipcMain } from "electron";
-import type { CreateActivityDto, UpdateActivityDto } from "shared/types";
+import type {
+  ActivityListQuery,
+  CreateActivityDto,
+  UpdateActivityDto,
+} from "shared/types";
 import { subscribe } from "#/shared/db/change-emitter";
 import { DB_CHANNELS } from "shared/ipc/db";
 import {
@@ -11,8 +15,9 @@ import {
 } from "../model/repository";
 
 export function registerActivityIpcHandlers(): void {
-  ipcMain.handle(DB_CHANNELS.activities.getAll, (_event, page?: number) =>
-    getAllActivities(page),
+  ipcMain.handle(
+    DB_CHANNELS.activities.getAll,
+    (_event, query?: ActivityListQuery) => getAllActivities(query),
   );
   ipcMain.handle(DB_CHANNELS.activities.getById, (_event, id: string) =>
     getActivityById(id),

@@ -9,7 +9,7 @@ import {
 
 export function useMiniFocusTimerForm() {
   const startFocusSession = useStartFocusSession();
-  const { data } = useActivities(0);
+  const { data } = useActivities();
   const activities = data?.items ?? [];
 
   console.log(data)

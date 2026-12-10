@@ -1,10 +1,18 @@
-import type { CreateSessionDto, Paginated, UpdateSessionDto } from "shared/types";
+import type {
+  CreateSessionDto,
+  Paged,
+  SessionListQuery,
+  SessionSortField,
+  UpdateSessionDto,
+} from "shared/types";
 import type { Session } from "../types";
 
 export const sessionApi = {
-  getAll: async (page?: number): Promise<Paginated<Session>> => {
-    const result = await window.electron.db.sessions.getAll(page);
-    return result as unknown as Paginated<Session>;
+  getAll: async (
+    query?: SessionListQuery,
+  ): Promise<Paged<Session, SessionSortField>> => {
+    const result = await window.electron.db.sessions.getAll(query);
+    return result as unknown as Paged<Session, SessionSortField>;
   },
   getActive: async (): Promise<Session[]> => {
     const records = await window.electron.db.sessions.getActive();

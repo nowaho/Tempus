@@ -1,9 +1,13 @@
 import type {
+  ActivityListQuery,
   ActivityRecord,
+  ActivitySortField,
   CreateActivityDto,
   CreateSessionDto,
-  Paginated,
+  Paged,
+  SessionListQuery,
   SessionRecord,
+  SessionSortField,
   UpdateActivityDto,
   UpdateSessionDto,
 } from "shared/types";
@@ -33,7 +37,9 @@ export type DbChannel =
 
 export interface DbApi {
   activities: {
-    getAll: (page?: number) => Promise<Paginated<ActivityRecord>>;
+    getAll: (
+      query?: ActivityListQuery,
+    ) => Promise<Paged<ActivityRecord, ActivitySortField>>;
     getById: (id: string) => Promise<ActivityRecord | null>;
     create: (dto: CreateActivityDto) => Promise<ActivityRecord>;
     update: (
@@ -44,7 +50,9 @@ export interface DbApi {
     onChange: (callback: (record: ActivityRecord) => void) => () => void;
   };
   sessions: {
-    getAll: (page?: number) => Promise<Paginated<SessionRecord>>;
+    getAll: (
+      query?: SessionListQuery,
+    ) => Promise<Paged<SessionRecord, SessionSortField>>;
     getActive: () => Promise<SessionRecord[]>;
     getById: (id: string) => Promise<SessionRecord | null>;
     create: (dto: CreateSessionDto) => Promise<SessionRecord>;

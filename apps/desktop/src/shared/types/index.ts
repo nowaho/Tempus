@@ -10,5 +10,6 @@ export type Image = {
 };
 
 export * from "./db";
+export * from "./query";
 export * from './entity'
 export * from './icon.ts'

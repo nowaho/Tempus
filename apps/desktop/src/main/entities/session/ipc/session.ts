@@ -1,5 +1,9 @@
 import { ipcMain } from "electron";
-import type { CreateSessionDto, UpdateSessionDto } from "shared/types";
+import type {
+  CreateSessionDto,
+  SessionListQuery,
+  UpdateSessionDto,
+} from "shared/types";
 import { subscribe } from "#/shared/db/change-emitter";
 import { DB_CHANNELS } from "shared/ipc/db";
 import {
@@ -12,8 +16,9 @@ import {
 } from "../model/repository";
 
 export function registerSessionIpcHandlers(): void {
-  ipcMain.handle(DB_CHANNELS.sessions.getAll, (_event, page?: number) =>
-    getAllSessions(page),
+  ipcMain.handle(
+    DB_CHANNELS.sessions.getAll,
+    (_event, query?: SessionListQuery) => getAllSessions(query),
   );
   ipcMain.handle(DB_CHANNELS.sessions.getActive, () => getActiveSessions());
   ipcMain.handle(DB_CHANNELS.sessions.getById, (_event, id: string) =>

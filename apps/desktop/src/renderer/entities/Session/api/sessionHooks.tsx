@@ -1,19 +1,38 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import type { CreateSessionDto, UpdateSessionDto } from "shared/types";
+import type {
+  CreateSessionDto,
+  SessionListQuery,
+  SessionSortField,
+  SortRule,
+  UpdateSessionDto,
+} from "shared/types";
 import type { Session } from "../types";
 import { sessionApi } from "./sessionApi";
 import { sessionKeys } from "./sessionKeys";
 
-export function useSessions(page = 1) {
+export const DEFAULT_SESSION_SORT: SortRule<SessionSortField>[] = [
+  { field: "startedAt", direction: "desc" },
+];
+
+export function useSessions(query?: SessionListQuery) {
+  // The hook owns the default order, so callers can omit `sort` entirely.
+  const resolvedQuery: SessionListQuery = {
+    ...query,
+    meta: {
+      ...query?.meta,
+      sort: query?.meta?.sort ?? DEFAULT_SESSION_SORT,
+    },
+  };
+
   return useQuery({
-    queryKey: sessionKeys.lists(page),
-    queryFn: () => sessionApi.getAll(page),
+    queryKey: sessionKeys.lists(resolvedQuery),
+    queryFn: () => sessionApi.getAll(resolvedQuery),
   });
 }
 
 export function useActiveSessions() {
   return useQuery({
-    queryKey: sessionKeys.lists(0),
+    queryKey: sessionKeys.active(),
     queryFn: () => sessionApi.getActive(),
   });
 }
@@ -36,7 +55,7 @@ export function useSessionCreate() {
     mutationFn: (data: CreateSessionDto) => sessionApi.create(data),
     onSuccess: (created) => {
       queryClient.setQueryData<Session[]>(
-        sessionKeys.lists(0),
+        sessionKeys.active(),
         (sessions = []) =>
           sessions.some((session) => session.id === created.id)
             ? sessions
@@ -67,7 +86,7 @@ export function useSessionUpdate() {
     onSuccess: (updated, { id }) => {
       if (updated) {
         queryClient.setQueryData<Session[]>(
-          sessionKeys.lists(0),
+          sessionKeys.active(),
           (sessions) =>
             sessions?.map((session) =>
               session.id === id ? updated : session,
@@ -94,7 +113,7 @@ export function useSessionEnd() {
 
     onSuccess: (updated, id) => {
       queryClient.setQueryData<Session[]>(
-        sessionKeys.lists(0),
+        sessionKeys.active(),
         (sessions) => sessions?.filter((session) => session.id !== id),
       );
       if (updated) {
@@ -116,7 +135,7 @@ export function useSessionDelete() {
     mutationFn: (id: string) => sessionApi.delete(id),
     onSuccess: (_deleted, id) => {
       queryClient.setQueryData<Session[]>(
-        sessionKeys.lists(0),
+        sessionKeys.active(),
         (sessions) => sessions?.filter((session) => session.id !== id),
       );
       queryClient.removeQueries({ queryKey: sessionKeys.detail(id) });

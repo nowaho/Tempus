@@ -1,12 +1,32 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { CreateActivityDto } from "shared/types";
+import type {
+  ActivityListQuery,
+  ActivitySortField,
+  CreateActivityDto,
+  SortRule,
+} from "shared/types";
 import { activityKeys } from "./activityKeys";
 import { activityApi } from "./activityApi";
 
-export function useActivities(page = 1) {
+export const DEFAULT_ACTIVITY_SORT: SortRule<ActivitySortField>[] = [
+  { field: "plannedMinutes", direction: "desc" },
+];
+
+export function useActivities(query?: ActivityListQuery) {
+  // The hook owns the default order, so callers can omit `sort` entirely.
+  const resolvedQuery: ActivityListQuery = {
+    ...query,
+    meta: {
+      ...query?.meta,
+      page: query?.meta?.page ?? 0,
+      perPage: query?.meta?.perPage ?? 15,
+      sort: query?.meta?.sort ?? DEFAULT_ACTIVITY_SORT,
+    },
+  };
+
   return useQuery({
-    queryKey: activityKeys.lists(page),
-    queryFn: () => activityApi.getAll(page),
+    queryKey: activityKeys.lists(resolvedQuery),
+    queryFn: () => activityApi.getAll(resolvedQuery),
   });
 }
 

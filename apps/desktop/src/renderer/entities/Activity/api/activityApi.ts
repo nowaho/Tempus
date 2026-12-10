@@ -1,14 +1,18 @@
 import type {
+  ActivityListQuery,
+  ActivitySortField,
   CreateActivityDto,
-  Paginated,
+  Paged,
   UpdateActivityDto,
 } from "shared/types";
 import type { Activity } from "../types";
 
 export const activityApi = {
-  getAll: async (page?: number): Promise<Paginated<Activity>> => {
-    const result = await window.electron.db.activities.getAll(page);
-    return result as Paginated<Activity>;
+  getAll: async (
+    query?: ActivityListQuery,
+  ): Promise<Paged<Activity, ActivitySortField>> => {
+    const result = await window.electron.db.activities.getAll(query);
+    return result as Paged<Activity, ActivitySortField>;
   },
   getById: async (id: string): Promise<Activity | null> => {
     const record = await window.electron.db.activities.getById(id);

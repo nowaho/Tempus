@@ -1,14 +1,17 @@
 import crypto from "node:crypto";
 import type {
+  ActivityListQuery,
   ActivityRecord,
+  ActivitySortField,
   CreateActivityDto,
-  Paginated,
+  Paged,
   UpdateActivityDto,
 } from "shared/types";
 import {
   getDb,
-  pageBounds,
+  orderByClause,
   paginatedResult,
+  resolveMeta,
   sessionFocusMsSql,
 } from "#/shared/db";
 import { publish } from "#/shared/db/change-emitter";
@@ -49,6 +52,13 @@ const ACTIVITY_SELECT_QUERY = `
   FROM activities AS a
 `;
 
+const ACTIVITY_SORT_COLUMNS: Record<ActivitySortField, string> = {
+  name: "a.name",
+  createdAt: "a.created_at",
+  plannedMinutes: "a.planned_minutes",
+  totalMinutes: "total_minutes",
+};
+
 export function mapActivityRow(row: ActivityRow): ActivityRecord {
   return {
     id: row.id,
@@ -64,35 +74,34 @@ export function mapActivityRow(row: ActivityRow): ActivityRecord {
   };
 }
 
-export function getAllActivities(page?: number): Paginated<ActivityRecord> {
+export function getAllActivities(
+  query?: ActivityListQuery,
+): Paged<ActivityRecord, ActivitySortField> {
   const db = getDb();
-  const bounds = pageBounds(page);
-  
-  // If no page provided (bounds.limit is undefined), return all data
-  if (bounds.limit === undefined) {
-    const total = (
-      db.prepare("SELECT COUNT(*) AS count FROM activities").get() as {
-        count: number;
-      }
-    ).count;
-    const rows = db
-      .prepare(`${ACTIVITY_SELECT_QUERY} ORDER BY a.created_at DESC`)
-      .all() as ActivityRow[];
-    return paginatedResult(page, total, rows.map(mapActivityRow));
-  }
-  
-  const { limit, offset } = bounds;
+  const resolved = resolveMeta(query?.meta, ACTIVITY_SORT_COLUMNS);
+  const orderBy = orderByClause(
+    resolved.sort,
+    ACTIVITY_SORT_COLUMNS,
+    "a.created_at DESC",
+    "a.id ASC",
+  );
+
   const total = (
     db.prepare("SELECT COUNT(*) AS count FROM activities").get() as {
       count: number;
     }
   ).count;
-  const rows = db
-    .prepare(
-      `${ACTIVITY_SELECT_QUERY} ORDER BY a.created_at DESC LIMIT ? OFFSET ?`,
-    )
-    .all(limit, offset) as ActivityRow[];
-  return paginatedResult(page, total, rows.map(mapActivityRow));
+
+  const rows =
+    resolved.limit === undefined || resolved.offset === undefined
+      ? (db
+          .prepare(`${ACTIVITY_SELECT_QUERY} ${orderBy}`)
+          .all() as ActivityRow[])
+      : (db
+          .prepare(`${ACTIVITY_SELECT_QUERY} ${orderBy} LIMIT ? OFFSET ?`)
+          .all(resolved.limit, resolved.offset) as ActivityRow[]);
+
+  return paginatedResult(resolved, total, rows.map(mapActivityRow));
 }
 
 export function getActivityById(id: string): ActivityRecord | null {

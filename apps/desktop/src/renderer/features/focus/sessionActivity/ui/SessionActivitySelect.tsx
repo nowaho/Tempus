@@ -5,7 +5,7 @@ import {
 import { useCurrentSession, useSessionUpdate } from "@/entities/Session";
 
 export function SessionActivitySelect({ className }: { className?: string }) {
-  const { data } = useActivities(0);
+  const { data } = useActivities();
   const session = useCurrentSession();
   const updateSession = useSessionUpdate();
 

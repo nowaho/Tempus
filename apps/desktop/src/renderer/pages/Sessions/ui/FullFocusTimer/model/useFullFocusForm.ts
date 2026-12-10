@@ -14,7 +14,7 @@ import { useFullFocusFormSubmit } from "./useFullFocusFormSubmit";
 
 export function useFullFocusForm(session: Session | null) {
   const submitForm = useFullFocusFormSubmit(session);
-  const { data } = useActivities(0);
+  const { data } = useActivities();
   const activities = data?.items ?? [];
 
   const form = useForm<FullFocusFormInput, unknown, FullFocusFormValues>({

@@ -18,7 +18,7 @@ import { ActivityPageHeader } from "./index";
 
 function ActivityPage() {
   const [open, setOpen] = useState(false);
-  const { data, isPending, isError, error } = useActivities(0);
+  const { data, isPending, isError, error } = useActivities();
   const createActivity = useActivityCreate();
 
   return (

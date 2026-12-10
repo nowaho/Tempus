@@ -1,4 +1,11 @@
-import { PAGE_SIZE, type Paginated, type Pages } from "shared/types";
+import {
+  DEFAULT_PER_PAGE,
+  MAX_PER_PAGE,
+  type Paged,
+  type QueryMeta,
+  type ResultMeta,
+  type SortRule,
+} from "shared/types";
 
 export function resolvePage(page?: number): number | undefined {
   if (typeof page !== "number" || !Number.isInteger(page) || page < 1) {
@@ -7,33 +14,95 @@ export function resolvePage(page?: number): number | undefined {
   return page;
 }
 
-export function pageBounds(page?: number): { page: number | undefined; limit: number | undefined; offset: number | undefined } {
-  const current = resolvePage(page);
-  if (current === undefined) {
-    return {
-      page: undefined,
-      limit: undefined,
-      offset: undefined,
-    };
+export function resolvePerPage(perPage?: number): number {
+  if (typeof perPage !== "number" || !Number.isInteger(perPage)) {
+      return DEFAULT_PER_PAGE;
   }
+  return Math.min(MAX_PER_PAGE, Math.max(1, perPage));
+}
+
+/**
+ * Keeps only rules whose field is a known sort column and whose direction is
+ * valid. Unknown fields never reach SQL.
+ */
+export function resolveSort<F extends string>(
+  sort: SortRule<F>[] | undefined,
+  columns: Record<F, string>,
+): SortRule<F>[] {
+  const list = Array.isArray(sort) ? sort : [];
+
+  return list.filter(
+    (rule) =>
+      rule !== null &&
+      typeof rule === "object" &&
+      typeof rule.field === "string" &&
+      rule.field in columns &&
+      (rule.direction === "asc" || rule.direction === "desc"),
+  );
+}
+
+export interface ResolvedMeta<F extends string> {
+  page: number | undefined;
+  perPage: number;
+  sort: SortRule<F>[];
+  limit: number | undefined;
+  offset: number | undefined;
+}
+
+/**
+ * Normalizes request meta. A missing or invalid `page` means "return all
+ * rows", which keeps the old `getAll()` behaviour.
+ */
+export function resolveMeta<F extends string>(
+  meta: QueryMeta<F> | undefined,
+  columns: Record<F, string>,
+): ResolvedMeta<F> {
+  const page = resolvePage(meta?.page);
+  const perPage = resolvePerPage(meta?.perPage);
+
   return {
-    page: current,
-    limit: PAGE_SIZE,
-    offset: (current - 1) * PAGE_SIZE,
+    page,
+    perPage,
+    sort: resolveSort(meta?.sort, columns),
+    limit: page === undefined ? undefined : perPage,
+    offset: page === undefined ? undefined : (page - 1) * perPage,
   };
 }
 
-export function paginatedResult<T>(
-  page: number | undefined,
+/**
+ * Builds an `ORDER BY` clause from whitelisted sort rules. `tiebreaker` is
+ * always appended so pagination stays stable when values are equal.
+ */
+export function orderByClause<F extends string>(
+  sort: SortRule<F>[],
+  columns: Record<F, string>,
+  fallback: string,
+  tiebreaker: string,
+): string {
+  if (sort.length === 0) {
+    return `ORDER BY ${fallback}, ${tiebreaker}`;
+  }
+
+  const parts = sort.map(
+    (rule) =>
+      `${columns[rule.field]} ${rule.direction === "asc" ? "ASC" : "DESC"}`,
+  );
+
+  return `ORDER BY ${parts.join(", ")}, ${tiebreaker}`;
+}
+
+export function paginatedResult<T, F extends string>(
+  resolved: ResolvedMeta<F>,
   total: number,
-  data: T[],
-): Paginated<T> {
-  const current = resolvePage(page);
-  const pages: Pages = {
-    page: current || 1,
-    perPage: PAGE_SIZE,
+  items: T[],
+): Paged<T, F> {
+  const meta: ResultMeta<F> = {
+    page: resolved.page ?? 1,
+    perPage: resolved.perPage,
     total,
-    totalPages: total === 0 ? 0 : Math.ceil(total / PAGE_SIZE),
+    totalPages: total === 0 ? 0 : Math.ceil(total / resolved.perPage),
+    sort: resolved.sort,
   };
-  return { items: data, pages };
+
+  return { items, meta };
 }
