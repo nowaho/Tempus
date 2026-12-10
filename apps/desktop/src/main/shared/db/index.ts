@@ -5,6 +5,7 @@ export {
   resolveMeta,
   resolvePage,
   resolvePerPage,
+  resolveRange,
   resolveSort,
 } from "./pagination";
 export type { ResolvedMeta } from "./pagination";

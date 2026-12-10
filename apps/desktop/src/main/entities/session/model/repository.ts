@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import type {
   ActivityRecord,
   CreateSessionDto,
+  MetaRange,
   Paged,
   SessionListQuery,
   SessionRecord,
@@ -79,6 +80,38 @@ const SESSION_SORT_COLUMNS: Record<SessionSortField, string> = {
   duration: "focus_ms",
 };
 
+interface SqlFilter {
+  where: string;
+  params: Record<string, number>;
+}
+
+/**
+ * Keeps sessions that overlap the requested range. `to` is exclusive, so
+ * `from = 29.10.2026`, `to = 13.12.2026` includes the whole 12th.
+ */
+function sessionRangeFilter(range: MetaRange | undefined): SqlFilter {
+  if (!range) {
+    return { where: "", params: {} };
+  }
+
+  const clauses: string[] = [];
+  const params: Record<string, number> = {};
+
+  if (range.from !== undefined) {
+    clauses.push("(s.ended_at IS NULL OR s.ended_at > @rangeFrom)");
+    params.rangeFrom = range.from;
+  }
+  if (range.to !== undefined) {
+    clauses.push("s.started_at < @rangeTo");
+    params.rangeTo = range.to;
+  }
+
+  return {
+    where: clauses.length > 0 ? `WHERE ${clauses.join(" AND ")}` : "",
+    params,
+  };
+}
+
 function mapSessionRow(row: SessionJoinedRow): SessionRecord {
   let activity: ActivityRecord | null = null;
   if (row.act_id !== null && row.act_name !== null && row.act_icon !== null) {
@@ -123,9 +156,12 @@ export function getAllSessions(
     "s.started_at DESC",
     "s.id ASC",
   );
+  const { where, params } = sessionRangeFilter(resolved.range);
 
   const total = (
-    db.prepare("SELECT COUNT(*) AS count FROM sessions").get() as {
+    db
+      .prepare(`SELECT COUNT(*) AS count FROM sessions s ${where}`)
+      .get(params) as {
       count: number;
     }
   ).count;
@@ -133,11 +169,17 @@ export function getAllSessions(
   const rows =
     resolved.limit === undefined || resolved.offset === undefined
       ? (db
-          .prepare(`${SESSION_SELECT_QUERY} ${orderBy}`)
-          .all() as SessionJoinedRow[])
+          .prepare(`${SESSION_SELECT_QUERY} ${where} ${orderBy}`)
+          .all(params) as SessionJoinedRow[])
       : (db
-          .prepare(`${SESSION_SELECT_QUERY} ${orderBy} LIMIT ? OFFSET ?`)
-          .all(resolved.limit, resolved.offset) as SessionJoinedRow[]);
+          .prepare(
+            `${SESSION_SELECT_QUERY} ${where} ${orderBy} LIMIT @limit OFFSET @offset`,
+          )
+          .all({
+            ...params,
+            limit: resolved.limit,
+            offset: resolved.offset,
+          }) as SessionJoinedRow[]);
 
   return paginatedResult(resolved, total, rows.map(mapSessionRow));
 }

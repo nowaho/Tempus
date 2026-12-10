@@ -1,6 +1,7 @@
 import {
   DEFAULT_PER_PAGE,
   MAX_PER_PAGE,
+  type MetaRange,
   type Paged,
   type QueryMeta,
   type ResultMeta,
@@ -45,8 +46,41 @@ export interface ResolvedMeta<F extends string> {
   page: number | undefined;
   perPage: number;
   sort: SortRule<F>[];
+  range: MetaRange | undefined;
   limit: number | undefined;
   offset: number | undefined;
+}
+
+/**
+ * Keeps only a valid range: finite numbers, and `from < to` when both are
+ * present. A malformed range is ignored rather than rejected, so a bad IPC
+ * payload cannot break the whole list.
+ */
+export function resolveRange(range?: MetaRange): MetaRange | undefined {
+  if (!range || typeof range !== "object") {
+    return undefined;
+  }
+
+  const from =
+    typeof range.from === "number" && Number.isFinite(range.from)
+      ? range.from
+      : undefined;
+  const to =
+    typeof range.to === "number" && Number.isFinite(range.to)
+      ? range.to
+      : undefined;
+
+  if (from === undefined && to === undefined) {
+    return undefined;
+  }
+  if (from !== undefined && to !== undefined && from >= to) {
+    return undefined;
+  }
+
+  return {
+    ...(from !== undefined ? { from } : {}),
+    ...(to !== undefined ? { to } : {}),
+  };
 }
 
 /**
@@ -64,6 +98,7 @@ export function resolveMeta<F extends string>(
     page,
     perPage,
     sort: resolveSort(meta?.sort, columns),
+    range: resolveRange(meta?.range),
     limit: page === undefined ? undefined : perPage,
     offset: page === undefined ? undefined : (page - 1) * perPage,
   };
@@ -102,6 +137,7 @@ export function paginatedResult<T, F extends string>(
     total,
     totalPages: total === 0 ? 0 : Math.ceil(total / resolved.perPage),
     sort: resolved.sort,
+    ...(resolved.range !== undefined ? { range: resolved.range } : {}),
   };
 
   return { items, meta };

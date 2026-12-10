@@ -6,7 +6,17 @@ export interface SortRule<F extends string = string> {
   direction: SortDirection;
 }
 
-/** Входные метаданные списка: пагинация и сортировка. */
+/**
+ * Диапазон дат в epoch ms. `from` включительно, `to` исключительно.
+ * Для сессий фильтр идёт по пересечению с интервалом сессии, для
+ * активностей — по `createdAt`.
+ */
+export interface MetaRange {
+  from?: number;
+  to?: number;
+}
+
+/** Входные метаданные списка: пагинация, сортировка и диапазон дат. */
 export interface QueryMeta<F extends string = string> {
   /** 1-based номер страницы. Без номера список вернётся целиком. */
   page?: number;
@@ -14,6 +24,8 @@ export interface QueryMeta<F extends string = string> {
   perPage?: number;
   /** Правила сортировки по порядку; неизвестные поля отбрасываются. */
   sort?: SortRule<F>[];
+  /** Диапазон дат; некорректные границы отбрасываются. */
+  range?: MetaRange;
 }
 
 /** Выходные метаданные результата. */
@@ -24,6 +36,8 @@ export interface ResultMeta<F extends string = string> {
   totalPages: number;
   /** Фактически применённая сортировка. */
   sort: SortRule<F>[];
+  /** Фактически применённый диапазон дат, если он был задан. */
+  range?: MetaRange;
 }
 
 export interface Paged<T, F extends string = string> {

@@ -4,6 +4,7 @@ import type {
   ActivityRecord,
   ActivitySortField,
   CreateActivityDto,
+  MetaRange,
   Paged,
   UpdateActivityDto,
 } from "shared/types";
@@ -59,6 +60,38 @@ const ACTIVITY_SORT_COLUMNS: Record<ActivitySortField, string> = {
   totalMinutes: "total_minutes",
 };
 
+interface SqlFilter {
+  where: string;
+  params: Record<string, string>;
+}
+
+/**
+ * `created_at` is stored as an ISO string, so epoch-ms bounds are compared as
+ * ISO strings. `to` is exclusive.
+ */
+function activityRangeFilter(range: MetaRange | undefined): SqlFilter {
+  if (!range) {
+    return { where: "", params: {} };
+  }
+
+  const clauses: string[] = [];
+  const params: Record<string, string> = {};
+
+  if (range.from !== undefined) {
+    clauses.push("a.created_at >= @rangeFrom");
+    params.rangeFrom = new Date(range.from).toISOString();
+  }
+  if (range.to !== undefined) {
+    clauses.push("a.created_at < @rangeTo");
+    params.rangeTo = new Date(range.to).toISOString();
+  }
+
+  return {
+    where: clauses.length > 0 ? `WHERE ${clauses.join(" AND ")}` : "",
+    params,
+  };
+}
+
 export function mapActivityRow(row: ActivityRow): ActivityRecord {
   return {
     id: row.id,
@@ -85,9 +118,12 @@ export function getAllActivities(
     "a.created_at DESC",
     "a.id ASC",
   );
+  const { where, params } = activityRangeFilter(resolved.range);
 
   const total = (
-    db.prepare("SELECT COUNT(*) AS count FROM activities").get() as {
+    db
+      .prepare(`SELECT COUNT(*) AS count FROM activities a ${where}`)
+      .get(params) as {
       count: number;
     }
   ).count;
@@ -95,11 +131,17 @@ export function getAllActivities(
   const rows =
     resolved.limit === undefined || resolved.offset === undefined
       ? (db
-          .prepare(`${ACTIVITY_SELECT_QUERY} ${orderBy}`)
-          .all() as ActivityRow[])
+          .prepare(`${ACTIVITY_SELECT_QUERY} ${where} ${orderBy}`)
+          .all(params) as ActivityRow[])
       : (db
-          .prepare(`${ACTIVITY_SELECT_QUERY} ${orderBy} LIMIT ? OFFSET ?`)
-          .all(resolved.limit, resolved.offset) as ActivityRow[]);
+          .prepare(
+            `${ACTIVITY_SELECT_QUERY} ${where} ${orderBy} LIMIT @limit OFFSET @offset`,
+          )
+          .all({
+            ...params,
+            limit: resolved.limit,
+            offset: resolved.offset,
+          }) as ActivityRow[]);
 
   return paginatedResult(resolved, total, rows.map(mapActivityRow));
 }
