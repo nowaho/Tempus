@@ -6,6 +6,8 @@ export interface SortRule<F extends string = string> {
   direction: SortDirection;
 }
 
+// TODO(weekly-statistic): постранично листать недели через `range`, чтобы
+// виджет запрашивал сессии только за выбранную неделю.
 /**
  * Диапазон дат в epoch ms. `from` включительно, `to` исключительно.
  * Для сессий фильтр идёт по пересечению с интервалом сессии, для
