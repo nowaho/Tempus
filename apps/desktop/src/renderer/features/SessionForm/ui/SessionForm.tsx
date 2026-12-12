@@ -1,15 +1,15 @@
 import type { Session } from "@/entities/Session";
 import { StartActiveButton } from "@/features/focus/startFocusSession";
-import { useFullFocusForm } from "../model/useFullFocusForm";
-import * as Form from "./FullFocusFormParts";
+import { useSessionForm } from "../model/useSessionForm";
+import * as Form from "./SessionFormParts";
 
-type FullFocusFormProps = {
+type SessionFormProps = {
   session: Session | null;
   className?: string;
 };
 
-export function FullFocusForm({ session, className }: FullFocusFormProps) {
-  const form = useFullFocusForm(session);
+export function SessionForm({ session, className }: SessionFormProps) {
+  const form = useSessionForm(session);
   if (!form) return null;
 
   const { handleSubmit, fields, errors, activity, isSubmitting } = form;

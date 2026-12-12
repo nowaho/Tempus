@@ -89,13 +89,13 @@ export function StartFields({
 }) {
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <StartField
+      <DateTimeField
         label="Start date"
         type="date"
         input={date}
         error={dateError}
       />
-      <StartField
+      <DateTimeField
         label="Start time"
         type="time"
         input={time}
@@ -105,14 +105,19 @@ export function StartFields({
   );
 }
 
-interface StartFieldProps {
+export interface DateTimeFieldProps {
   label: string;
   type: "date" | "time";
   input: UseFormRegisterReturn;
   error?: string;
 }
 
-function StartField({ label, type, input, error }: StartFieldProps) {
+export function DateTimeField({
+  label,
+  type,
+  input,
+  error,
+}: DateTimeFieldProps) {
   const id = useId();
   const hasError = Boolean(error);
 

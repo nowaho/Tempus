@@ -1,17 +1,11 @@
 import { z } from "zod";
 import type { Session } from "@/entities/Session";
+import {
+  formatSessionStart,
+  parseLocalDateTime,
+} from "@/shared/lib/utils/datetime";
 
-export function formatSessionStart(timestamp: number) {
-  const date = new Date(timestamp);
-  const pad = (value: number) => String(value).padStart(2, "0");
-
-  return {
-    startDate: `${String(date.getFullYear()).padStart(4, "0")}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`,
-    startTime: `${pad(date.getHours())}:${pad(date.getMinutes())}`,
-  };
-}
-
-export function createFullFocusFormSchema(
+export function createSessionFormSchema(
   session: Session | null,
   activities: readonly NonNullable<Session["activity"]>[],
 ) {
@@ -50,7 +44,7 @@ export function createFullFocusFormSchema(
           startDate !== currentStart.startDate ||
           startTime !== currentStart.startTime
         ) {
-          startedAt = Date.parse(`${startDate}T${startTime}`);
+          startedAt = parseLocalDateTime(startDate ?? "", startTime ?? "");
           if (
             !Number.isFinite(startedAt) ||
             formatSessionStart(startedAt).startDate !== startDate
@@ -83,6 +77,6 @@ export function createFullFocusFormSchema(
     );
 }
 
-type FullFocusFormSchema = ReturnType<typeof createFullFocusFormSchema>;
-export type FullFocusFormInput = z.input<FullFocusFormSchema>;
-export type FullFocusFormValues = z.output<FullFocusFormSchema>;
+type SessionFormSchema = ReturnType<typeof createSessionFormSchema>;
+export type SessionFormInput = z.input<SessionFormSchema>;
+export type SessionFormValues = z.output<SessionFormSchema>;

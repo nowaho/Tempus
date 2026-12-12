@@ -4,22 +4,22 @@ import { useController, useForm } from "react-hook-form";
 import { useActivities } from "@/entities/Activity";
 import type { Session } from "@/entities/Session";
 import { useDebouncer } from "@/shared/lib/hooks/useDebouncer";
+import { formatSessionStart } from "@/shared/lib/utils/datetime";
 import {
-  createFullFocusFormSchema,
-  formatSessionStart,
-  type FullFocusFormInput,
-  type FullFocusFormValues,
-} from "./fullFocusFormSchema";
-import { useFullFocusFormSubmit } from "./useFullFocusFormSubmit";
+  createSessionFormSchema,
+  type SessionFormInput,
+  type SessionFormValues,
+} from "./sessionFormSchema";
+import { useSessionFormSubmit } from "./useSessionFormSubmit";
 
-export function useFullFocusForm(session: Session | null) {
-  const submitForm = useFullFocusFormSubmit(session);
+export function useSessionForm(session: Session | null) {
+  const submitForm = useSessionFormSubmit(session);
   const { data } = useActivities();
   const activities = data?.items ?? [];
 
-  const form = useForm<FullFocusFormInput, unknown, FullFocusFormValues>({
+  const form = useForm<SessionFormInput, unknown, SessionFormValues>({
     resolver: zodResolver(
-      createFullFocusFormSchema(session, activities),
+      createSessionFormSchema(session, activities),
       undefined,
       { mode: "sync" },
     ),

@@ -34,6 +34,9 @@ export function SessionSwitcher({
         value={selectedSession?.id ?? ""}
         onValueChange={(id) => {
           if (id === NEW_SESSION) {
+            // TODO(preference): consider starting a new session immediately and
+            // navigating to Sessions. For now the selection is only cleared so
+            // the user decides when to press Start.
             dispatch(selectSession(null));
             onAddSession?.();
             return;

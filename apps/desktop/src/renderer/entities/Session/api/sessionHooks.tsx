@@ -54,13 +54,16 @@ export function useSessionCreate() {
   return useMutation({
     mutationFn: (data: CreateSessionDto) => sessionApi.create(data),
     onSuccess: (created) => {
-      queryClient.setQueryData<Session[]>(
-        sessionKeys.active(),
-        (sessions = []) =>
-          sessions.some((session) => session.id === created.id)
-            ? sessions
-            : [...sessions, created],
-      );
+      // Completed records belong to history, not to the active session list.
+      if (created.endedAt === null) {
+        queryClient.setQueryData<Session[]>(
+          sessionKeys.active(),
+          (sessions = []) =>
+            sessions.some((session) => session.id === created.id)
+              ? sessions
+              : [...sessions, created],
+        );
+      }
       queryClient.setQueryData(sessionKeys.detail(created.id), created);
       queryClient.invalidateQueries({
         queryKey: sessionKeys.all,

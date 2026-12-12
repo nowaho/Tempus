@@ -2,14 +2,14 @@ import { useCallback } from "react";
 import type { UpdateSessionDto } from "shared/types";
 import { type Session, useSessionUpdate } from "@/entities/Session";
 import { useStartFocusSession } from "@/features/focus/startFocusSession";
-import type { FullFocusFormValues } from "./fullFocusFormSchema";
+import type { SessionFormValues } from "./sessionFormSchema";
 
-export function useFullFocusFormSubmit(session: Session | null) {
+export function useSessionFormSubmit(session: Session | null) {
   const updateSession = useSessionUpdate();
   const startFocusSession = useStartFocusSession();
 
   return useCallback(
-    (values: FullFocusFormValues) => {
+    (values: SessionFormValues) => {
       if (!session) {
         startFocusSession(values);
         return;

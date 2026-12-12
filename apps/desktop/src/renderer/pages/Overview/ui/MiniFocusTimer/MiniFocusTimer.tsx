@@ -1,17 +1,27 @@
+import { useNavigate } from "react-router-dom";
 import { twMerge } from "tailwind-merge";
 import { FocusTimer, useFocusTimer } from "@/features/focus/focusTimer";
 import { SessionActivitySelect } from "@/features/focus/sessionActivity";
 import { SessionSwitcher } from "@/features/focus/sessionSwitcher";
 import { SessionTimerControls } from "@/features/focus/sessionTimerControls";
-import { MiniFocusTimerForm } from "./MiniFocusTimerForm";
+import { useStartFocusSession } from "@/features/focus/startFocusSession";
+import { ROUTES } from "@/shared/model/routes";
+import { Button, Icon } from "@/shared/ui";
 
 export function MiniFocusTimer({ className }: { className?: string }) {
   const timer = useFocusTimer();
+  const startFocusSession = useStartFocusSession();
+  const navigate = useNavigate();
+
+  const handleStart = () => {
+    startFocusSession();
+    navigate(ROUTES.SESSIONS);
+  };
 
   return (
     <section
       className={twMerge(
-        "relative flex w-full min-h-[400px] flex-row items-center justify-around gap-5 p-[20px]",
+        "relative flex min-h-[400px] w-full flex-col items-center justify-center gap-5 p-[20px]",
         className,
       )}
     >
@@ -19,22 +29,24 @@ export function MiniFocusTimer({ className }: { className?: string }) {
         state={timer}
         className="relative flex w-full flex-col items-center gap-5"
       >
-        <SessionSwitcher
-          className={
-            timer.isRunning
-              ? "absolute top-0 right-35"
-              : "absolute -top-25 right-0 "
-          }
-        />
+        <SessionSwitcher className="absolute top-0 right-0" />
         <FocusTimer.Title />
         <FocusTimer.Display
           className={timer.isRunning ? "text-[90px]" : "text-[64px]"}
         />
-        <FocusTimer.PauseDuration className="absolute top-40" />
-        <SessionActivitySelect />
-        <SessionTimerControls />
+        <FocusTimer.PauseDuration />
+
+        {timer.isRunning ? (
+          <>
+            <SessionActivitySelect />
+            <SessionTimerControls />
+          </>
+        ) : (
+          <Button size="md" onClick={handleStart}>
+            <Icon name="PlusIcon" /> Start focus
+          </Button>
+        )}
       </FocusTimer.Root>
-      {!timer.isRunning && <MiniFocusTimerForm />}
     </section>
   );
 }
