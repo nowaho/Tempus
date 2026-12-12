@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { formatMinutes } from "@/shared/lib/utils/formatMinutes";
+import { TwoSidePicker } from "@/shared/ui";
 import { useWeeklyStatistic } from "../model";
 import { BestActive, WeeklyAverage, WeeklyStatisticTitle } from "./TextComponent";
 import { WeeklyChart } from "./WeeklyChart";
@@ -13,9 +15,22 @@ const bestDayFormatter = new Intl.DateTimeFormat("en-GB", {
   month: "long",
 });
 
+const weekStartFormatter = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+});
+
 export function WeeklyStatistic({ className }: { className?: string }) {
-  const { labels, hours, averageHours, bestDay, isLoading, error } =
-    useWeeklyStatistic();
+  const [pageIndex, setPageIndex] = useState(0);
+  const {
+    labels,
+    hours,
+    averageHours,
+    bestDay,
+    weekStart,
+    isLoading,
+    error,
+  } = useWeeklyStatistic(pageIndex);
 
   const averageTime = formatMinutes(Math.round(averageHours * 60));
   const bestDayDate = bestDay
@@ -24,12 +39,23 @@ export function WeeklyStatistic({ className }: { className?: string }) {
   const bestDayHours = bestDay
     ? formatMinutes(Math.round(bestDay.hours * 60))
     : "";
+  const isCurrentWeek = pageIndex === 0;
 
   return (
     <WeeklyStatisticLayer className={className}>
-      <WeeklyStatisticTitle text="Weekly statistic" />
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+        <WeeklyStatisticTitle text="Weekly statistic" />
+        <TwoSidePicker
+          value={weekStartFormatter.format(weekStart)}
+          onPrev={() => setPageIndex((index) => index + 1)}
+          onNext={() => setPageIndex((index) => Math.max(0, index - 1))}
+          nextDisabled={isCurrentWeek}
+          prevAriaLabel="Previous week"
+          nextAriaLabel="Next week"
+        />
+      </div>
       {error ? (
-        <p className="flex h-[221px] items-center justify-center text-sm text-muted-foreground">
+        <p className="flex min-h-[205px] flex-1 items-center justify-center text-sm text-muted-foreground">
           Could not load weekly statistics.
         </p>
       ) : (
