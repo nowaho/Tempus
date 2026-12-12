@@ -1,7 +1,15 @@
 import { ROUTES } from "@/shared/model/routes";
 import type { MenuListProps } from "../ui/MenuList";
 
-export const getSidebarMenu = (onStartNow: () => void): MenuListProps[] => [
+export interface SidebarMenuHandlers {
+  onStartNow: () => void;
+  onCreateRecord: () => void;
+}
+
+export const getSidebarMenu = ({
+  onStartNow,
+  onCreateRecord,
+}: SidebarMenuHandlers): MenuListProps[] => [
   {
     title: "Main",
     MenuItemList: [
@@ -43,7 +51,7 @@ export const getSidebarMenu = (onStartNow: () => void): MenuListProps[] => [
       {
         type: "btn",
         label: "Create record",
-        onClick: () => {},
+        onClick: onCreateRecord,
         iconName: "PlusIcon",
       },
     ],

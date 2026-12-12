@@ -71,7 +71,13 @@ export function Description({
   return (
     <Field className="gap-1.5">
       <FieldLabel htmlFor={id}>Description</FieldLabel>
-      <Textarea id={id} rows={3} {...input} className="max-h-[150px]" />
+      <Textarea
+        id={id}
+        rows={3}
+        placeholder="Add more details about this session"
+        {...input}
+        className="max-h-[150px]"
+      />
     </Field>
   );
 }
