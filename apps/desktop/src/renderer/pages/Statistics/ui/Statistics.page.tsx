@@ -2,10 +2,13 @@ import { SessionTable } from "@/entities/Session";
 import { SessionOptions } from "@/features/SessionOptions";
 import { StatisticsPreview } from "./StatisticsPreview";
 import { createTimelinePreviewSessions, sessionTablePreviewSessions } from "../model/previewSessions";
-import { WeeklyChartJs } from "@/entities/statistic";
+import { WeeklyChart } from "@/features/weeklyStatistic";
 import { useState } from "react";
 import { SessionTimeline, timelineRanges, type TimelineRange } from "@/widgets/SessionTimeline";
 import { Button } from "@/shared/ui";
+
+const WEEKLY_CHART_PREVIEW_LABELS = ["M", "T", "W", "T", "F", "S", "S"];
+const WEEKLY_CHART_PREVIEW_HOURS = [2, 5.8, 3.1, 1.9, 3.9, 3.1, 4.9];
 
 function StatisticsPage() {
   const [timelineRange, setTimelineRange] = useState<TimelineRange>("day");
@@ -47,10 +50,13 @@ function StatisticsPage() {
       </div>
       <div className="grid items-start gap-6 xl:grid-cols-2">
         <StatisticsPreview
-          title="WeeklyChartJs"
+          title="WeeklyChart"
           usage="Used in WeeklyResult on Overview."
         >
-          <WeeklyChartJs />
+          <WeeklyChart
+            labels={WEEKLY_CHART_PREVIEW_LABELS}
+            hours={WEEKLY_CHART_PREVIEW_HOURS}
+          />
         </StatisticsPreview>
         <StatisticsPreview
           title="SessionTable"

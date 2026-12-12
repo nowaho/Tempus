@@ -5,41 +5,46 @@ import {
   LinearScale,
   BarElement,
   Tooltip,
-  type ChartOptions
+  type ChartOptions,
 } from "chart.js";
 import { Bar } from "react-chartjs-2";
+import { formatMinutes } from "@/shared/lib/utils/formatMinutes";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip);
 
 export interface WeeklyChartProps {
-  labels?: string[];
-  hours?: number[];
+  labels: string[];
+  hours: number[];
   barColor?: string;
   barHoverColor?: string;
 }
 
-const LABELS = ["M", "T", "W", "T", "F", "S", "S"];
-const HOURS = [2, 5.8, 3.1, 1.9, 3.9, 3.1, 3.9];
-
 const BAR = "rgba(217, 217, 217, 1)";
 const BAR_HOVER = "rgba(217, 217, 217, 0.5)";
 
-export function WeeklyChartJs({labels = LABELS, hours =HOURS, barColor =BAR, barHoverColor =BAR_HOVER}: WeeklyChartProps) {
+export function WeeklyChart({
+  labels,
+  hours,
+  barColor = BAR,
+  barHoverColor = BAR_HOVER,
+}: WeeklyChartProps) {
   const [active, setActive] = useState<number | null>(null);
 
   const data = useMemo(
     () => ({
-      labels: labels,
+      labels,
       datasets: [
         {
           data: hours,
-          backgroundColor: hours.map((_, i) => (i === active ? barColor  : barHoverColor)),
+          backgroundColor: hours.map((_, index) =>
+            index === active ? barColor : barHoverColor,
+          ),
           borderRadius: 2,
           maxBarThickness: 50,
         },
       ],
     }),
-    [active]
+    [active, labels, hours, barColor, barHoverColor],
   );
 
   const options = useMemo<ChartOptions<"bar">>(
@@ -61,7 +66,8 @@ export function WeeklyChartJs({labels = LABELS, hours =HOURS, barColor =BAR, bar
           displayColors: false,
           callbacks: {
             title: () => "",
-            label: (ctx) => `${ctx.parsed.y}h`,
+            label: (ctx) =>
+              formatMinutes(Math.round((ctx.parsed.y ?? 0) * 60)),
           },
         },
       },
@@ -79,12 +85,12 @@ export function WeeklyChartJs({labels = LABELS, hours =HOURS, barColor =BAR, bar
             stepSize: 2,
             color: "#737373",
             font: { size: 12 },
-            callback: (v) => `${v}h`,
+            callback: (value) => `${value}h`,
           },
         },
       },
     }),
-    []
+    [],
   );
 
   return (
