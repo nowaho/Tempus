@@ -12,15 +12,15 @@ export function ActivityPlanList({ListItems, actionClassName = ""}: ActivityPlan
   
   return (
     <>
-      <ul className="flex flex-col gap-[20px]">
+      <ul className="flex min-w-0 flex-1 flex-col justify-center gap-4 sm:gap-[20px]">
         {displayedItems.map((item, index) => (
-          <li key={index}>
+          <li key={index} className="min-w-0">
             <ActivityProgressBar max={item.plannedMinutes || 0} value={item.totalMinutes || 0} label={item.name} color={item.color} />
           </li>
         ))}
       </ul>
       {ListItems.length > 4 && (
-        <Link to="/activities" className={`flex justify-center text-sm text-[var(--custom-gray-400)] px-[20px] py-[10px] ${actionClassName}`}>
+        <Link to="/activities" className={`flex shrink-0 justify-center px-[20px] py-[10px] text-sm text-[var(--custom-gray-400)] ${actionClassName}`}>
           Show more
         </Link>
       )}

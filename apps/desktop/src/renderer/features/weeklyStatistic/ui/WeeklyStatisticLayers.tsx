@@ -6,7 +6,7 @@ export function WeeklyStatisticStatsLayer({
   children: ReactNode;
 }) {
   return (
-    <div className="flex flex-row gap-[22px] justify-between px-[30px]">
+    <div className="flex w-full min-w-0 flex-col justify-between gap-3 px-1 sm:flex-row sm:gap-[22px] sm:px-[30px]">
       {children}
     </div>
   );
@@ -21,7 +21,7 @@ export function WeeklyStatisticLayer({
 }) {
   return (
     <div
-      className={`w-full flex flex-col min-w-[400px] gap-[10px] p-[30px] ${className}`}
+      className={`flex w-full min-w-0 flex-1 flex-col gap-[10px] p-4 sm:p-[30px] ${className}`}
     >
       {children}
     </div>

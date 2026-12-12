@@ -51,7 +51,7 @@ export default function ActivityChart() {
   };
 
   return (
-    <div className="w-full max-w-sm rounded-2xl border border-gray-800 bg-gray-950 p-6 text-white">
+    <div className="flex w-full min-w-0 flex-col rounded-2xl border border-gray-800 bg-gray-950 p-4 text-white sm:p-6">
       <h2 className="text-lg font-semibold">
         Activity Overview
       </h2>
@@ -59,7 +59,7 @@ export default function ActivityChart() {
         Last 24 hours
       </p>
 
-      <div className="relative mx-auto mt-6 h-60 w-60">
+      <div className="relative mx-auto mt-6 aspect-square w-full max-w-[320px]">
         <Doughnut data={data} options={options} />
 
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
@@ -70,7 +70,7 @@ export default function ActivityChart() {
         </div>
       </div>
 
-      <div className="mt-8 grid grid-cols-2 gap-4">
+      <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4">
         {activities.map((activity) => (
           <div key={activity.name} className="flex items-center gap-3">
             <span

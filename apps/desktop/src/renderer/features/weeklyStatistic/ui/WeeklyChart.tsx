@@ -94,8 +94,8 @@ export function WeeklyChart({
   );
 
   return (
-    <div className="w-full max-w-[700px] rounded-xl p-4">
-      <div className="h-[205px]">
+      <div className="flex w-full min-w-0 flex-1 flex-col rounded-xl p-1 sm:p-2">
+      <div className="relative min-h-[205px] w-full flex-1">
         <Bar data={data} options={options} />
       </div>
     </div>
