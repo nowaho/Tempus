@@ -4,6 +4,7 @@ import type {
   ActivitySortField,
   CreateActivityDto,
   SortRule,
+  UpdateActivityDto,
 } from "shared/types";
 import { activityKeys } from "./activityKeys";
 import { activityApi } from "./activityApi";
@@ -60,6 +61,28 @@ export function useActivitiesDelete() {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: activityKeys.all,
+      });
+    },
+  });
+}
+
+export function useActivityUpdate() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({
+      id,
+      dto,
+    }: {
+      id: string;
+      dto: UpdateActivityDto;
+    }) => activityApi.update(id, dto),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({
+        queryKey: activityKeys.all,
+      });
+      queryClient.invalidateQueries({
+        queryKey: activityKeys.detail(id),
       });
     },
   });

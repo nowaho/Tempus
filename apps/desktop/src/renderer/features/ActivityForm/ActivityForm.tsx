@@ -3,9 +3,9 @@ import * as Form from "./ui/ActivityFormLayout";
 
 export type { FormValues } from "./model/activityFormSchema";
 
-export function ActivityForm({ onSubmit }: ActivityFormProps) {
+export function ActivityForm({ onSubmit, activity }: ActivityFormProps) {
   return (
-    <Form.Root onSubmit={onSubmit}>
+    <Form.Root onSubmit={onSubmit} activity={activity}>
       <Form.Header />
       <Form.Fields>
         <Form.Name />

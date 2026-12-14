@@ -19,7 +19,7 @@ export function SearchField({ className, containerClassName, placeholder = "Sear
         size={18}
         strokeWidth={2.5}
         aria-hidden
-        className="shrink-0 text-[var(--custom-gray-400)] transition-colors duration-200 group-hover:text-white"
+        className="shrink-0 text-[var(--custom-gray-400)] transition-colors duration-200 group-hover:text-[var(--custom-gray-300)]"
       />
       <input
         type="search"

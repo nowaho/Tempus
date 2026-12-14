@@ -1,1 +1,1 @@
-export { Component } from "./ui/Activity.page";
+export { Component } from "./Activity.page.tsx";

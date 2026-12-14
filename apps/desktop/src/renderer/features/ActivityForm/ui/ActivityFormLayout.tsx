@@ -10,15 +10,15 @@ import {
 } from "@/shared/ui";
 
 import { Controller } from "react-hook-form";
-import {
-  useActivityForm,
-  type ActivityFormProps,
-} from "../model/useActivityForm";
+import type { FormValues } from "../model/activityFormSchema";
 import {
   ActivityFormContext,
   useActivityFormContext,
 } from "../model/useActivityFormContext";
-import type { FormValues } from "../model/activityFormSchema";
+import {
+  useActivityForm,
+  type ActivityFormProps,
+} from "../model/useActivityForm";
 
 const colors = [
   { value: "#3B82F6", name: "Blue" },
@@ -35,8 +35,9 @@ const fieldClass =
 export function Root({
   children,
   onSubmit,
+  activity,
 }: ActivityFormProps & { children: ReactNode }) {
-  const context = useActivityForm({ onSubmit });
+  const context = useActivityForm({ onSubmit, activity });
   return (
     <ActivityFormContext.Provider value={context}>
       <form
@@ -78,14 +79,16 @@ function FieldError({ name }: { name: keyof FormValues }) {
 }
 
 export function Header() {
-  const { id } = useActivityFormContext();
+  const { id, isEdit } = useActivityFormContext();
   return (
     <header className="mb-7 space-y-2">
       <h2 id={`${id}-title`} className="text-2xl font-bold">
-        Create activity
+        {isEdit ? "Edit activity" : "Create activity"}
       </h2>
       <p className="text-sm text-muted-foreground">
-        Make time for what matters. Give your activity a name and a goal.
+        {isEdit
+          ? "Update the details of your activity."
+          : "Make time for what matters. Give your activity a name and a goal."}
       </p>
     </header>
   );
@@ -236,7 +239,7 @@ export function Description() {
 }
 
 export function Actions() {
-  const { form, isSubmitting } = useActivityFormContext();
+  const { form, isSubmitting, isEdit } = useActivityFormContext();
   return (
     <footer className="flex flex-wrap items-center justify-end gap-3 border-t border-border pt-5">
       <Button
@@ -252,7 +255,13 @@ export function Actions() {
         variant="white"
         className="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait"
       >
-        {isSubmitting ? "Creating…" : "Create activity"}
+        {isSubmitting
+          ? isEdit
+            ? "Saving…"
+            : "Creating…"
+          : isEdit
+            ? "Save changes"
+            : "Create activity"}
       </Button>
     </footer>
   );

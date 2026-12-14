@@ -6,6 +6,7 @@ export {
   useActivitiesDelete,
   useActivitiesDetail,
   useActivityCreate,
+  useActivityUpdate,
 } from "./api";
 export { activityKeys } from "./api/activityKeys";
 export type * from "./types";
