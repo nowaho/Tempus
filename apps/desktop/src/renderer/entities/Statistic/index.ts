@@ -5,3 +5,5 @@ export type {
   UseStatisticOptions,
   UseStatisticResult,
 } from "./model/useStatistic";
+export { useTodayStatistic } from "./model/useTodayStatistic";
+export type { UseTodayStatisticResult } from "./model/useTodayStatistic";

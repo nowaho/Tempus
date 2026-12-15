@@ -6,6 +6,6 @@ export function formatTime(seconds: number): string {
   const pad = (n: number) => String(n).padStart(2, "0");
 
   return hours > 0
-    ? `${pad(hours)}:${pad(minutes)}:${pad(secs)}`
+    ? `${hours}:${pad(minutes)}:${pad(secs)}`
     : `${pad(minutes)}:${pad(secs)}`;
 }

@@ -1,26 +1,52 @@
+import { useTodayStatistic } from "@/entities/Statistic";
+import { useCurrentSession } from "@/entities/Session";
 import { StatsCard, type StatsCardProps } from "./StatsCard";
 
-const cards: StatsCardProps[] = [
-  {
-    icon: "CurrentTime",
-    title: "Time today",
-    contain: "3h 25m",
-    className: "c-border-r",
-  },
-  {
-    icon: "fire",
-    title: "Streak",
-    contain: "4",
-    className: "c-border-r",
-  },
-  {
-    title: "Focus now",
-    contain: "Programming",
-    className: "",
-  },
-];
+function formatFocusDuration(ms: number): string {
+  const totalMinutes = Math.max(0, Math.floor(ms / 60_000));
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+
+  if (hours > 0 && minutes > 0) return `${hours}h ${minutes}m`;
+  if (hours > 0) return `${hours}h`;
+  return `${minutes}m`;
+}
 
 export function StatsHeader() {
+  const { focusMs, isLoading, error } = useTodayStatistic();
+  const currentSession = useCurrentSession();
+
+  const isRunning = currentSession !== null && currentSession.endedAt === null;
+  const focusNow = isRunning
+    ? (currentSession.activity?.name ?? "No activity")
+    : "No focus now";
+
+  const timeToday = error
+    ? "—"
+    : isLoading
+      ? "…"
+      : formatFocusDuration(focusMs);
+
+  const cards: StatsCardProps[] = [
+    {
+      icon: "CurrentTime",
+      title: "Time today",
+      contain: timeToday,
+      className: "c-border-r",
+    },
+    {
+      icon: "fire",
+      title: "Streak",
+      contain: "4",
+      className: "c-border-r",
+    },
+    {
+      title: "Focus now",
+      contain: focusNow,
+      className: "",
+    },
+  ];
+
   return (
     <ul className={"grid grid-cols-3 w-full "}>
       {cards.map((item, index) => (

@@ -20,7 +20,7 @@ export function ActivityPlanList({ListItems, actionClassName = ""}: ActivityPlan
   
   return (
     <>
-      <ul className="flex min-w-0 flex-1 flex-col justify-center gap-4 sm:gap-[20px]">
+      <ul className="flex min-w-0 flex-1 flex-col justify-start gap-4 sm:gap-[20px]">
         {displayedItems.map((item, index) => (
           <li key={index} className="min-w-0">
             <ActivityProgressBar max={item.plannedMinutes || 0} value={item.totalMinutes || 0} label={item.name} color={item.color} />
