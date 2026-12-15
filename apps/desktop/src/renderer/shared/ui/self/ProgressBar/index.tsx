@@ -16,7 +16,8 @@ export function ProgressBar(
     color = "bg-green-500" ,
     size = "medium",
   }: ProgressBarProps) {
-  const percent = Math.min(100, Math.max(0, (value / max) * 100));
+  const percent =
+    max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
 
   const sizeClass = size === "small" ? "h-2" : size === "large" ? "h-6" : "h-4";
   return (

@@ -9,6 +9,14 @@ interface ActivityPlanListProps {
 
 export function ActivityPlanList({ListItems, actionClassName = ""}: ActivityPlanListProps) {
   const displayedItems = ListItems.slice(0, 4);
+
+  if (displayedItems.length === 0) {
+    return (
+      <p className="flex min-h-[120px] flex-1 items-center justify-center text-sm text-[var(--custom-gray-400)]">
+        No activity data yet.
+      </p>
+    );
+  }
   
   return (
     <>
