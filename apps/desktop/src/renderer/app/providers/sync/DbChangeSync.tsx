@@ -18,6 +18,8 @@ export function DbChangeSync() {
     });
     const unsubscribeActivities = window.electron.db.activities.onChange(() => {
       void queryClient.invalidateQueries({ queryKey: activityKeys.all });
+      // Sessions embed activity data and may lose their activity on delete.
+      void queryClient.invalidateQueries({ queryKey: sessionKeys.all });
     });
 
     return () => {

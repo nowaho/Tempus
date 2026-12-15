@@ -6,6 +6,7 @@ import type {
   SortRule,
   UpdateActivityDto,
 } from "shared/types";
+import { sessionKeys } from "@/entities/Session";
 import { activityKeys } from "./activityKeys";
 import { activityApi } from "./activityApi";
 
@@ -62,6 +63,9 @@ export function useActivitiesDelete() {
       queryClient.invalidateQueries({
         queryKey: activityKeys.all,
       });
+      queryClient.invalidateQueries({
+        queryKey: sessionKeys.all,
+      });
     },
   });
 }
@@ -83,6 +87,9 @@ export function useActivityUpdate() {
       });
       queryClient.invalidateQueries({
         queryKey: activityKeys.detail(id),
+      });
+      queryClient.invalidateQueries({
+        queryKey: sessionKeys.all,
       });
     },
   });
