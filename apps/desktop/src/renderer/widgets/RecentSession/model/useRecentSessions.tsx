@@ -2,6 +2,8 @@
 import { type SessionTableProps } from "@/entities/Session";
 import { useSessions } from "@/entities/Session/api";
 
+const SHOW_LAST = 5
+
 export function useRecentSessions(
   version: NonNullable<SessionTableProps["version"]>,
   page = 1,
@@ -15,7 +17,7 @@ export function useRecentSessions(
 
   const visibleSessions =
     version === "short"
-      ? sessions.slice(0, 5)
+      ? sessions.slice(0, SHOW_LAST)
       : sessions;
 
 
@@ -23,7 +25,7 @@ export function useRecentSessions(
   return {
     visibleSessions,
     showSeeMore:
-      version === "short" && total > 5,
+      version === "short" && total > SHOW_LAST,
     isLoading,
     isNext,
     error,

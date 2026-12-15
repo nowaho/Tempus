@@ -8,9 +8,8 @@ export const mockSessions: Session[] = [
     title: "Sessions page",
     description: "Implement the sessions page",
     startedAt: Date.parse("2026-12-08T08:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-09T08:00:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
   {
     id: "session-2",
@@ -18,9 +17,8 @@ export const mockSessions: Session[] = [
     title: "Dashboard implementation",
     description: "Build the dashboard layout and statistics section",
     startedAt: Date.parse("2026-12-05T08:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-06T08:00:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
   {
     id: "session-3",
@@ -28,9 +26,8 @@ export const mockSessions: Session[] = [
     title: "API integration",
     description: "Connect the frontend to the sessions API",
     startedAt: Date.parse("2026-12-03T08:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-04T08:00:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
   {
     id: "session-4",
@@ -38,9 +35,8 @@ export const mockSessions: Session[] = [
     title: "State management refactor",
     description: "Refactor store and IPC handlers",
     startedAt: Date.parse("2026-12-01T08:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-01T16:00:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
 
   {
@@ -49,9 +45,8 @@ export const mockSessions: Session[] = [
     title: "Application architecture",
     description: "Read a chapter about application architecture",
     startedAt: Date.parse("2026-12-07T09:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-08T01:00:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
   {
     id: "session-6",
@@ -59,9 +54,8 @@ export const mockSessions: Session[] = [
     title: "TypeScript fundamentals",
     description: "Study generics, utility types, and type narrowing",
     startedAt: Date.parse("2026-12-04T10:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-05T02:30:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
 
   {
@@ -70,9 +64,8 @@ export const mockSessions: Session[] = [
     title: "Workout",
     description: "Afternoon workout",
     startedAt: Date.parse("2026-12-07T17:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-08T06:15:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
   {
     id: "session-8",
@@ -80,9 +73,8 @@ export const mockSessions: Session[] = [
     title: "Morning run",
     description: "Easy-paced run around the neighborhood",
     startedAt: Date.parse("2026-12-05T07:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-05T20:00:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
 
   {
@@ -91,9 +83,8 @@ export const mockSessions: Session[] = [
     title: "Activity cards",
     description: "Design activity cards",
     startedAt: Date.parse("2026-12-07T14:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-08T14:00:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
   {
     id: "session-10",
@@ -101,9 +92,8 @@ export const mockSessions: Session[] = [
     title: "UI refinement",
     description: "Improve spacing, typography, and responsive behavior",
     startedAt: Date.parse("2026-12-03T09:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-04T09:20:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
 
   {
@@ -112,9 +102,8 @@ export const mockSessions: Session[] = [
     title: "Project documentation",
     description: "Write project documentation",
     startedAt: Date.parse("2026-12-06T10:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-07T04:00:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
   {
     id: "session-12",
@@ -122,9 +111,8 @@ export const mockSessions: Session[] = [
     title: "README updates",
     description: "Document setup instructions and project structure",
     startedAt: Date.parse("2026-12-02T14:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-03T02:00:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
 
   {
@@ -133,9 +121,8 @@ export const mockSessions: Session[] = [
     title: "Course module",
     description: "Complete online course module on distributed systems",
     startedAt: Date.parse("2026-12-08T14:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-09T14:00:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
   {
     id: "session-14",
@@ -143,9 +130,8 @@ export const mockSessions: Session[] = [
     title: "Tutorial practice",
     description: "Follow along with Electron IPC tutorial",
     startedAt: Date.parse("2026-12-04T16:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-05T08:00:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
 
   {
@@ -154,9 +140,8 @@ export const mockSessions: Session[] = [
     title: "Instrument practice",
     description: "Practice scales and chord progressions",
     startedAt: Date.parse("2026-12-07T19:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-09T01:00:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
 
   {
@@ -165,9 +150,8 @@ export const mockSessions: Session[] = [
     title: "Morning mindfulness",
     description: "Guided breathing and mindfulness session",
     startedAt: Date.parse("2026-12-08T07:30:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-08T21:30:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
 
   {
@@ -176,9 +160,8 @@ export const mockSessions: Session[] = [
     title: "Meal prep",
     description: "Prepare lunches for the week",
     startedAt: Date.parse("2026-12-06T12:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-07T10:30:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
 
   {
@@ -187,9 +170,8 @@ export const mockSessions: Session[] = [
     title: "Co-op session",
     description: "Evening co-op gaming session",
     startedAt: Date.parse("2026-12-07T10:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-08T21:12:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
 
   {
@@ -198,9 +180,8 @@ export const mockSessions: Session[] = [
     title: "RAW editing",
     description: "Edit and color-grade weekend photos",
     startedAt: Date.parse("2026-12-05T15:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-06T07:40:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
 
   {
@@ -209,9 +190,8 @@ export const mockSessions: Session[] = [
     title: "Vocabulary review",
     description: "Flashcards and speaking practice",
     startedAt: Date.parse("2026-12-08T08:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-09T11:30:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
 
   {
@@ -220,9 +200,8 @@ export const mockSessions: Session[] = [
     title: "Plant care",
     description: "Watering, pruning, and repotting indoor plants",
     startedAt: Date.parse("2026-12-03T08:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-03T23:00:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
 
   {
@@ -231,9 +210,8 @@ export const mockSessions: Session[] = [
     title: "Coffee with friends",
     description: "Catch up with friends at a local cafe",
     startedAt: Date.parse("2026-12-05T08:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-06T16:30:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
 
   {
@@ -242,9 +220,8 @@ export const mockSessions: Session[] = [
     title: "Weekly cleaning",
     description: "Clean apartment and organize workspace",
     startedAt: Date.parse("2026-12-06T08:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-07T04:00:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
 
   {
@@ -253,9 +230,8 @@ export const mockSessions: Session[] = [
     title: "Weekly review",
     description: "Review the week and plan the next focus sessions",
     startedAt: Date.parse("2026-12-08T13:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-08T13:25:00+01:00"),
-    pausedDuration: 0,
+    pauses: [],
   },
   {
     id: "session-25",
@@ -263,8 +239,14 @@ export const mockSessions: Session[] = [
     title: "Inbox cleanup",
     description: "Organize emails and handle pending tasks",
     startedAt: Date.parse("2026-12-07T16:00:00+01:00"),
-    pausedAt: null,
     endedAt: Date.parse("2026-12-07T16:30:00+01:00"),
-    pausedDuration: 5 * 60 * 1000,
+    pauses: [
+      {
+        id: "pause-25",
+        sessionId: "session-25",
+        startedAt: Date.parse("2026-12-07T16:10:00+01:00"),
+        endedAt: Date.parse("2026-12-07T16:15:00+01:00"),
+      },
+    ],
   },
 ];

@@ -23,9 +23,7 @@ export function useStartFocusSession() {
         title: sessionTitle,
         description: description || undefined,
         startedAt: Date.now(),
-        pausedAt: null,
         endedAt: null,
-        pausedDuration: 0,
       },
       {
         onSuccess: (created) => {

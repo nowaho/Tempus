@@ -24,14 +24,28 @@ function initSchema(db: Database.Database): void {
       activity_id TEXT REFERENCES activities(id) ON DELETE SET NULL,
       title TEXT NOT NULL,
       description TEXT,
-      paused_duration INTEGER NOT NULL DEFAULT 0,
       started_at INTEGER NOT NULL,
-      paused_at INTEGER,
       ended_at INTEGER
     );
 
     CREATE INDEX IF NOT EXISTS idx_sessions_activity_id ON sessions(activity_id);
     CREATE INDEX IF NOT EXISTS idx_sessions_started_at ON sessions(started_at DESC);
+
+    CREATE TABLE IF NOT EXISTS session_pauses (
+      id TEXT PRIMARY KEY,
+      session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+      started_at INTEGER NOT NULL,
+      ended_at INTEGER,
+      CHECK (ended_at IS NULL OR ended_at >= started_at)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_session_pauses_session_id
+      ON session_pauses(session_id);
+    CREATE INDEX IF NOT EXISTS idx_session_pauses_started_at
+      ON session_pauses(started_at);
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_session_pauses_one_open
+      ON session_pauses(session_id)
+      WHERE ended_at IS NULL;
   `);
 }
 

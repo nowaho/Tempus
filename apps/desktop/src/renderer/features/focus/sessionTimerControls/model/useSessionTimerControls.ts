@@ -1,5 +1,6 @@
 import { useDispatch } from "react-redux";
 import {
+  isSessionPaused,
   selectSession,
   useActiveSessions,
   useCurrentSession,
@@ -17,25 +18,14 @@ export function useSessionTimerControls() {
 
   if (!session || session.endedAt !== null) return null;
 
-  return {
-    isPaused: session.pausedAt !== null,
-    togglePause: () => {
-      if (session.pausedAt !== null) {
-        updateSession.mutate({
-          id: session.id,
-          data: {
-            pausedAt: null,
-            pausedDuration:
-              session.pausedDuration +
-              Math.max(0, Date.now() - session.pausedAt),
-          },
-        });
-        return;
-      }
+  const paused = isSessionPaused(session);
 
+  return {
+    isPaused: paused,
+    togglePause: () => {
       updateSession.mutate({
         id: session.id,
-        data: { pausedAt: Date.now() },
+        data: { pauseAction: paused ? "stop" : "start" },
       });
     },
     stop: () => {

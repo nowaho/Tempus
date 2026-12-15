@@ -84,8 +84,6 @@ export const newRecordSchema = z
       description: values.description || undefined,
       startedAt,
       endedAt,
-      pausedDuration: 0,
-      pausedAt: null,
     };
   });
 

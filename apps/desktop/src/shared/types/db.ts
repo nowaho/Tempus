@@ -1,3 +1,5 @@
+import type { SessionPauseRecord } from "./entity";
+
 export interface ActivityRecord {
   id: string;
   name: string;
@@ -27,10 +29,14 @@ export interface SessionRecord {
   activity: ActivityRecord | null;
   title: string;
   description?: string;
-  pausedDuration: number;
   startedAt: number;
-  pausedAt: number | null;
   endedAt: number | null;
+  pauses: SessionPauseRecord[];
+}
+
+export interface CreateSessionPauseDto {
+  startedAt: number;
+  endedAt?: number | null;
 }
 
 export interface CreateSessionDto {
@@ -38,20 +44,18 @@ export interface CreateSessionDto {
   activityId: string | null;
   title: string;
   description?: string;
-  pausedDuration?: number;
   startedAt: number;
-  pausedAt?: number | null;
   endedAt?: number | null;
+  pauses?: CreateSessionPauseDto[];
 }
+
+export type SessionPauseAction = "start" | "stop";
 
 export interface UpdateSessionDto {
   activityId?: string | null;
   title?: string;
   description?: string;
-  pausedDuration?: number;
   startedAt?: number;
-  pausedAt?: number | null;
   endedAt?: number | null;
+  pauseAction?: SessionPauseAction;
 }
-
-

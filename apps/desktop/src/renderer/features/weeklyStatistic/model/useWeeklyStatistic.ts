@@ -1,12 +1,11 @@
 import { useMemo, useState } from "react";
-import { type Session, useSessions } from "@/entities/Session";
-
-// TODO(future-refactor): maybe replace this feature-specific hook with a
-// generic `useStatistic` hook once more statistic widgets need the same
-// session range and per-day aggregation logic.
+import {
+  getLocalDayStarts,
+  useStatistic,
+  type DayStatistic,
+} from "@/entities/Statistic";
 
 const WEEK_LABELS = ["M", "T", "W", "T", "F", "S", "S"];
-const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
 
 export interface WeeklyDayStatistic {
@@ -54,50 +53,7 @@ function getWeekRange(
   return { from, to: nextMonday.getTime() };
 }
 
-/* ------------------------------ Aggregation ------------------------------- */
-
-/** Completed session focus time, excluding pauses. */
-function getFocusMs(session: Session): number {
-  if (session.endedAt === null) {
-    return 0;
-  }
-
-  const finalPause =
-    session.pausedAt === null
-      ? 0
-      : Math.max(0, session.endedAt - session.pausedAt);
-
-  return Math.max(
-    0,
-    session.endedAt -
-      session.startedAt -
-      session.pausedDuration -
-      finalPause,
-  );
-}
-
-function getDayIndex(startedAt: number, monday: Date): number | null {
-  const day = new Date(startedAt);
-  day.setHours(0, 0, 0, 0);
-
-  // Rounding keeps the index correct across daylight-saving transitions.
-  const index = Math.round((day.getTime() - monday.getTime()) / DAY_MS);
-  return index >= 0 && index < WEEK_LABELS.length ? index : null;
-}
-
-function getHoursByDay(sessions: Session[], monday: Date): number[] {
-  const hours = WEEK_LABELS.map(() => 0);
-
-  for (const session of sessions) {
-    const dayIndex = getDayIndex(session.startedAt, monday);
-    if (dayIndex === null) {
-      continue;
-    }
-    hours[dayIndex] += getFocusMs(session) / HOUR_MS;
-  }
-
-  return hours.map((value) => Math.round(value * 100) / 100);
-}
+/* ------------------------------ Presentation ------------------------------ */
 
 function getAverageHours(hours: number[]): number {
   const activeDays = hours.filter((value) => value > 0);
@@ -111,12 +67,15 @@ function getAverageHours(hours: number[]): number {
 
 function getBestDay(
   hours: number[],
-  monday: Date,
+  dayStarts: number[],
 ): WeeklyDayStatistic | null {
   let bestIndex = -1;
 
   for (let index = 0; index < hours.length; index += 1) {
-    if (hours[index] > 0 && (bestIndex === -1 || hours[index] > hours[bestIndex])) {
+    if (
+      hours[index] > 0 &&
+      (bestIndex === -1 || hours[index] > hours[bestIndex])
+    ) {
       bestIndex = index;
     }
   }
@@ -125,27 +84,27 @@ function getBestDay(
     return null;
   }
 
-  const bestDate = new Date(monday);
-  bestDate.setDate(bestDate.getDate() + bestIndex);
   return {
     index: bestIndex,
-    timestamp: bestDate.getTime(),
+    timestamp: dayStarts[bestIndex],
     hours: hours[bestIndex],
   };
 }
 
 function getWeeklyStatistic(
-  sessions: Session[],
-  monday: Date,
+  days: readonly DayStatistic[],
+  dayStarts: number[],
 ): WeeklyStatisticData {
-  const hours = getHoursByDay(sessions, monday);
+  const hours = days.map(
+    (day) => Math.round((day.focusMs / HOUR_MS) * 100) / 100,
+  );
 
   return {
     labels: [...WEEK_LABELS],
     hours,
     averageHours: getAverageHours(hours),
-    bestDay: getBestDay(hours, monday),
-    weekStart: monday.getTime(),
+    bestDay: getBestDay(hours, dayStarts),
+    weekStart: dayStarts[0],
   };
 }
 
@@ -157,16 +116,23 @@ function getWeeklyStatistic(
  */
 export function useWeeklyStatistic(weekOffset = 0) {
   const [now] = useState(() => Date.now());
-  const monday = useMemo(() => getWeekStart(now, weekOffset), [now, weekOffset]);
-  const range = useMemo(
-    () => getWeekRange(monday, weekOffset, now),
-    [monday, now, weekOffset],
-  );
+  const { from, to, dayStarts } = useMemo(() => {
+    const monday = getWeekStart(now, weekOffset);
+    return {
+      ...getWeekRange(monday, weekOffset, now),
+      dayStarts: getLocalDayStarts(monday.getTime(), WEEK_LABELS.length),
+    };
+  }, [now, weekOffset]);
 
-  const { data, isLoading, error } = useSessions({ meta: { range } });
+  const { days, isLoading, error } = useStatistic({
+    from,
+    to,
+    days: dayStarts,
+  });
+
   const statistic = useMemo(
-    () => getWeeklyStatistic(data?.items ?? [], monday),
-    [data, monday],
+    () => getWeeklyStatistic(days, dayStarts),
+    [days, dayStarts],
   );
 
   return {

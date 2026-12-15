@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Session } from "@/entities/Session";
+import { getOpenSessionPause, getSessionPausedMs, type Session } from "@/entities/Session";
 import {
   formatSessionStart,
   parseLocalDateTime,
@@ -57,8 +57,11 @@ export function createSessionFormSchema(
             return z.NEVER;
           }
 
-          const latestStart =
-            (session.pausedAt ?? Date.now()) - session.pausedDuration;
+          const focusEnd =
+            session.endedAt ??
+            getOpenSessionPause(session)?.startedAt ??
+            Date.now();
+          const latestStart = focusEnd - getSessionPausedMs(session, focusEnd);
           if (
             formatSessionStart(startedAt).startTime !== startTime ||
             startedAt > latestStart

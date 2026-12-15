@@ -32,7 +32,7 @@ export function MiniFocusTimer({ className }: { className?: string }) {
         <SessionSwitcher className="absolute top-0 right-0" />
         <FocusTimer.Title />
         <FocusTimer.Display
-          className={`leading-[0.9] ${timer.isRunning ? "text-[90px]" : "text-[64px]"}`}
+          className={` ${timer.isRunning ? "text-[90px]" : "text-[64px]"} leading-[0.9]`}
         />
         <FocusTimer.PauseDuration />
 

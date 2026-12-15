@@ -1,11 +1,12 @@
 import { useLayoutEffect, useState } from "react";
-import { useCurrentSession } from "@/entities/Session";
+import { isSessionPaused, useCurrentSession } from "@/entities/Session";
 import { getSessionTiming } from "./getSessionTiming.ts";
 
 export function useFocusTimer() {
   const session = useCurrentSession();
   // A paused session still counts as running until it ends.
   const isRunning = session !== null && session.endedAt === null;
+  const isPaused = session !== null && isSessionPaused(session);
   const [now, setNow] = useState(() => Date.now());
 
   useLayoutEffect(() => {
@@ -15,7 +16,7 @@ export function useFocusTimer() {
     tick();
     const interval = setInterval(tick, 1000);
     return () => clearInterval(interval);
-  }, [isRunning, session?.id, session?.pausedAt]);
+  }, [isRunning, session?.id, isPaused]);
 
   return {
     ...getSessionTiming(session, now),

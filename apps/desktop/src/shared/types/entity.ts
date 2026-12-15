@@ -12,6 +12,18 @@ export type Activity = {
   createdAt?: string
 }
 
+/** A tracked pause inside a session. `endedAt` is null while the pause is active. */
+export interface SessionPauseRecord {
+  /** Unique identifier of the pause. */
+  id: string;
+  /** Session the pause belongs to. */
+  sessionId: string;
+  /** Pause start as a Unix timestamp in milliseconds. */
+  startedAt: number;
+  /** Pause end as a Unix timestamp in milliseconds; null while paused. */
+  endedAt: number | null;
+}
+
 export interface Session {
   /** Unique identifier of the session. */
   id: string;
@@ -20,12 +32,10 @@ export interface Session {
   /** Title of the session. */
   title: string;
   description?: string;
-  /** Total duration of completed pauses in milliseconds, excluding the current pause. */
-  pausedDuration: number;
   /** Session start time as a Unix timestamp in milliseconds (like Date.now()). */
   startedAt: number;
-  /** Current pause start as a Unix timestamp in milliseconds; null when not paused. */
-  pausedAt: number | null;
   /** Session end time as a Unix timestamp in milliseconds; null until the session ends. */
   endedAt: number | null;
+  /** Recorded pause intervals, ordered by start time. Single source of truth for pauses. */
+  pauses: SessionPauseRecord[];
 }

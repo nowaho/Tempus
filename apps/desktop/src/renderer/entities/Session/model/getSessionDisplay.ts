@@ -2,23 +2,18 @@ import type { Session } from "../types";
 import { formatMinutes } from "@/shared/lib/utils/formatMinutes";
 
 import { formatDate } from "@/shared/lib/utils/formatDate";
+import { getOpenSessionPause, getSessionPausedMs } from "./sessionFocus";
 
 export function getSessionDisplay(session: Session) {
-  const {
-    activity,
-    title,
-    startedAt,
-    pausedAt,
-    endedAt,
-    pausedDuration,
-  } = session;
-  const finishedAt = endedAt ?? pausedAt;
+  const { activity, title, startedAt, endedAt } = session;
+  const openPause = getOpenSessionPause(session);
+  const finishedAt = endedAt ?? openPause?.startedAt ?? null;
   const total =
     finishedAt === null ? null : Math.max(0, finishedAt - startedAt);
-  const finalPause =
-    endedAt !== null && pausedAt !== null ? Math.max(0, endedAt - pausedAt) : 0;
   const focus =
-    total === null ? null : Math.max(0, total - pausedDuration - finalPause);
+    total === null || finishedAt === null
+      ? null
+      : Math.max(0, total - getSessionPausedMs(session, finishedAt));
   const percent =
     total && focus !== null ? Math.round((focus / total) * 100) : 0;
   const duration = (value: number) => formatMinutes(Math.floor(value / 60000));

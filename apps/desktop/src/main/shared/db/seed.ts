@@ -33,10 +33,12 @@ const DEFAULT_SESSIONS: CreateSessionDto[] = mockSessions.map((session) => ({
   activityId: session.activity?.id ?? null,
   title: session.title,
   description: session.description,
-  pausedDuration: session.pausedDuration,
   startedAt: toRequiredTimestamp(session.startedAt),
-  pausedAt: toTimestamp(session.pausedAt),
   endedAt: toTimestamp(session.endedAt),
+  pauses: session.pauses.map((pause) => ({
+    startedAt: pause.startedAt,
+    endedAt: pause.endedAt,
+  })),
 }));
 
 /**

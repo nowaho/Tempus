@@ -2,7 +2,7 @@ import type { Session } from "@/entities/Session";
 
 export function createTimelinePreviewSessions(now = Date.now()): Session[] {
   const hour = 60 * 60 * 1000;
-  const base = { pausedAt: null, pausedDuration: 0 };
+  const base = { pauses: [] };
   return [
     {
       ...base,
@@ -50,8 +50,14 @@ export const sessionTablePreviewSessions: Session[] = [
     title: "Focus session",
     description: "Example focus session",
     startedAt: new Date("2026-11-06T09:00:00").getTime(),
-    pausedAt: null,
     endedAt: new Date("2026-11-06T10:30:00").getTime(),
-    pausedDuration: 10 * 60 * 1000,
+    pauses: [
+      {
+        id: "preview-pause",
+        sessionId: "preview-session",
+        startedAt: new Date("2026-11-06T09:15:00").getTime(),
+        endedAt: new Date("2026-11-06T09:25:00").getTime(),
+      },
+    ],
   },
 ];

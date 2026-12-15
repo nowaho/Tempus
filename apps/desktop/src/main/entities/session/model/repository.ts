@@ -2,9 +2,11 @@ import crypto from "node:crypto";
 import type {
   ActivityRecord,
   CreateSessionDto,
+  CreateSessionPauseDto,
   MetaRange,
   Paged,
   SessionListQuery,
+  SessionPauseRecord,
   SessionRecord,
   SessionSortField,
   UpdateSessionDto,
@@ -24,9 +26,7 @@ interface SessionJoinedRow {
   activity_id: string | null;
   title: string;
   description: string | null;
-  paused_duration: number;
   started_at: number;
-  paused_at: number | null;
   ended_at: number | null;
   focus_ms: number;
   act_id: string | null;
@@ -39,15 +39,20 @@ interface SessionJoinedRow {
   act_created_at: string | null;
 }
 
+interface SessionPauseRow {
+  id: string;
+  session_id: string;
+  started_at: number;
+  ended_at: number | null;
+}
+
 const SESSION_SELECT_QUERY = `
   SELECT
     s.id,
     s.activity_id,
     s.title,
     s.description,
-    s.paused_duration,
     s.started_at,
-    s.paused_at,
     s.ended_at,
     CASE
       WHEN s.ended_at IS NOT NULL THEN ${sessionFocusMsSql("s")}
@@ -112,7 +117,128 @@ function sessionRangeFilter(range: MetaRange | undefined): SqlFilter {
   };
 }
 
-function mapSessionRow(row: SessionJoinedRow): SessionRecord {
+function mapPauseRow(row: SessionPauseRow): SessionPauseRecord {
+  return {
+    id: row.id,
+    sessionId: row.session_id,
+    startedAt: row.started_at,
+    endedAt: row.ended_at,
+  };
+}
+
+/**
+ * Loads pauses for many sessions in one query. SQLite has a limit on bound
+ * parameters, so ids are read in chunks.
+ */
+function getPausesBySessionIds(
+  sessionIds: readonly string[],
+): Map<string, SessionPauseRecord[]> {
+  const pausesBySession = new Map<string, SessionPauseRecord[]>();
+  if (sessionIds.length === 0) return pausesBySession;
+
+  const db = getDb();
+  const chunkSize = 500;
+
+  for (let start = 0; start < sessionIds.length; start += chunkSize) {
+    const chunk = sessionIds.slice(start, start + chunkSize);
+    const placeholders = chunk.map(() => "?").join(", ");
+    const rows = db
+      .prepare(
+        `SELECT id, session_id, started_at, ended_at
+         FROM session_pauses
+         WHERE session_id IN (${placeholders})
+         ORDER BY started_at ASC, id ASC`,
+      )
+      .all(...chunk) as SessionPauseRow[];
+
+    for (const row of rows) {
+      const list = pausesBySession.get(row.session_id);
+      if (list) {
+        list.push(mapPauseRow(row));
+      } else {
+        pausesBySession.set(row.session_id, [mapPauseRow(row)]);
+      }
+    }
+  }
+
+  return pausesBySession;
+}
+
+function insertPauseRows(
+  sessionId: string,
+  pauses: readonly CreateSessionPauseDto[] | undefined,
+): void {
+  if (!pauses || pauses.length === 0) return;
+
+  const db = getDb();
+  const insert = db.prepare(
+    `INSERT INTO session_pauses (id, session_id, started_at, ended_at)
+     VALUES (@id, @sessionId, @startedAt, @endedAt)`,
+  );
+
+  for (const pause of pauses) {
+    const endedAt = pause.endedAt ?? null;
+    if (endedAt !== null && endedAt < pause.startedAt) continue;
+
+    insert.run({
+      id: crypto.randomUUID(),
+      sessionId,
+      startedAt: pause.startedAt,
+      endedAt,
+    });
+  }
+}
+
+interface OpenPauseRow {
+  id: string;
+  started_at: number;
+}
+
+function getOpenPauses(sessionId: string): OpenPauseRow[] {
+  return getDb()
+    .prepare(
+      `SELECT id, started_at
+       FROM session_pauses
+       WHERE session_id = ? AND ended_at IS NULL
+       ORDER BY started_at ASC`,
+    )
+    .all(sessionId) as OpenPauseRow[];
+}
+
+/** Closes every active pause of the session at `endedAt` (or later). */
+function closeOpenPauses(sessionId: string, endedAt: number): void {
+  const openPauses = getOpenPauses(sessionId);
+  if (openPauses.length === 0) return;
+
+  const close = getDb().prepare(
+    `UPDATE session_pauses SET ended_at = ? WHERE id = ?`,
+  );
+  for (const pause of openPauses) {
+    close.run(Math.max(endedAt, pause.started_at), pause.id);
+  }
+}
+
+/**
+ * Keeps pause intervals aligned with the session start. Start time can be
+ * edited through the form, and pauses are stored as absolute timestamps.
+ */
+function shiftPauses(sessionId: string, delta: number): void {
+  if (delta === 0) return;
+
+  getDb()
+    .prepare(
+      `UPDATE session_pauses
+       SET started_at = started_at + @delta,
+           ended_at = CASE WHEN ended_at IS NULL THEN NULL ELSE ended_at + @delta END
+       WHERE session_id = @sessionId`,
+    )
+    .run({ delta, sessionId });
+}
+
+function mapSessionRow(
+  row: SessionJoinedRow,
+  pauses: SessionPauseRecord[] = [],
+): SessionRecord {
   let activity: ActivityRecord | null = null;
   if (row.act_id !== null && row.act_name !== null && row.act_icon !== null) {
     activity = {
@@ -138,10 +264,9 @@ function mapSessionRow(row: SessionJoinedRow): SessionRecord {
     activity,
     title: row.title,
     ...(row.description !== null ? { description: row.description } : {}),
-    pausedDuration: row.paused_duration,
     startedAt: row.started_at,
-    pausedAt: row.paused_at,
     endedAt: row.ended_at,
+    pauses,
   };
 }
 
@@ -181,7 +306,13 @@ export function getAllSessions(
             offset: resolved.offset,
           }) as SessionJoinedRow[]);
 
-  return paginatedResult(resolved, total, rows.map(mapSessionRow));
+  const pausesBySession = getPausesBySessionIds(rows.map((row) => row.id));
+
+  return paginatedResult(
+    resolved,
+    total,
+    rows.map((row) => mapSessionRow(row, pausesBySession.get(row.id) ?? [])),
+  );
 }
 
 export function getActiveSessions(): SessionRecord[] {
@@ -191,7 +322,11 @@ export function getActiveSessions(): SessionRecord[] {
       `${SESSION_SELECT_QUERY} WHERE s.ended_at IS NULL ORDER BY s.started_at ASC`,
     )
     .all() as SessionJoinedRow[];
-  return rows.map(mapSessionRow);
+
+  const pausesBySession = getPausesBySessionIds(rows.map((row) => row.id));
+  return rows.map((row) =>
+    mapSessionRow(row, pausesBySession.get(row.id) ?? []),
+  );
 }
 
 export function getSessionById(id: string): SessionRecord | null {
@@ -199,26 +334,33 @@ export function getSessionById(id: string): SessionRecord | null {
   const row = db
     .prepare(`${SESSION_SELECT_QUERY} WHERE s.id = ?`)
     .get(id) as SessionJoinedRow | undefined;
-  return row ? mapSessionRow(row) : null;
+  if (!row) return null;
+
+  const pauses = getPausesBySessionIds([id]).get(id) ?? [];
+  return mapSessionRow(row, pauses);
 }
 
 export function createSession(dto: CreateSessionDto): SessionRecord {
   const db = getDb();
   const id = dto.id ?? crypto.randomUUID();
 
-  db.prepare(
-    `INSERT INTO sessions (id, activity_id, title, description, paused_duration, started_at, paused_at, ended_at)
-     VALUES (@id, @activityId, @title, @description, @pausedDuration, @startedAt, @pausedAt, @endedAt)`,
-  ).run({
-    id,
-    activityId: dto.activityId ?? null,
-    title: dto.title,
-    description: dto.description ?? null,
-    pausedDuration: dto.pausedDuration ?? 0,
-    startedAt: dto.startedAt,
-    pausedAt: dto.pausedAt ?? null,
-    endedAt: dto.endedAt ?? null,
+  const insertSession = db.transaction(() => {
+    db.prepare(
+      `INSERT INTO sessions (id, activity_id, title, description, started_at, ended_at)
+       VALUES (@id, @activityId, @title, @description, @startedAt, @endedAt)`,
+    ).run({
+      id,
+      activityId: dto.activityId ?? null,
+      title: dto.title,
+      description: dto.description ?? null,
+      startedAt: dto.startedAt,
+      endedAt: dto.endedAt ?? null,
+    });
+
+    insertPauseRows(id, dto.pauses);
   });
+
+  insertSession();
 
   const record = getSessionById(id)!;
   publish(DB_CHANNELS.sessions.changed, record);
@@ -232,33 +374,56 @@ export function updateSession(
   const existing = getSessionById(id);
   if (!existing) return null;
 
+  const nextStartedAt = dto.startedAt ?? existing.startedAt;
+  const startDelta = nextStartedAt - existing.startedAt;
+  const nextEndedAt =
+    dto.endedAt !== undefined ? dto.endedAt : existing.endedAt;
+  const now = Date.now();
+
   const db = getDb();
-  db.prepare(
-    `UPDATE sessions
-     SET activity_id = @activityId,
-         title = @title,
-         description = @description,
-         paused_duration = @pausedDuration,
-         started_at = @startedAt,
-         paused_at = @pausedAt,
-         ended_at = @endedAt
-     WHERE id = @id`,
-  ).run({
-    id,
-    activityId:
-      dto.activityId !== undefined
-        ? dto.activityId
-        : (existing.activity?.id ?? null),
-    title: dto.title ?? existing.title,
-    description:
-      dto.description !== undefined
-        ? dto.description
-        : (existing.description ?? null),
-    pausedDuration: dto.pausedDuration ?? existing.pausedDuration,
-    startedAt: dto.startedAt ?? existing.startedAt,
-    pausedAt: dto.pausedAt !== undefined ? dto.pausedAt : existing.pausedAt,
-    endedAt: dto.endedAt !== undefined ? dto.endedAt : existing.endedAt,
+  const applyUpdate = db.transaction(() => {
+    db.prepare(
+      `UPDATE sessions
+       SET activity_id = @activityId,
+           title = @title,
+           description = @description,
+           started_at = @startedAt,
+           ended_at = @endedAt
+       WHERE id = @id`,
+    ).run({
+      id,
+      activityId:
+        dto.activityId !== undefined
+          ? dto.activityId
+          : (existing.activity?.id ?? null),
+      title: dto.title ?? existing.title,
+      description:
+        dto.description !== undefined
+          ? dto.description
+          : (existing.description ?? null),
+      startedAt: nextStartedAt,
+      endedAt: nextEndedAt,
+    });
+
+    shiftPauses(id, startDelta);
+
+    if (
+      dto.pauseAction === "start" &&
+      nextEndedAt === null &&
+      getOpenPauses(id).length === 0
+    ) {
+      insertPauseRows(id, [{ startedAt: now }]);
+    } else if (dto.pauseAction === "stop") {
+      closeOpenPauses(id, existing.endedAt ?? now);
+    }
+
+    // Ending a session while paused closes the final pause at its end.
+    if (nextEndedAt !== null) {
+      closeOpenPauses(id, nextEndedAt);
+    }
   });
+
+  applyUpdate();
 
   const record = getSessionById(id);
   if (record) publish(DB_CHANNELS.sessions.changed, record);

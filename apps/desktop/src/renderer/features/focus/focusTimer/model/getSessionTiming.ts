@@ -1,4 +1,8 @@
-import type { Session } from "@/entities/Session";
+import {
+  getOpenSessionPause,
+  getSessionPausedMs,
+  type Session,
+} from "@/entities/Session";
 
 const toSeconds = (milliseconds: number) =>
   Math.max(0, Math.floor(milliseconds / 1000));
@@ -6,13 +10,14 @@ const toSeconds = (milliseconds: number) =>
 export function getSessionTiming(session: Session | null, now: number) {
   if (!session) return { seconds: 0, pausedDuration: 0 };
 
-  const { startedAt, endedAt, pausedAt, pausedDuration } = session;
-  const focusEndsAt = endedAt ?? pausedAt ?? now;
-  const currentPause =
-    pausedAt === null ? 0 : Math.max(0, (endedAt ?? now) - pausedAt);
+  const { startedAt, endedAt } = session;
+  const openPause = getOpenSessionPause(session);
+  const focusEndsAt = endedAt ?? openPause?.startedAt ?? now;
 
   return {
-    seconds: toSeconds(focusEndsAt - startedAt - pausedDuration),
-    pausedDuration: toSeconds(pausedDuration + currentPause),
+    seconds: toSeconds(
+      focusEndsAt - startedAt - getSessionPausedMs(session, focusEndsAt),
+    ),
+    pausedDuration: toSeconds(getSessionPausedMs(session, now)),
   };
 }
