@@ -1,9 +1,11 @@
+import { useActivities } from "@/entities/Activity";
 import { SessionTable } from "@/entities/Session";
 import { SessionOptions } from "@/features/SessionOptions";
 import { StatisticsPreview } from "./StatisticsPreview";
 import { createTimelinePreviewSessions, sessionTablePreviewSessions } from "../model/previewSessions";
 import { WeeklyChart } from "@/features/weeklyStatistic";
 import { useState } from "react";
+import { ActivityStatistic } from "@/widgets/ActivityStatistic";
 import { SessionTimeline, timelineRanges, type TimelineRange } from "@/widgets/SessionTimeline";
 import { Button } from "@/shared/ui";
 
@@ -13,6 +15,7 @@ const WEEKLY_CHART_PREVIEW_HOURS = [2, 5.8, 3.1, 1.9, 3.9, 3.1, 4.9];
 function StatisticsPage() {
   const [timelineRange, setTimelineRange] = useState<TimelineRange>("day");
   const [timelineSessions] = useState(createTimelinePreviewSessions);
+  const { data: activities } = useActivities();
 
   return (
     <main
@@ -48,6 +51,7 @@ function StatisticsPage() {
           showRangeControls={false}
         />
       </div>
+      <ActivityStatistic items={activities?.items ?? []} />
       <div className="grid items-start gap-6 xl:grid-cols-2">
         <StatisticsPreview
           title="WeeklyChart"
