@@ -19,6 +19,11 @@ const weekStartFormatter = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
 });
+const otherYearWeekStartFormatter = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
 
 export function WeeklyStatistic({ className }: { className?: string }) {
   const [pageIndex, setPageIndex] = useState(0);
@@ -40,13 +45,18 @@ export function WeeklyStatistic({ className }: { className?: string }) {
     ? formatMinutes(Math.round(bestDay.hours * 60))
     : "";
   const isCurrentWeek = pageIndex === 0;
+  const isCurrentYear =
+    new Date(weekStart).getFullYear() === new Date().getFullYear();
 
   return (
     <WeeklyStatisticLayer className={className}>
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
         <WeeklyStatisticTitle text="Weekly statistic" />
         <TwoSidePicker
-          value={weekStartFormatter.format(weekStart)}
+          value={(isCurrentYear
+            ? weekStartFormatter
+            : otherYearWeekStartFormatter
+          ).format(weekStart)}
           onPrev={() => setPageIndex((index) => index + 1)}
           onNext={() => setPageIndex((index) => Math.max(0, index - 1))}
           nextDisabled={isCurrentWeek}

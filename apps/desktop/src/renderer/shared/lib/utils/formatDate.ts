@@ -1,7 +1,17 @@
-const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+const currentYearFormatter = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
-  year: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+const otherYearFormatter = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
 });
 const timeFormatter = new Intl.DateTimeFormat("en-GB", {
   hour: "2-digit",
@@ -16,5 +26,9 @@ export function formatClockTime(timestamp: number): string {
 
 /** Formats a Unix timestamp in milliseconds as a local date and time. */
 export function formatDate(timestamp: number): string {
-  return `${dateFormatter.format(timestamp)}, ${formatClockTime(timestamp)}`;
+  const formatter =
+    new Date(timestamp).getFullYear() === new Date().getFullYear()
+      ? currentYearFormatter
+      : otherYearFormatter;
+  return formatter.format(timestamp);
 }
