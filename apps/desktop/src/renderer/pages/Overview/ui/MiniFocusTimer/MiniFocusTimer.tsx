@@ -21,13 +21,13 @@ export function MiniFocusTimer({ className }: { className?: string }) {
   return (
     <section
       className={twMerge(
-        "relative flex min-h-[400px] w-full flex-col items-center justify-center gap-5 p-[20px]",
+        "relative flex min-h-[400px] w-full flex-col items-center justify-center p-[20px]",
         className,
       )}
     >
       <FocusTimer.Root
         state={timer}
-        className="relative flex w-full flex-col items-center gap-5"
+        className={`relative flex w-full flex-col items-center ${timer.isRunning ? "gap-5" : "gap-23"} `}
       >
         <SessionSwitcher className="absolute top-0 right-0" />
         <FocusTimer.Title />
