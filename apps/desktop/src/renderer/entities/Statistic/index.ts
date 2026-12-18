@@ -1,5 +1,13 @@
 export type { DayStatistic } from "./model/useStatistic";
 export { getLocalDayStarts } from "./model/days";
+export {
+  getFocusIntervalsMs,
+  getSessionFocusIntervals,
+} from "./model/focusIntervals";
+export type {
+  FocusInterval,
+  PeriodRange,
+} from "./model/focusIntervals";
 export { useStatistic } from "./model/useStatistic";
 export type {
   UseStatisticOptions,

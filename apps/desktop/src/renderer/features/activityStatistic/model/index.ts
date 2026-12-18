@@ -1,1 +1,5 @@
-export type { ActivityStatisticProps } from "./types";
+export { parseActivityStatistic } from "./parseActivityStatistic";
+export type {
+  ActivityStatisticItem,
+  ActivityStatisticProps,
+} from "./types";
