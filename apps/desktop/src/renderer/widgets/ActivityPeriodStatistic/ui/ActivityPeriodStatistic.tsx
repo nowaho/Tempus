@@ -1,0 +1,49 @@
+import { ActivityDistribution } from "@/features/activityDistribution";
+import { ActivityStatistic } from "@/features/activityStatistic";
+import { useActivityPeriodStatistic } from "../model";
+
+export function ActivityPeriodStatistic({
+  className = "",
+}: {
+  className?: string;
+}) {
+  const {
+    items,
+    activitiesAndTime,
+    totalTimeActivity,
+    isLoading,
+    error,
+  } = useActivityPeriodStatistic();
+
+  return (
+    <section
+      className={`flex w-full min-w-0 flex-row items-stretch rounded-2xl border border-border p-5 sm:p-[30px] ${className}`}
+      aria-label="Activity statistics from 2 to 9 March"
+    >
+      {error ? (
+        <p className="flex min-h-[370px] flex-1 items-center justify-center text-sm text-[var(--custom-gray-400)]">
+          Could not load activity statistics.
+        </p>
+      ) : isLoading ? (
+        <p className="flex min-h-[370px] flex-1 items-center justify-center text-sm text-[var(--custom-gray-400)]">
+          Loading activity statistics...
+        </p>
+      ) : (
+        <div className="flex w-full min-w-0 flex-row items-stretch gap-6">
+
+          <div className="flex shrink-0 items-stretch border-r border-border pr-6">
+            <ActivityDistribution
+              activitiesAndTime={activitiesAndTime}
+              totalTimeActivity={totalTimeActivity}
+              className="h-[370px] max-h-[370px] w-[420px] max-w-[420px] rounded-none border-0 p-0"
+            />
+          </div>
+          <ActivityStatistic
+            items={items}
+            className="h-[370px] max-h-[370px] w-full min-w-0 max-w-none flex-1 shrink rounded-none border-0 px-6"
+          />
+        </div>
+      )}
+    </section>
+  );
+}
