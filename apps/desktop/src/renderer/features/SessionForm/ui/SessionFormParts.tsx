@@ -1,4 +1,4 @@
-import { useId, type ComponentProps } from "react";
+import { useId, type ComponentProps, type ReactNode } from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { ActivitySelectInput } from "@/entities/Activity";
 import { cn } from "@/shared/lib/utils";
@@ -13,9 +13,12 @@ import {
 
 export function Root({
   children,
+  footer,
   onSubmit,
   className,
-}: Pick<ComponentProps<"form">, "children" | "onSubmit" | "className">) {
+}: Pick<ComponentProps<"form">, "children" | "onSubmit" | "className"> & {
+  footer?: ReactNode;
+}) {
   const headingId = useId();
 
   return (
@@ -31,6 +34,11 @@ export function Root({
         Session details
       </h2>
       <FieldGroup className="gap-4">{children}</FieldGroup>
+      {footer != null && (
+        <footer className="flex items-center justify-end gap-2 pt-2">
+          {footer}
+        </footer>
+      )}
     </form>
   );
 }
@@ -103,6 +111,35 @@ export function StartFields({
       />
       <DateTimeField
         label="Start time"
+        type="time"
+        input={time}
+        error={timeError}
+      />
+    </div>
+  );
+}
+
+export function EndFields({
+  date,
+  time,
+  dateError,
+  timeError,
+}: {
+  date: UseFormRegisterReturn<"endDate">;
+  time: UseFormRegisterReturn<"endTime">;
+  dateError?: string;
+  timeError?: string;
+}) {
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <DateTimeField
+        label="End date"
+        type="date"
+        input={date}
+        error={dateError}
+      />
+      <DateTimeField
+        label="End time"
         type="time"
         input={time}
         error={timeError}

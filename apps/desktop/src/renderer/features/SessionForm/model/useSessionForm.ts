@@ -12,10 +12,21 @@ import {
 } from "./sessionFormSchema";
 import { useSessionFormSubmit } from "./useSessionFormSubmit";
 
-export function useSessionForm(session: Session | null) {
-  const submitForm = useSessionFormSubmit(session);
+type UseSessionFormOptions = {
+  autoSave?: boolean;
+  onSaved?: () => void;
+};
+
+export function useSessionForm(
+  session: Session | null,
+  { autoSave = true, onSaved }: UseSessionFormOptions = {},
+) {
+  const submitForm = useSessionFormSubmit(session, onSaved);
   const { data } = useActivities();
   const activities = data?.items ?? [];
+  const end = session?.endedAt != null
+    ? formatSessionStart(session.endedAt)
+    : null;
 
   const form = useForm<SessionFormInput, unknown, SessionFormValues>({
     resolver: zodResolver(
@@ -29,7 +40,12 @@ export function useSessionForm(session: Session | null) {
       activityId: session?.activity?.id ?? "",
       title: session?.title ?? "",
       description: session?.description ?? "",
-      ...(session ? formatSessionStart(session.startedAt) : {}),
+      ...(session
+        ? {
+            ...formatSessionStart(session.startedAt),
+            ...(end ? { endDate: end.startDate, endTime: end.startTime } : {}),
+          }
+        : {}),
     },
   });
 
@@ -44,10 +60,10 @@ export function useSessionForm(session: Session | null) {
 
   const isEditing = session !== null;
   const handleFieldChange = useCallback(() => {
-    if (isEditing) {
+    if (autoSave && isEditing) {
       schedule();
     }
-  }, [isEditing, schedule]);
+  }, [autoSave, isEditing, schedule]);
 
   // Submit pending edits for this session before its form is replaced.
   useLayoutEffect(() => flush, [flush]);
@@ -65,6 +81,8 @@ export function useSessionForm(session: Session | null) {
       description: register("description", { onChange: handleFieldChange }),
       startDate: register("startDate", { onChange: handleFieldChange }),
       startTime: register("startTime", { onChange: handleFieldChange }),
+      endDate: register("endDate", { onChange: handleFieldChange }),
+      endTime: register("endTime", { onChange: handleFieldChange }),
     },
     activity: {
       activities,

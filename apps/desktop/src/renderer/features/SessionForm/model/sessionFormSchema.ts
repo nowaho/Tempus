@@ -20,9 +20,30 @@ export function createSessionFormSchema(
       startTime: session
         ? z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/, "Enter a valid time.")
         : z.string().optional(),
+      endDate:
+        session && session.endedAt !== null
+          ? z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Enter a valid date.")
+          : z.string().optional(),
+      endTime:
+        session && session.endedAt !== null
+          ? z
+              .string()
+              .regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/, "Enter a valid time.")
+          : z.string().optional(),
     })
     .transform(
-      ({ activityId, title, description, startDate, startTime }, ctx) => {
+      (
+        {
+          activityId,
+          title,
+          description,
+          startDate,
+          startTime,
+          endDate,
+          endTime,
+        },
+        ctx,
+      ) => {
         const activity = activityId
           ? activities.find(({ id }) => id === activityId)
           : null;
@@ -36,14 +57,16 @@ export function createSessionFormSchema(
         }
 
         const details = { activity, title, description };
-        if (!session) return { ...details, startedAt: undefined };
+        if (!session) {
+          return { ...details, startedAt: undefined, endedAt: undefined };
+        }
 
         const currentStart = formatSessionStart(session.startedAt);
-        let startedAt = session.startedAt;
-        if (
+        const startChanged =
           startDate !== currentStart.startDate ||
-          startTime !== currentStart.startTime
-        ) {
+          startTime !== currentStart.startTime;
+        let startedAt = session.startedAt;
+        if (startChanged) {
           startedAt = parseLocalDateTime(startDate ?? "", startTime ?? "");
           if (
             !Number.isFinite(startedAt) ||
@@ -56,11 +79,60 @@ export function createSessionFormSchema(
             });
             return z.NEVER;
           }
+        }
 
+        let endedAt = session.endedAt;
+        if (session.endedAt !== null) {
+          let nextEnd = session.endedAt;
+          const currentEnd = formatSessionStart(session.endedAt);
+          if (
+            endDate !== currentEnd.startDate ||
+            endTime !== currentEnd.startTime
+          ) {
+            nextEnd = parseLocalDateTime(endDate ?? "", endTime ?? "");
+            if (
+              !Number.isFinite(nextEnd) ||
+              formatSessionStart(nextEnd).startDate !== endDate
+            ) {
+              ctx.addIssue({
+                code: "custom",
+                path: ["endDate"],
+                message: "Enter a valid date.",
+              });
+              return z.NEVER;
+            }
+            if (formatSessionStart(nextEnd).startTime !== endTime) {
+              ctx.addIssue({
+                code: "custom",
+                path: ["endTime"],
+                message: "Enter a valid time.",
+              });
+              return z.NEVER;
+            }
+          }
+
+          if (nextEnd <= startedAt) {
+            ctx.addIssue({
+              code: "custom",
+              path: ["endTime"],
+              message: "End time must be after start time.",
+            });
+            return z.NEVER;
+          }
+          if (nextEnd > Date.now()) {
+            ctx.addIssue({
+              code: "custom",
+              path: ["endTime"],
+              message: "End time cannot be in the future.",
+            });
+            return z.NEVER;
+          }
+          endedAt = nextEnd;
+        }
+
+        if (startChanged) {
           const focusEnd =
-            session.endedAt ??
-            getOpenSessionPause(session)?.startedAt ??
-            Date.now();
+            endedAt ?? getOpenSessionPause(session)?.startedAt ?? Date.now();
           const latestStart = focusEnd - getSessionPausedMs(session, focusEnd);
           if (
             formatSessionStart(startedAt).startTime !== startTime ||
@@ -75,7 +147,7 @@ export function createSessionFormSchema(
           }
         }
 
-        return { ...details, startedAt };
+        return { ...details, startedAt, endedAt };
       },
     );
 }

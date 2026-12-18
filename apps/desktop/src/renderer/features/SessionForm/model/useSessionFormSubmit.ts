@@ -4,12 +4,15 @@ import { type Session, useSessionUpdate } from "@/entities/Session";
 import { useStartFocusSession } from "@/features/focus/startFocusSession";
 import type { SessionFormValues } from "./sessionFormSchema";
 
-export function useSessionFormSubmit(session: Session | null) {
+export function useSessionFormSubmit(
+  session: Session | null,
+  onSaved?: () => void,
+) {
   const updateSession = useSessionUpdate();
   const startFocusSession = useStartFocusSession();
 
   return useCallback(
-    (values: SessionFormValues) => {
+    async (values: SessionFormValues) => {
       if (!session) {
         startFocusSession(values);
         return;
@@ -31,11 +34,15 @@ export function useSessionFormSubmit(session: Session | null) {
       ) {
         changes.startedAt = values.startedAt;
       }
+      if (values.endedAt !== undefined && values.endedAt !== session.endedAt) {
+        changes.endedAt = values.endedAt;
+      }
 
       if (Object.keys(changes).length > 0) {
-        updateSession.mutate({ id: session.id, data: changes });
+        await updateSession.mutateAsync({ id: session.id, data: changes });
       }
+      onSaved?.();
     },
-    [session, startFocusSession, updateSession],
+    [session, startFocusSession, updateSession, onSaved],
   );
 }

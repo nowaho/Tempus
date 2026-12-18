@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { useSessionOptions } from "../model/useSessionOptions";
 import { DropdownMenu } from "radix-ui";
-import { Ellipsis, Copy, Trash } from "lucide-react";
+import { Ellipsis, Copy, Pencil, Trash } from "lucide-react";
 import { Button } from "@/shared/ui";
 import type { Session } from "@/entities/Session";
+import { SessionEditDialog } from "./SessionEditDialog";
 
 export function SessionOptions({
   session,
@@ -15,6 +17,7 @@ export function SessionOptions({
     session,
     summary,
   );
+  const [editOpen, setEditOpen] = useState(false);
   const itemClass =
     "flex cursor-pointer items-center gap-2 rounded px-3 py-2 text-sm outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground";
 
@@ -39,6 +42,12 @@ export function SessionOptions({
             collisionPadding={8}
             className="z-50 min-w-44 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg"
           >
+            <DropdownMenu.Item
+              className={itemClass}
+              onSelect={() => setEditOpen(true)}
+            >
+              <Pencil size={14} aria-hidden="true" /> Edit session
+            </DropdownMenu.Item>
             <DropdownMenu.Item className={itemClass} onSelect={copyDetails}>
               <Copy size={14} aria-hidden="true" /> Copy session details
             </DropdownMenu.Item>
@@ -51,6 +60,11 @@ export function SessionOptions({
           </DropdownMenu.Content>
         </DropdownMenu.Portal>
       </DropdownMenu.Root>
+      <SessionEditDialog
+        session={session}
+        open={editOpen}
+        onOpenChange={setEditOpen}
+      />
       <span role="status" className="sr-only">
         {status}
       </span>
