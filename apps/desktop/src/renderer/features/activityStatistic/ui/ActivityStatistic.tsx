@@ -20,7 +20,7 @@ export function ActivityStatistic({
           No activity data yet.
         </p>
       ) : (
-        <ul className="grid min-h-0 flex-1 gap-5">
+        <ul className="grid min-h-0 flex-1 content-center gap-5">
           {displayedItems.map((item) => (
             <li key={item.id}>
               <ActivityProgressBar

@@ -1,5 +1,3 @@
-import type { Activity } from "@/entities/Activity";
-
 /** One activity row of the period statistic. */
 export interface ActivityStatisticItem {
   id: string;
@@ -11,6 +9,6 @@ export interface ActivityStatisticItem {
 }
 
 export interface ActivityStatisticProps {
-  items: Activity[];
+  items: ActivityStatisticItem[];
   className?: string;
 }

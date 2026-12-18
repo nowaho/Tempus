@@ -58,8 +58,6 @@ export function ActivityDistribution({
           data: chartItems.map((item) => item.time),
           backgroundColor: chartItems.map((item) => item.color),
           borderWidth: 0,
-          borderRadius: 6,
-          spacing: 4,
           hoverOffset: 6,
         },
       ],

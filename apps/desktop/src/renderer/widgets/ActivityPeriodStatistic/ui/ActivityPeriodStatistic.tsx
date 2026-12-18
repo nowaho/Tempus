@@ -1,10 +1,15 @@
 import { ActivityDistribution } from "@/features/activityDistribution";
 import { ActivityStatistic } from "@/features/activityStatistic";
-import { useActivityPeriodStatistic } from "../model";
+import {
+  useActivityPeriodStatistic,
+  type ActivityPeriodRange,
+} from "../model";
 
 export function ActivityPeriodStatistic({
+  range,
   className = "",
 }: {
+  range: ActivityPeriodRange;
   className?: string;
 }) {
   const {
@@ -13,12 +18,12 @@ export function ActivityPeriodStatistic({
     totalTimeActivity,
     isLoading,
     error,
-  } = useActivityPeriodStatistic();
+  } = useActivityPeriodStatistic(range);
 
   return (
     <section
       className={`flex w-full min-w-0 flex-row items-stretch rounded-2xl border border-border p-5 sm:p-[30px] ${className}`}
-      aria-label="Activity statistics from 2 to 9 March"
+      aria-label="Activity statistics for the selected period"
     >
       {error ? (
         <p className="flex min-h-[370px] flex-1 items-center justify-center text-sm text-[var(--custom-gray-400)]">
@@ -32,7 +37,7 @@ export function ActivityPeriodStatistic({
         <div className="flex w-full min-w-0 flex-row items-stretch gap-6">
 
           <div className="flex shrink-0 items-stretch border-r border-border pr-6">
-            <ActivityDistribution
+            <ActivityDistribution   
               activitiesAndTime={activitiesAndTime}
               totalTimeActivity={totalTimeActivity}
               className="h-[370px] max-h-[370px] w-[420px] max-w-[420px] rounded-none border-0 p-0"

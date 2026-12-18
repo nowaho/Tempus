@@ -35,7 +35,7 @@ export function parseActivityStatistic(
     );
   }
 
-  const items = activities
+  const items: ActivityStatisticItem[] = activities
     .filter((activity) => focusMsByActivity.has(activity.id))
     .map((activity) => ({
       id: activity.id,
