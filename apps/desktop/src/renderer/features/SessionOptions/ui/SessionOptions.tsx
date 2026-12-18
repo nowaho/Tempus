@@ -42,17 +42,17 @@ export function SessionOptions({
             collisionPadding={8}
             className="z-50 min-w-44 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg"
           >
-            <DropdownMenu.Item
-              className={itemClass}
-              onSelect={() => setEditOpen(true)}
-            >
-              <Pencil size={14} aria-hidden="true" /> Edit session
-            </DropdownMenu.Item>
             <DropdownMenu.Item className={itemClass} onSelect={copyDetails}>
               <Copy size={14} aria-hidden="true" /> Copy session details
             </DropdownMenu.Item>
             <DropdownMenu.Item className={itemClass} onSelect={copyId}>
               <Copy size={14} aria-hidden="true" /> Copy session ID
+            </DropdownMenu.Item>
+            <DropdownMenu.Item
+              className={itemClass}
+              onSelect={() => setEditOpen(true)}
+            >
+              <Pencil size={14} aria-hidden="true" /> Edit session
             </DropdownMenu.Item>
             <DropdownMenu.Item className={itemClass + " text-red-400"} onSelect={deleteMut}>
               <Trash size={14} aria-hidden="true"/> Delete Session

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { SessionTableWidget } from "@/widgets/SessionTableWidget";
+import { SessionTimeline } from "@/widgets/SessionTimeline";
 import { FullFocusTimer } from "./FullFocusTimer/FullFocusTimer";
 
 function SessionsPage() {
@@ -19,6 +20,7 @@ function SessionsPage() {
       aria-labelledby="sessions-title"
     >
       <FullFocusTimer />
+      <SessionTimeline />
       <div id="recent-sessions" ref={recentSessionsRef}>
         <SessionTableWidget variant="long" />
       </div>

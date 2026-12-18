@@ -115,7 +115,7 @@ export function NewRecordDialog({
             >
               Cancel
             </Button>
-            <Button type="submit" variant="timer" disabled={isSubmitting}>
+            <Button type="submit" variant="white" disabled={isSubmitting}>
               {isSubmitting ? "Creating…" : "Create record"}
             </Button>
           </div>
