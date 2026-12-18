@@ -1,5 +1,6 @@
 import type { Activity } from "../types";
 import { formatMinutes } from "@/shared/lib/utils/formatMinutes";
+import { getPercent } from "@/shared/lib/utils/percent";
 import { Button, Icon, ProgressBar } from "@/shared/ui";
 import {
   Card,
@@ -82,8 +83,7 @@ export function ActivityCard({
           <ProgressBar
             color={color}
             size="small"
-            value={totalMinutes}
-            max={plannedMinutes}
+            percent={getPercent(totalMinutes, plannedMinutes)}
           />
         </CardFooter>
       ) : null}

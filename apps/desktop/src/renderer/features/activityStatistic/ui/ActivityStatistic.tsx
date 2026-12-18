@@ -1,4 +1,6 @@
 import { ActivityProgressBar } from "@/entities/Activity";
+import { formatMinutes } from "@/shared/lib/utils/formatMinutes";
+import { getPercent } from "@/shared/lib/utils/percent";
 import { twMerge } from "tailwind-merge";
 import type { ActivityStatisticProps } from "../model";
 
@@ -7,6 +9,10 @@ export function ActivityStatistic({
   className = "",
 }: ActivityStatisticProps) {
   const displayedItems = items.slice(0, 8);
+  const totalMinutes = items.reduce(
+    (sum, item) => sum + item.totalMinutes,
+    0,
+  );
 
   return (
     <div
@@ -25,10 +31,14 @@ export function ActivityStatistic({
             <li key={item.id}>
               <ActivityProgressBar
                 variant="inline"
-                max={item.plannedMinutes || 0}
-                value={item.totalMinutes || 0}
                 label={item.name}
                 color={item.color}
+                percent={getPercent(item.totalMinutes, totalMinutes)}
+                timeText={
+                  item.totalMinutes < totalMinutes
+                    ? `${formatMinutes(item.totalMinutes)} / ${formatMinutes(totalMinutes)}`
+                    : formatMinutes(item.totalMinutes)
+                }
               />
             </li>
           ))}

@@ -41,7 +41,6 @@ export function parseActivityStatistic(
       id: activity.id,
       name: activity.name,
       color: activity.color,
-      plannedMinutes: activity.plannedMinutes,
       totalMinutes: Math.floor(
         (focusMsByActivity.get(activity.id) ?? 0) / 60_000,
       ),

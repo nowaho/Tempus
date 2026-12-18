@@ -1,23 +1,27 @@
-import { ProgressBar, type ProgressBarProps } from "@/shared/ui";
-import { formatMinutes } from "@/shared/lib/utils/formatMinutes";
+import { ProgressBar } from "@/shared/ui";
 
-export type ActivityProgressBarProps = ProgressBarProps & {
+export type ActivityProgressBarProps = {
   variant?: "default" | "inline";
+  label: string;
+  color?: string;
+  /** Progress percentage from 0 to 100; `null` displays no percentage. */
+  percent: number | null;
+  /** Preformatted time details, e.g. `24h / 83h 20m`. */
+  timeText?: string;
 };
 
 export function ActivityProgressBar({
-  value,
-  max,
+  variant = "default",
   label,
   color,
-  variant = "default",
+  percent,
+  timeText,
 }: ActivityProgressBarProps) {
-  const hasPlan = max > 0;
-  const percent = hasPlan ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
-  const percentText = hasPlan ? `${Number(percent.toFixed(1))}%` : "—";
-  const timeText = hasPlan
-    ? `(${formatMinutes(value)} / ${formatMinutes(max)})`
-    : `(${formatMinutes(value)})`;
+  const percentText =
+    percent === null || !Number.isFinite(percent)
+      ? "—"
+      : `${Number(Math.min(100, Math.max(0, percent)).toFixed(1))}%`;
+  const timeLabel = timeText ? `(${timeText})` : "";
 
   if (variant === "inline") {
     return (
@@ -29,8 +33,7 @@ export function ActivityProgressBar({
           {label}
         </p>
         <ProgressBar
-          value={value}
-          max={max}
+          percent={percent ?? 0}
           color={color}
           label={label}
           className="min-w-0 flex-1"
@@ -39,7 +42,7 @@ export function ActivityProgressBar({
           {percentText}
         </p>
         <p className="w-[10rem] shrink-0 whitespace-nowrap text-[14px] leading-none text-[var(--custom-gray-400)] tabular-nums">
-          {timeText}
+          {timeLabel}
         </p>
       </div>
     );
@@ -50,9 +53,9 @@ export function ActivityProgressBar({
       <div className="flex min-w-0 w-full flex-col gap-2">
         <p className="truncate">
           {label}{" "}
-          <span className="text-[var(--custom-gray-400)]"> {timeText}</span>
+          <span className="text-[var(--custom-gray-400)]"> {timeLabel}</span>
         </p>
-        <ProgressBar value={value} max={max} color={color} label={label} />
+        <ProgressBar percent={percent ?? 0} color={color} label={label} />
       </div>
       <p className="shrink-0 font-bold text-[18px] sm:text-[20px]">
         {" "}
