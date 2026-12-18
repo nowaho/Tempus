@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { RecentSession } from "@/widgets/RecentSession";
+import { SessionTableWidget } from "@/widgets/SessionTableWidget";
 import { FullFocusTimer } from "./FullFocusTimer/FullFocusTimer";
 
 function SessionsPage() {
@@ -20,7 +20,7 @@ function SessionsPage() {
     >
       <FullFocusTimer />
       <div id="recent-sessions" ref={recentSessionsRef}>
-        <RecentSession version="long" />
+        <SessionTableWidget variant="long" />
       </div>
     </div>
   );

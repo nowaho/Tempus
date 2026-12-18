@@ -2,6 +2,7 @@ export type { Session } from "./types";
 export * from "./api";
 export { SessionTable } from "./ui/SessionTable";
 export type { SessionTableProps } from "./ui/SessionTable";
+export { SessionTableSkeleton } from "./ui/SessionTableSkeleton";
 export {
   default as activeSessionsReducer,
   activeSessionsSlice,

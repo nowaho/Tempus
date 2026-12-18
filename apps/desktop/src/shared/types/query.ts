@@ -51,6 +51,7 @@ export type SessionSortField =
   | "startedAt"
   | "endedAt"
   | "title"
+  | "description"
   | "activity"
   | "duration";
 

@@ -1,16 +1,16 @@
 import type { Session } from "../types";
 import { getSessionDisplay } from "../model/getSessionDisplay";
-import { Icon } from "@/shared/ui";
+import { Icon, TableCell, TableRow } from "@/shared/ui";
 import { OverflowText } from "./OverflowText";
 import type { SessionTableProps } from "./SessionTable";
 
 export function SessionRow({
   session,
-  version,
+  variant,
   renderActions,
 }: {
   session: Session;
-  version: "long" | "short";
+  variant: "long" | "short";
   renderActions?: SessionTableProps["renderActions"];
 }) {
   const {
@@ -26,8 +26,8 @@ export function SessionRow({
   } = getSessionDisplay(session);
 
   return (
-    <tr className="group c-border-b">
-      <td className="p-2">
+    <TableRow className="group c-border-b transition-none hover:bg-transparent has-aria-expanded:bg-transparent data-[state=selected]:bg-transparent">
+      <TableCell>
         <div
           className="flex min-w-0 items-center gap-2 border-l-[3px] pl-2"
           style={{
@@ -43,21 +43,21 @@ export function SessionRow({
             <OverflowText text={activity?.name ?? "No activity"} />
           </div>
         </div>
-      </td>
-      {version === "long" && (
+      </TableCell>
+      {variant === "long" && (
         <>
-          <td className="p-2">
+          <TableCell>
             <OverflowText text={title} />
-          </td>
-          <td className="p-2">
+          </TableCell>
+          <TableCell>
             <OverflowText text={session.description || "—"} />
-          </td>
+          </TableCell>
         </>
       )}
-      <td className="p-2">
-        <OverflowText text={version === "long" ? period : date} />
-      </td>
-      <td className={renderActions ? "relative p-2 pr-10" : "p-2"}>
+      <TableCell>
+        <OverflowText text={variant === "long" ? period : date} />
+      </TableCell>
+      <TableCell className={renderActions ? "relative pr-10" : undefined}>
         <OverflowText text={fullTime}>
           {time}
           {total !== null && (
@@ -65,7 +65,7 @@ export function SessionRow({
           )}
         </OverflowText>
         {renderActions?.(session, summary)}
-      </td>
-    </tr>
+      </TableCell>
+    </TableRow>
   );
 }

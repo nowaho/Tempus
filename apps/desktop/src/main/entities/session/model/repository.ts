@@ -81,6 +81,7 @@ const SESSION_SORT_COLUMNS: Record<SessionSortField, string> = {
   startedAt: "s.started_at",
   endedAt: "s.ended_at",
   title: "s.title",
+  description: "s.description",
   activity: "a.name",
   duration: "focus_ms",
 };

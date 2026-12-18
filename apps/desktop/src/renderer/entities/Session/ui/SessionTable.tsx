@@ -1,62 +1,52 @@
-import { Tooltip } from "radix-ui";
 import type { ReactNode } from "react";
+import { Table, TableBody, TooltipProvider } from "@/shared/ui";
 import type { Session } from "../types";
 import { SessionRow } from "./SessionRow";
+import { SessionTableEmpty } from "./SessionTableEmpty";
+import { SessionTableHeader } from "./SessionTableHeader";
+import {
+  SESSION_TABLE_HEADERS,
+  type SessionTableVariant,
+} from "./sessionTableHeaders";
 
 export interface SessionTableProps {
   sessions: readonly Session[];
-  version?: "long" | "short";
+  variant?: SessionTableVariant;
   renderActions?: (session: Session, summary: string) => ReactNode;
 }
 
 export function SessionTable({
   sessions,
-  version = "long",
+  variant = "long",
   renderActions,
 }: SessionTableProps) {
-  const headers =
-    version === "long"
-      ? ["Activity", "Title", "Description", "Session period", "Session time"]
-      : ["Activity", "End Session", "Session time"];
+  const headers = SESSION_TABLE_HEADERS[variant];
 
   return (
-    <Tooltip.Provider delayDuration={200}>
-      <table className="w-full table-fixed text-left text-sm">
-        <thead>
-          <tr className="c-border-b">
-            {headers.map((header) => (
-              <th
-                key={header}
-                scope="col"
-                className="p-2 text-muted-foreground"
-              >
-                {header}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
+    <TooltipProvider delayDuration={200}>
+      <Table className="table-fixed text-left">
+        <SessionTableHeader variant={variant} />
+        <TableBody
+          className={
+            sessions.length === 0
+              ? undefined
+              : "[&_tr:last-child]:border-b!"
+          }
+        >
           {sessions.length === 0 ? (
-            <tr>
-              <td
-                colSpan={headers.length}
-                className="p-5 text-center text-muted-foreground"
-              >
-                No sessions yet.
-              </td>
-            </tr>
+            <SessionTableEmpty colSpan={headers.length} />
           ) : (
             sessions.map((session) => (
               <SessionRow
                 key={session.id}
                 session={session}
-                version={version}
+                variant={variant}
                 renderActions={renderActions}
               />
             ))
           )}
-        </tbody>
-      </table>
-    </Tooltip.Provider>
+        </TableBody>
+      </Table>
+    </TooltipProvider>
   );
 }

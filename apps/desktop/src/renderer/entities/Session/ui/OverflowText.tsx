@@ -1,7 +1,12 @@
-import { Button } from "@/shared/ui";
+import {
+  Button,
+  Tooltip,
+  TooltipArrow,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/shared/ui";
 import type { ReactNode } from "react";
 import { useTextOverflow } from "@/shared/lib/hooks/useTextOverflow";
-import { Tooltip } from "radix-ui";
 
 export function OverflowText({
   text,
@@ -13,8 +18,8 @@ export function OverflowText({
   const { textRef, overflowing, measureOverflow } = useTextOverflow();
 
   return (
-    <Tooltip.Root>
-      <Tooltip.Trigger asChild>
+    <Tooltip>
+      <TooltipTrigger asChild>
         <Button
           variant="unstyled"
           size="none"
@@ -28,19 +33,17 @@ export function OverflowText({
             {children ?? text}
           </span>
         </Button>
-      </Tooltip.Trigger>
+      </TooltipTrigger>
       {overflowing && (
-        <Tooltip.Portal>
-          <Tooltip.Content
-            sideOffset={6}
-            collisionPadding={12}
-            className="z-50 max-w-[min(24rem,calc(100vw-24px))] rounded-lg border border-border bg-popover px-3 py-2 text-sm text-popover-foreground shadow-lg break-words"
-          >
-            {text}
-            <Tooltip.Arrow className="fill-popover" />
-          </Tooltip.Content>
-        </Tooltip.Portal>
+        <TooltipContent
+          sideOffset={6}
+          collisionPadding={12}
+          className="max-w-[min(24rem,calc(100vw-24px))] rounded-lg border border-border bg-popover px-3 py-2 text-sm text-popover-foreground shadow-lg break-words animate-none! data-[state=open]:animate-none! data-[state=closed]:animate-none!"
+        >
+          {text}
+          <TooltipArrow className="fill-popover" />
+        </TooltipContent>
       )}
-    </Tooltip.Root>
+    </Tooltip>
   );
 }

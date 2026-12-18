@@ -27,4 +27,8 @@ function TooltipContent({ className, sideOffset = 6, ...props }: ComponentProps<
   );
 }
 
-export { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent };
+function TooltipArrow(props: ComponentProps<typeof TooltipPrimitive.Arrow>) {
+  return <TooltipPrimitive.Arrow data-slot="tooltip-arrow" {...props} />;
+}
+
+export { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent, TooltipArrow };
