@@ -1,10 +1,6 @@
 import { ActivityProgressBar } from "@/entities/Activity";
-import type { Activity } from "@/entities/Activity";
-
-export interface ActivityStatisticProps {
-  items: Activity[];
-  className?: string;
-}
+import { twMerge } from "tailwind-merge";
+import type { ActivityStatisticProps } from "../model";
 
 export function ActivityStatistic({
   items,
@@ -14,7 +10,10 @@ export function ActivityStatistic({
 
   return (
     <div
-      className={`flex h-[370px] max-h-[370px] w-full max-w-[640px] shrink-0 flex-col rounded-2xl border border-border px-5 py-[30px] ${className}`}
+      className={twMerge(
+        "flex h-[370px] max-h-[370px] w-full max-w-[640px] shrink-0 flex-col rounded-2xl border border-border px-5 py-[30px]",
+        className,
+      )}
     >
       {displayedItems.length === 0 ? (
         <p className="flex min-h-0 flex-1 items-center justify-center text-sm text-[var(--custom-gray-400)]">
