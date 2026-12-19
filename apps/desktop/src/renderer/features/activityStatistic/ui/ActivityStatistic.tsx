@@ -34,11 +34,7 @@ export function ActivityStatistic({
                 label={item.name}
                 color={item.color}
                 percent={getPercent(item.totalMinutes, totalMinutes)}
-                timeText={
-                  item.totalMinutes < totalMinutes
-                    ? `${formatMinutes(item.totalMinutes)} / ${formatMinutes(totalMinutes)}`
-                    : formatMinutes(item.totalMinutes)
-                }
+                timeText={formatMinutes(item.totalMinutes)}
               />
             </li>
           ))}
