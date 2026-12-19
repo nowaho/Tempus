@@ -22,10 +22,16 @@ const sidebarSchema = z.object({
   compact: z.catch(z.boolean(), false),
 });
 
+const fastStartSchema = z.object({
+  routeToSessions: z.catch(z.boolean(), true),
+  fullscreen: z.catch(z.boolean(), false),
+});
+
 // Parse missing or invalid groups as empty objects to apply their field defaults.
 export const preferencesSchema = z.object({
   sessions: z.catch(sessionsSchema, () => sessionsSchema.parse({})),
   sidebar: z.catch(sidebarSchema, () => sidebarSchema.parse({})),
+  fastStart: z.catch(fastStartSchema, () => fastStartSchema.parse({})),
 });
 
 // /** All top-level group keys: "sessions" | "sidebar" */

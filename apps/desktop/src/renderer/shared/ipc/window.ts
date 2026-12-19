@@ -8,3 +8,9 @@ export const windowMenu: WindowMenuApi = {
   getState: () => window.electron.menu.getState(),
   onStateChange: (callback) => window.electron.menu.onStateChange(callback),
 };
+
+/** Enters fullscreen only when the window is not already in it. */
+export async function enterFullscreen() {
+  const { isFullScreen } = await windowMenu.getState();
+  if (!isFullScreen) await windowMenu.toggleFullscreen();
+}
