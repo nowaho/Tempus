@@ -1,7 +1,6 @@
 import {
   addDays,
   startOfDay,
-  startOfWeek,
   subDays,
   subMonths,
   subYears,
@@ -10,11 +9,11 @@ import type { PeriodRange } from "@/entities/Statistic";
 
 export type PeriodPresetId =
   | "today"
-  | "this-week"
   | "last-7-days"
+  | "last-14-days"
   | "last-30-days"
-  | "last-2-month"
-  | "last-6-month"
+  | "last-3-months"
+  | "last-6-months"
   | "last-year";
 
 export interface PeriodPreset {
@@ -28,6 +27,12 @@ function getTodayRangeEnd(now: Date): Date {
   return addDays(startOfDay(now), 1);
 }
 
+function getLastDaysRange(days: number, now = new Date()): PeriodRange {
+  const to = getTodayRangeEnd(now);
+  const from = subDays(to, days);
+  return { from: from.getTime(), to: to.getTime() };
+}
+
 export const PERIOD_PRESETS: PeriodPreset[] = [
   {
     id: "today",
@@ -39,44 +44,38 @@ export const PERIOD_PRESETS: PeriodPreset[] = [
     },
   },
   {
-    id: "this-week",
-    label: "This week",
-    getRange(now = new Date()) {
-      const from = startOfWeek(now, { weekStartsOn: 1 });
-      const to = addDays(from, 7);
-      return { from: from.getTime(), to: to.getTime() };
-    },
-  },
-  {
     id: "last-7-days",
     label: "Last 7 days",
     getRange(now = new Date()) {
-      const to = getTodayRangeEnd(now);
-      const from = subDays(to, 7);
-      return { from: from.getTime(), to: to.getTime() };
+      return getLastDaysRange(7, now);
+    },
+  },
+  {
+    id: "last-14-days",
+    label: "Last 14 days",
+    getRange(now = new Date()) {
+      return getLastDaysRange(14, now);
     },
   },
   {
     id: "last-30-days",
     label: "Last 30 days",
     getRange(now = new Date()) {
-      const to = getTodayRangeEnd(now);
-      const from = subDays(to, 30);
-      return { from: from.getTime(), to: to.getTime() };
+      return getLastDaysRange(30, now);
     },
   },
   {
-    id: "last-2-month",
-    label: "Last 2 month",
+    id: "last-3-months",
+    label: "Last 3 months",
     getRange(now = new Date()) {
-      const from = subMonths(startOfDay(now), 2);
+      const from = subMonths(startOfDay(now), 3);
       const to = getTodayRangeEnd(now);
       return { from: from.getTime(), to: to.getTime() };
     },
   },
   {
-    id: "last-6-month",
-    label: "Last 6 month",
+    id: "last-6-months",
+    label: "Last 6 months",
     getRange(now = new Date()) {
       const from = subMonths(startOfDay(now), 6);
       const to = getTodayRangeEnd(now);
