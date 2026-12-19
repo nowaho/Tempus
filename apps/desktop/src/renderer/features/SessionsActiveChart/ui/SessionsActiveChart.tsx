@@ -1,28 +1,19 @@
 import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import {
+  BarElement,
   CategoryScale,
   Chart as ChartJS,
-  Filler,
   LinearScale,
-  LineElement,
-  PointElement,
   Tooltip,
   type ChartOptions,
 } from "chart.js";
-import { Line } from "react-chartjs-2";
+import { Bar } from "react-chartjs-2";
 import { formatMinutes } from "@/shared/lib/utils/formatMinutes";
 import { useSessionsActiveChart } from "../model";
 import type { SessionsActiveChartProps } from "../model";
 
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Filler,
-  Tooltip,
-);
+ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip);
 
 const cssVar = (name: string, fallback: string) =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim() ||
@@ -72,22 +63,19 @@ export function SessionsActiveChart({
       datasets: [
         {
           data: items.map((item) => item.hours),
-          borderColor: CHART_THEME.line,
           backgroundColor: CHART_THEME.line,
-          borderWidth: 2.5,
-          tension: 0,
-          pointRadius: 0,
-          pointHoverRadius: 4,
-          pointHoverBackgroundColor: CHART_THEME.line,
-          pointHoverBorderColor: CHART_THEME.line,
-          fill: false,
+          hoverBackgroundColor: CHART_THEME.line,
+          borderRadius: 4,
+          borderSkipped: false,
+          barPercentage: 0.6,
+          categoryPercentage: 0.9,
         },
       ],
     }),
     [items],
   );
 
-  const options = useMemo<ChartOptions<"line">>(
+  const options = useMemo<ChartOptions<"bar">>(
     () => ({
       responsive: true,
       maintainAspectRatio: false,
@@ -155,7 +143,7 @@ export function SessionsActiveChart({
         "flex h-[300px] w-full min-w-0 flex-col rounded-[24px] border border-border bg-surface p-5 sm:p-6",
         className,
       )}
-      aria-label="Session activity by week"
+      aria-label="Session activity"
     >
       {error ? (
         <p className="flex min-h-0 flex-1 items-center justify-center text-sm text-[var(--foreground-secondary)]">
@@ -177,7 +165,7 @@ export function SessionsActiveChart({
           </div>
           {hasData ? (
             <div className="relative min-h-0 flex-1">
-              <Line data={data} options={options} />
+              <Bar data={data} options={options} />
             </div>
           ) : (
             <p className="flex min-h-0 flex-1 items-center justify-center text-sm text-[var(--foreground-secondary)]">

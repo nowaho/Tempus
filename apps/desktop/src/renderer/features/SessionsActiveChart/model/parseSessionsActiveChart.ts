@@ -9,7 +9,7 @@ import {
 import type { SessionsActiveChartItem } from "./types";
 
 const HOUR_MS = 60 * 60 * 1000;
-const MAX_DAY_SPAN = 7;
+const MAX_DAY_SPAN = 30;
 
 interface ChartBucket {
   label: string;
@@ -38,7 +38,7 @@ function getHourBuckets(range: PeriodRange): ChartBucket[] {
   return buckets;
 }
 
-/** Builds day buckets: one point per calendar day for short ranges. */
+/** Builds day buckets: one point per calendar day for ranges up to a month. */
 function getDayBuckets(range: PeriodRange): ChartBucket[] {
   const buckets: ChartBucket[] = [];
   let cursor = range.from;
@@ -56,7 +56,7 @@ function getDayBuckets(range: PeriodRange): ChartBucket[] {
   return buckets;
 }
 
-/** Builds week buckets: one point per 7 calendar days for long ranges. */
+/** Builds week buckets: one point per 7 calendar days for multi-month ranges. */
 function getWeekBuckets(range: PeriodRange): ChartBucket[] {
   const buckets: ChartBucket[] = [];
   let cursor = range.from;
@@ -89,7 +89,7 @@ function getBuckets(range: PeriodRange): ChartBucket[] {
  * Builds session-activity points for `range`: focus time (completed sessions,
  * pauses excluded, clipped to the period) and paused minutes per bucket.
  * Bucket granularity adapts to the period: hours for one day, days for up to
- * a week, weeks for longer ranges.
+ * a month, weeks for longer ranges.
  */
 export function parseSessionsActiveChart(
   sessions: readonly Session[],
