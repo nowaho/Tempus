@@ -45,7 +45,7 @@ export function ActivityPeriodStatistic({
           </div>
           <ActivityStatistic
             items={items}
-            className="h-[370px] max-h-[370px] w-full min-w-0 max-w-none flex-1 shrink rounded-none border-0 px-6"
+            className="h-[370px] max-h-[370px] w-full min-w-0 max-w-none flex-1 shrink rounded-none border-0 pl-10"
           />
         </div>
       )}
