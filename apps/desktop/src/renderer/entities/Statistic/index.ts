@@ -3,6 +3,7 @@ export { getLocalDayStarts } from "./model/days";
 export {
   getFocusIntervalsMs,
   getSessionFocusIntervals,
+  getSessionPausedMsInRange,
 } from "./model/focusIntervals";
 export type {
   FocusInterval,

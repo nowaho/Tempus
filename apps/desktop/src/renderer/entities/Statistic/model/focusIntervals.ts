@@ -65,3 +65,28 @@ export function getFocusIntervalsMs(
     0,
   );
 }
+
+/**
+ * Paused milliseconds of a completed session inside `range`, clipped to both
+ * the session bounds and the period.
+ */
+export function getSessionPausedMsInRange(
+  session: Session,
+  range: PeriodRange,
+): number {
+  if (session.endedAt === null) return 0;
+
+  const periodStart = Math.max(session.startedAt, range.from);
+  const periodEnd = Math.min(session.endedAt, range.to);
+  if (periodEnd <= periodStart) return 0;
+
+  return getSessionPauseIntervals(session).reduce(
+    (total, pause) =>
+      total +
+      Math.max(
+        0,
+        Math.min(periodEnd, pause.end) - Math.max(periodStart, pause.start),
+      ),
+    0,
+  );
+}
