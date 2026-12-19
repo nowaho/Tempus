@@ -2,11 +2,11 @@ import type { PeriodRange } from "@/entities/Statistic";
 import {
   useActivityDistribution,
   type ActivityAndTime,
-} from "@/features/activityDistribution";
+} from "@/features/statistic/activityDistribution";
 import {
   useActivityStatistic,
   type ActivityStatisticItem,
-} from "@/features/activityStatistic";
+} from "@/features/statistic/activityStatistic";
 
 export type ActivityPeriodRange = PeriodRange;
 

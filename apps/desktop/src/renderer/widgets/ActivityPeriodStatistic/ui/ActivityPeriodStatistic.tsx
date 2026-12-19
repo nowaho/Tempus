@@ -1,5 +1,5 @@
-import { ActivityDistribution } from "@/features/activityDistribution";
-import { ActivityStatistic } from "@/features/activityStatistic";
+import { ActivityDistribution } from "@/features/statistic/activityDistribution";
+import { ActivityStatistic } from "@/features/statistic/activityStatistic";
 import {
   useActivityPeriodStatistic,
   type ActivityPeriodRange,

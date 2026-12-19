@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { DatePeriodPicker } from "@/features/datePeriodPicker";
-import { AverageSessionStatistic } from "@/features/averageSessionStatistic";
-import { FocusIndexStatistic } from "@/features/focusIndexStatistic";
-import { MostActiveHoursStatistic } from "@/features/mostActiveHoursStatistic";
-import { SessionsActiveChart } from "@/features/SessionsActiveChart";
-import { SessionsCreatedStatistic } from "@/features/sessionsCreatedStatistic";
+import { DatePeriodPicker } from "@/features/statistic/datePeriodPicker";
+import { AverageSessionStatistic } from "@/features/statistic/averageSessionStatistic";
+import { FocusIndexStatistic } from "@/features/statistic/focusIndexStatistic";
+import { MostActiveHoursStatistic } from "@/features/statistic/mostActiveHoursStatistic";
+import { SessionsActiveChart } from "@/features/statistic/SessionsActiveChart";
+import { SessionsCreatedStatistic } from "@/features/statistic/sessionsCreatedStatistic";
 import { ActivityPeriodStatistic } from "@/widgets/ActivityPeriodStatistic";
 import { getDefaultPeriodRange } from "../model/getDefaultPeriodRange";
 
