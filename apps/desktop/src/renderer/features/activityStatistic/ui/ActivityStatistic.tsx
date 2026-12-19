@@ -67,7 +67,7 @@ export function ActivityStatistic({
       )}
 
       <Dialog open={showAllOpen} onOpenChange={setShowAllOpen}>
-        <DialogContent className="max-w-2xl border-0 p-0">
+        <DialogContent className="max-w-2xl border-0 p-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <div className="flex flex-col gap-6 p-6 sm:p-8">
             <header className="space-y-1 pr-8">
               <DialogTitle className="text-2xl font-bold">
