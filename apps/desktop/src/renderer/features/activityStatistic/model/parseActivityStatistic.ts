@@ -56,5 +56,7 @@ export function parseActivityStatistic(
     });
   }
 
+  items.sort((a, b) => b.totalMinutes - a.totalMinutes);
+
   return items;
 }
