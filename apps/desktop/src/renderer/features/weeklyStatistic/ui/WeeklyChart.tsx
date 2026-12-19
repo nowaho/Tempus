@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -17,30 +17,21 @@ const cssVar = (name: string, fallback: string) =>
   fallback;
 
 const CHART_THEME = {
+  line: cssVar("--chart-line", "#fafafa"),
   grid: cssVar("--chart-grid", "#262626"),
   tick: cssVar("--chart-tick", "#737373"),
   tooltipBg: cssVar("--chart-tooltip-bg", "#262626"),
   tooltipTitle: cssVar("--chart-tooltip-title", "#e5e5e5"),
-  bar: cssVar("--chart-bar", "#d9d9d9"),
-  barMuted: cssVar("--chart-bar-muted", "rgba(217, 217, 217, 0.5)"),
 };
 
 export interface WeeklyChartProps {
   labels: string[];
   hours: number[];
   barColor?: string;
-  barHoverColor?: string;
 }
 
-export function WeeklyChart({
-  labels,
-  hours,
-  barColor,
-  barHoverColor,
-}: WeeklyChartProps) {
-  const bar = barColor ?? CHART_THEME.bar;
-  const barMuted = barHoverColor ?? CHART_THEME.barMuted;
-  const [active, setActive] = useState<number | null>(null);
+export function WeeklyChart({ labels, hours, barColor }: WeeklyChartProps) {
+  const bar = barColor ?? CHART_THEME.line;
 
   const data = useMemo(
     () => ({
@@ -48,15 +39,17 @@ export function WeeklyChart({
       datasets: [
         {
           data: hours,
-          backgroundColor: hours.map((_, index) =>
-            index === active ? bar : barMuted,
-          ),
-          borderRadius: 2,
-          maxBarThickness: 50,
+          backgroundColor: bar,
+          hoverBackgroundColor: bar,
+          borderRadius: 4,
+          borderSkipped: false,
+          barPercentage: 0.6,
+          categoryPercentage: 0.9,
+          maxBarThickness: 28,
         },
       ],
     }),
-    [active, labels, hours, bar, barMuted],
+    [labels, hours, bar],
   );
 
   const options = useMemo<ChartOptions<"bar">>(
@@ -64,11 +57,6 @@ export function WeeklyChart({
       responsive: true,
       maintainAspectRatio: false,
       animation: { duration: 200 },
-      onHover: (event, elements) => {
-        setActive(elements.length ? elements[0].index : null);
-        const target = event.native?.target as HTMLElement | undefined;
-        if (target) target.style.cursor = elements.length ? "pointer" : "default";
-      },
       plugins: {
         legend: { display: false },
         tooltip: {
@@ -106,7 +94,7 @@ export function WeeklyChart({
   );
 
   return (
-      <div className="flex w-full min-w-0 flex-1 flex-col rounded-xl p-1 sm:p-2">
+    <div className="flex w-full min-w-0 flex-1 flex-col rounded-xl p-1 sm:p-2">
       <div className="relative min-h-[205px] w-full flex-1">
         <Bar data={data} options={options} />
       </div>
