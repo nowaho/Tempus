@@ -2,6 +2,7 @@ import { useState } from "react";
 import { DatePeriodPicker } from "@/features/datePeriodPicker";
 import { AverageSessionStatistic } from "@/features/averageSessionStatistic";
 import { FocusIndexStatistic } from "@/features/focusIndexStatistic";
+import { MostActiveHoursStatistic } from "@/features/mostActiveHoursStatistic";
 import { SessionsActiveChart } from "@/features/SessionsActiveChart";
 import { SessionsCreatedStatistic } from "@/features/sessionsCreatedStatistic";
 import { ActivityPeriodStatistic } from "@/widgets/ActivityPeriodStatistic";
@@ -28,6 +29,10 @@ function StatisticsPage() {
           className="max-w-[calc(25%-1.125rem)]"
         />
         <AverageSessionStatistic
+          range={range}
+          className="max-w-[calc(25%-1.125rem)]"
+        />
+        <MostActiveHoursStatistic
           range={range}
           className="max-w-[calc(25%-1.125rem)]"
         />
