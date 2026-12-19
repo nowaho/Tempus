@@ -75,7 +75,7 @@ export function SessionsActiveChart({
           borderColor: CHART_THEME.line,
           backgroundColor: CHART_THEME.line,
           borderWidth: 2.5,
-          tension: 0.4,
+          tension: 0,
           pointRadius: 0,
           pointHoverRadius: 4,
           pointHoverBackgroundColor: CHART_THEME.line,
