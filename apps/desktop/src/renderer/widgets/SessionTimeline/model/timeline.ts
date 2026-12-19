@@ -46,6 +46,30 @@ export function getWindow(range: TimelineRange, now: number, offset: number | nu
   return { start, end: start + duration };
 }
 
+/** How many ticks to skip between hour labels for the given range. */
+export function getTickLabelStep(range: TimelineRange) {
+  if (range === "8h") return 1;
+  if (range === "16h") return 2;
+  return 3;
+}
+
+/** Moves the visible window by `hours`, clamped to today's bounds. */
+export function getShiftedStart(
+  start: number,
+  end: number,
+  dayStart: number,
+  dayEnd: number,
+  hours: number,
+) {
+  const duration = end - start;
+  return Math.min(dayEnd - duration, Math.max(dayStart, start + hours * HOUR));
+}
+
+/** Positions a timestamp as a percentage of the visible window. */
+export function toPercent(time: number, start: number, end: number) {
+  return `${((time - start) / (end - start)) * 100}%`;
+}
+
 /** Clips sessions to the visible interval and assigns non-overlapping rows. */
 export function layoutSessions(sessions: Session[], start: number, end: number, now: number) {
   const rowEnds: number[] = [];
