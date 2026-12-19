@@ -1,12 +1,29 @@
 import type { ReactNode } from "react";
 import { ICONS } from "@/shared/model/icons";
-import { Button, Icon, Input, Label, RadioGroup, RadioGroupItem, Textarea } from "@/shared/ui";
 import {
+  Button,
+  ColorPicker,
+  ColorPickerArea,
+  ColorPickerAreaThumb,
+  ColorPickerContent,
+  ColorPickerControl,
+  ColorPickerInput,
+  ColorPickerSlider,
+  ColorPickerSwatchPreview,
+  ColorPickerTrigger,
+  ColorPickerView,
+  Icon,
+  Input,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  Label,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Textarea,
 } from "@/shared/ui";
 
 import { Controller } from "react-hook-form";
@@ -19,15 +36,6 @@ import {
   useActivityForm,
   type ActivityFormProps,
 } from "../model/useActivityForm";
-
-const colors = [
-  { value: "#3B82F6", name: "Blue" },
-  { value: "#22C55E", name: "Green" },
-  { value: "#EF4444", name: "Red" },
-  { value: "#A855F7", name: "Purple" },
-  { value: "#EAB308", name: "Yellow" },
-  { value: "#EC4899", name: "Pink" },
-];
 
 const fieldClass =
   "h-11 w-full rounded-xl border border-input bg-[var(--field-background)] px-3 text-sm text-foreground outline-none transition focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 placeholder:text-muted-foreground aria-invalid:border-destructive";
@@ -181,40 +189,64 @@ export function PlannedTime() {
 export function Color() {
   const { id, form, errors, isSubmitting } = useActivityFormContext();
   return (
-    <fieldset className="space-y-3">
-      <legend id={`${id}-color-label`} className="text-sm font-medium">
+    <div className="space-y-2">
+      <Label htmlFor={`${id}-color`} className="text-sm font-medium">
         Activity color
-      </legend>
+      </Label>
       <Controller
         control={form.control}
         name="color"
-        render={({ field }) => (
-          <RadioGroup
-            name={field.name}
-            value={field.value}
-            onValueChange={field.onChange}
-            onBlur={field.onBlur}
-            disabled={isSubmitting}
-            aria-labelledby={`${id}-color-label`}
-            aria-invalid={!!errors.color}
-            aria-describedby={errors.color ? `${id}-color-error` : undefined}
-            className="flex flex-wrap gap-3"
-          >
-            {colors.map((color, index) => (
-              <RadioGroupItem
-                key={color.value}
-                ref={index === 0 ? field.ref : undefined}
-                value={color.value}
-                aria-label={color.name}
-                style={{ backgroundColor: color.value }}
-                className="size-9 border-4 border-background ring-2 ring-transparent data-[state=checked]:ring-foreground [&_svg]:hidden"
-              />
-            ))}
-          </RadioGroup>
-        )}
+        render={({ field }) => {
+          const colorValue = /^#[0-9a-f]{6}$/i.test(field.value)
+            ? field.value
+            : "#3B82F6";
+          return (
+            <ColorPicker
+              value={colorValue}
+              onValueChange={({ value }) =>
+                field.onChange(value.toString("hex"))
+              }
+              onBlur={field.onBlur}
+              format="hsla"
+              disabled={isSubmitting}
+              invalid={!!errors.color}
+              className="w-full max-w-64"
+            >
+              <ColorPickerControl>
+                <InputGroup className="h-11 rounded-xl">
+                  <InputGroupAddon>
+                    <ColorPickerTrigger className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                      <ColorPickerSwatchPreview className="size-6 rounded-md" />
+                    </ColorPickerTrigger>
+                  </InputGroupAddon>
+                  <ColorPickerInput asChild>
+                    <InputGroupInput
+                      id={`${id}-color`}
+                      ref={field.ref}
+                      aria-label="Activity color"
+                      aria-invalid={!!errors.color}
+                      aria-describedby={
+                        errors.color ? `${id}-color-error` : undefined
+                      }
+                      className="font-mono uppercase"
+                    />
+                  </ColorPickerInput>
+                </InputGroup>
+              </ColorPickerControl>
+              <ColorPickerContent>
+                <ColorPickerArea>
+                  <ColorPickerAreaThumb />
+                </ColorPickerArea>
+                <ColorPickerView format="hsla">
+                  <ColorPickerSlider channel="hue" />
+                </ColorPickerView>
+              </ColorPickerContent>
+            </ColorPicker>
+          );
+        }}
       />
       <FieldError name="color" />
-    </fieldset>
+    </div>
   );
 }
 
