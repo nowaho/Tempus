@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { CalendarIcon, CheckIcon, ChevronDownIcon } from "lucide-react";
 import type { DateRange } from "react-day-picker";
 import type { PeriodRange } from "@/entities/Statistic";
@@ -34,6 +34,12 @@ export function DatePeriodPicker({
   const [draft, setDraft] = useState<DateRange | undefined>(() =>
     toDateRange(range),
   );
+  const draftRef = useRef<DateRange | undefined>(draft);
+
+  const updateDraft = (nextDraft: DateRange | undefined) => {
+    draftRef.current = nextDraft;
+    setDraft(nextDraft);
+  };
 
   const presetRanges = PERIOD_PRESETS.map((preset) => ({
     preset,
@@ -46,24 +52,29 @@ export function DatePeriodPicker({
 
   const handleOpenChange = (nextOpen: boolean) => {
     setOpen(nextOpen);
-    if (nextOpen) setDraft(toDateRange(range));
+
+    if (nextOpen) {
+      updateDraft(toDateRange(range));
+      return;
+    }
+
+    // Calendar edits are staged in `draft`; apply them only when the popover
+    // closes (outside click / blur / Escape), not on every day click.
+    const draftRange = draftRef.current;
+    const nextRange = draftRange ? fromDateRange(draftRange) : null;
+    if (nextRange && !isSamePeriodRange(nextRange, range)) {
+      onChange(nextRange);
+    }
   };
 
   const handlePresetClick = (nextRange: PeriodRange) => {
-    setDraft(toDateRange(nextRange));
+    updateDraft(toDateRange(nextRange));
     onChange(nextRange);
     setOpen(false);
   };
 
   const handleCalendarSelect = (nextDraft: DateRange | undefined) => {
-    setDraft(nextDraft);
-    if (!nextDraft?.from || !nextDraft.to) return;
-
-    const nextRange = fromDateRange(nextDraft);
-    if (!nextRange) return;
-
-    onChange(nextRange);
-    setOpen(false);
+    updateDraft(nextDraft);
   };
 
   return (
