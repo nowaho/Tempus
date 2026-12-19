@@ -1,6 +1,6 @@
 function Layout({children}: {children: React.ReactNode}) {
   return  (
-    <div className="flex flex-col h-screen bg-(image:--bg-linear-main) bg-cover bg-center bg-no-repeat bg-fixed">
+    <div className="flex flex-col h-screen bg-page">
       {children}
     </div>
     )

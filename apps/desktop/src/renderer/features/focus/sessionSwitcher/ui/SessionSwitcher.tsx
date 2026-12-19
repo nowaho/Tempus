@@ -47,7 +47,7 @@ export function SessionSwitcher({
         <SelectTrigger
           aria-label="Select or add session"
           title="Select or add session"
-          className="w-12 justify-center rounded-xl bg-[var(--custom-gray-800)] p-0 text-foreground transition-colors hover:bg-accent hover:text-accent-foreground data-[size=default]:h-12 data-[state=open]:border-ring dark:bg-[var(--custom-gray-800)] dark:hover:bg-accent [&>svg:last-child]:hidden"
+          className="w-12 justify-center rounded-xl bg-[var(--background)] p-0 text-foreground transition-colors hover:bg-accent hover:text-accent-foreground data-[size=default]:h-12 data-[state=open]:border-ring dark:bg-[var(--background)] dark:hover:bg-accent [&>svg:last-child]:hidden"
         >
           <Layers className="size-6 text-inherit" aria-hidden="true" />
         </SelectTrigger>
@@ -70,7 +70,7 @@ export function SessionSwitcher({
                 <span className="max-w-[240px] truncate font-semibold">
                   {session.title}
                 </span>
-                <span className="max-w-[240px] truncate text-xs text-[var(--custom-gray-400)]">
+                <span className="max-w-[240px] truncate text-xs text-[var(--foreground-secondary)]">
                   {session.activity?.name ?? "No activity"}
                 </span>
               </span>

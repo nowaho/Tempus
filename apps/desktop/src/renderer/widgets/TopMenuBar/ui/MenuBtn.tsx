@@ -14,9 +14,9 @@ export function MenuBtn({ onClick, children, role, label }: MenuBtnProps) {
       onClick={onClick}
       aria-label={label}
       className={`px-3 py-2 app-nodrag
-       ${role === "minimize" && "hover:bg-gray-900 text-white"} 
-       ${role === "toggleMaximize" && "hover:bg-gray-900 text-white"} 
-       ${role === "close" && "hover:bg-red-700 text-white"}
+       ${role === "minimize" && "hover:bg-[var(--titlebar-hover)] text-white"} 
+       ${role === "toggleMaximize" && "hover:bg-[var(--titlebar-hover)] text-white"} 
+       ${role === "close" && "hover:bg-[var(--titlebar-close-hover)] text-white"}
        `}
     >
       {children}

@@ -30,7 +30,7 @@ const colors = [
 ];
 
 const fieldClass =
-  "h-11 w-full rounded-xl border border-input bg-black/20 px-3 text-sm text-foreground outline-none transition focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 placeholder:text-muted-foreground aria-invalid:border-destructive";
+  "h-11 w-full rounded-xl border border-input bg-[var(--field-background)] px-3 text-sm text-foreground outline-none transition focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 placeholder:text-muted-foreground aria-invalid:border-destructive";
 
 export function Root({
   children,
@@ -228,7 +228,7 @@ export function Description() {
       <Textarea
         id={`${id}-description`}
         placeholder="What would you like to focus on?"
-        className="min-h-28 resize-y rounded-xl bg-black/20"
+        className="min-h-28 resize-y rounded-xl bg-[var(--field-background)]"
         aria-invalid={!!errors.description}
         aria-describedby={`${id}-description-error`}
         {...form.register("description")}

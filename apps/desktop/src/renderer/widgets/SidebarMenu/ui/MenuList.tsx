@@ -23,7 +23,7 @@ export function MenuList({
     <ul aria-label={title} className={`flex flex-col gap-[10px] ${className}`}>
       <li
         aria-hidden={compact || undefined}
-        className={`text-[16px] font-bold text-[var(--custom-gray-400)] uppercase ${compact ? "h-[24px]" : "px-[16px]"} ${divider ? "border-b border-[var(--custom-gray-400)] pb-2" : ""}`}
+        className={`text-[16px] font-bold text-[var(--foreground-secondary)] uppercase ${compact ? "h-[24px]" : "px-[16px]"} ${divider ? "border-b border-[var(--foreground-secondary)] pb-2" : ""}`}
       >
         {!compact && title}
       </li>

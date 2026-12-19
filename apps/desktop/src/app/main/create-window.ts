@@ -5,7 +5,7 @@ export function createWindow(): BrowserWindow {
   const win = new BrowserWindow({
     width: 800,
     height: 600,
-    backgroundColor: "#000",
+    backgroundColor: "#050505",
     show: false,
     frame: false,
     webPreferences: {

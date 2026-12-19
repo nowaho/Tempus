@@ -8,7 +8,7 @@ import {
 import type { ActivityStatisticItem } from "./types";
 
 const NO_ACTIVITY_ID = "__no_activity__";
-const NO_ACTIVITY_COLOR = "#6B7280";
+const NO_ACTIVITY_COLOR = "#737373";
 
 /**
  * Builds activity rows with focus time clipped to `range`.

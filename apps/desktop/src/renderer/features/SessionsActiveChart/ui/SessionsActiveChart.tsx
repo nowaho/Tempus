@@ -24,9 +24,18 @@ ChartJS.register(
   Tooltip,
 );
 
-const LINE_COLOR = "#22C55E";
-const GRID_COLOR = "#262626";
-const TICK_COLOR = "#737373";
+const cssVar = (name: string, fallback: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim() ||
+  fallback;
+
+const CHART_THEME = {
+  line: cssVar("--chart-line", "#fafafa"),
+  grid: cssVar("--chart-grid", "#262626"),
+  tick: cssVar("--chart-tick", "#737373"),
+  tooltipBg: cssVar("--chart-tooltip-bg", "#262626"),
+  tooltipTitle: cssVar("--chart-tooltip-title", "#e5e5e5"),
+};
+
 const Y_STEP_CANDIDATES = [1, 2, 4, 6, 12, 24, 60, 120];
 
 /** Picks an hour step that gives roughly 4–5 y-axis intervals. */
@@ -63,14 +72,14 @@ export function SessionsActiveChart({
       datasets: [
         {
           data: items.map((item) => item.hours),
-          borderColor: LINE_COLOR,
-          backgroundColor: LINE_COLOR,
+          borderColor: CHART_THEME.line,
+          backgroundColor: CHART_THEME.line,
           borderWidth: 2.5,
           tension: 0.4,
           pointRadius: 0,
           pointHoverRadius: 4,
-          pointHoverBackgroundColor: LINE_COLOR,
-          pointHoverBorderColor: LINE_COLOR,
+          pointHoverBackgroundColor: CHART_THEME.line,
+          pointHoverBorderColor: CHART_THEME.line,
           fill: false,
         },
       ],
@@ -87,9 +96,9 @@ export function SessionsActiveChart({
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: "#262626",
-          titleColor: "#e5e5e5",
-          bodyColor: "#e5e5e5",
+          backgroundColor: CHART_THEME.tooltipBg,
+          titleColor: CHART_THEME.tooltipTitle,
+          bodyColor: CHART_THEME.tooltipTitle,
           displayColors: false,
           callbacks: {
             title: (contexts) =>
@@ -113,7 +122,7 @@ export function SessionsActiveChart({
           grid: { display: false },
           border: { display: false },
           ticks: {
-            color: TICK_COLOR,
+            color: CHART_THEME.tick,
             font: { size: 12 },
             maxRotation: 0,
             autoSkip: true,
@@ -122,11 +131,11 @@ export function SessionsActiveChart({
         y: {
           min: 0,
           max: yMax,
-          grid: { color: GRID_COLOR },
+          grid: { color: CHART_THEME.grid },
           border: { display: false },
           ticks: {
             stepSize: yStep,
-            color: TICK_COLOR,
+            color: CHART_THEME.tick,
             font: { size: 12 },
             callback: (value) => `${value}h`,
           },
@@ -143,26 +152,26 @@ export function SessionsActiveChart({
   return (
     <section
       className={twMerge(
-        "flex h-[300px] w-full min-w-0 flex-col rounded-[24px] border border-border p-5 sm:p-6",
+        "flex h-[300px] w-full min-w-0 flex-col rounded-[24px] border border-border bg-surface p-5 sm:p-6",
         className,
       )}
       aria-label="Session activity by week"
     >
       {error ? (
-        <p className="flex min-h-0 flex-1 items-center justify-center text-sm text-[var(--custom-gray-400)]">
+        <p className="flex min-h-0 flex-1 items-center justify-center text-sm text-[var(--foreground-secondary)]">
           Could not load session activity.
         </p>
       ) : isLoading ? (
-        <p className="flex min-h-0 flex-1 items-center justify-center text-sm text-[var(--custom-gray-400)]">
+        <p className="flex min-h-0 flex-1 items-center justify-center text-sm text-[var(--foreground-secondary)]">
           Loading session activity...
         </p>
       ) : (
         <>
           <div className="mb-2 flex items-center justify-between gap-4">
-            <p className="text-sm text-[var(--custom-gray-400)]">
+            <p className="text-sm text-[var(--foreground-secondary)]">
               Session activity
             </p>
-            <p className="text-sm text-[var(--custom-gray-400)]">
+            <p className="text-sm text-[var(--foreground-secondary)]">
               Paused: {formatMinutes(totalPauseMinutes)}
             </p>
           </div>
@@ -171,7 +180,7 @@ export function SessionsActiveChart({
               <Line data={data} options={options} />
             </div>
           ) : (
-            <p className="flex min-h-0 flex-1 items-center justify-center text-sm text-[var(--custom-gray-400)]">
+            <p className="flex min-h-0 flex-1 items-center justify-center text-sm text-[var(--foreground-secondary)]">
               No session activity yet.
             </p>
           )}

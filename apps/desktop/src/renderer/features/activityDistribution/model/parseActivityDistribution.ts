@@ -8,7 +8,7 @@ import {
 import type { ActivityAndTime } from "./types";
 
 const NO_ACTIVITY_ID = "__no_activity__";
-const NO_ACTIVITY_COLOR = "#6B7280";
+const NO_ACTIVITY_COLOR = "#737373";
 
 /**
  * Builds chart slices with focus time (in minutes) clipped to `range`.

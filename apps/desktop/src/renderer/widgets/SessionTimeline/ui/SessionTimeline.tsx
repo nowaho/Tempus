@@ -33,9 +33,9 @@ function SessionBar({ item, now, onSessionClick }: { item: TimelineItem; now: nu
           onClick={() => onSessionClick?.(session)}
           aria-label={`${session.title}, ${formatDate(session.startedAt)}`}
           className="absolute z-10 h-7 overflow-hidden rounded-lg px-2 text-left text-xs font-semibold text-white shadow-sm focus-visible:z-30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          style={{ left: `${left}%`, width: `${width}%`, top: row * ROW_HEIGHT, backgroundColor: session.activity?.color || "#6b7280" }}
+          style={{ left: `${left}%`, width: `${width}%`, top: row * ROW_HEIGHT, backgroundColor: session.activity?.color || "#737373" }}
         >
-          <span className="block truncate [text-shadow:0_1px_3px_rgb(0_0_0/80%)]">{session.title}</span>
+          <span className="block truncate [text-shadow:var(--text-shadow-on-color)]">{session.title}</span>
         </button>
       </TooltipTrigger>
       <TooltipContent>
@@ -160,8 +160,8 @@ export function SessionTimeline({
               </p>
             )}
             {now >= start && now <= end && (
-              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-20 border-l border-red-500" style={{ left: pct(now) }}>
-                <span className="absolute -top-6 right-0 rounded bg-red-500 px-1 py-0.5 text-[10px] font-semibold text-white">{formatClockTime(now)}</span>
+              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-20 border-l border-danger" style={{ left: pct(now) }}>
+                <span className="absolute -top-6 right-0 rounded bg-danger px-1 py-0.5 text-[10px] font-semibold text-white">{formatClockTime(now)}</span>
               </div>
             )}
           </div>

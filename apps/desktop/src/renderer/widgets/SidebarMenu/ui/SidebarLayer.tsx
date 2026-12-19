@@ -9,7 +9,7 @@ export function SidebarMenuLayer({
     <aside
       className={`${compact ? "w-[88px] min-w-[88px] px-[12px]" : "w-[250px] min-w-[250px] px-[20px]"} h-full shrink-0 motion-safe:transition-[width,min-width,padding] motion-safe:duration-200
     pt-[25px] pb-[20px] gap-[35px] rounded-[30px]
-    bg-[var(--custom-gray-700)]/30
+    bg-[var(--card)]/30
     glass-effect
     flex flex-col
     overflow-x-hidden

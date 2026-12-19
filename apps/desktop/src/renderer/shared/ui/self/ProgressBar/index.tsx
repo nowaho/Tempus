@@ -11,7 +11,7 @@ export function ProgressBar({
   percent,
   label = "Progress",
   className = "",
-  color = "#22C55E",
+  color = "var(--progress-default)",
   size = "medium",
 }: ProgressBarProps) {
   const clampedPercent = Number.isFinite(percent)
@@ -27,9 +27,9 @@ export function ProgressBar({
       aria-valuenow={Math.round(clampedPercent)}
       aria-valuemin={0}
       aria-valuemax={100}
-      className={`w-full rounded-full bg-neutral-900 ${className}`}
+      className={`w-full rounded-full bg-[var(--progress-track)] ${className}`}
     >
-      <div className={`${sizeClass} rounded-full bg-neutral-800`}>
+      <div className={`${sizeClass} rounded-full bg-[var(--progress-inner)]`}>
         <div
           className="h-full rounded-full transition-all duration-500"
           style={{ width: `${clampedPercent}%`, backgroundColor: color }}

@@ -70,7 +70,7 @@ export function ActivitySelectInput({
           aria-describedby={error ? errorId : undefined}
           className={twMerge(
             inline
-              ? "gap-3 rounded-2xl bg-[var(--custom-gray-800)] px-[26px] text-[16px] font-bold"
+              ? "gap-3 rounded-2xl bg-[var(--background)] px-[26px] text-[16px] font-bold"
               : "w-full",
             triggerClassName,
           )}

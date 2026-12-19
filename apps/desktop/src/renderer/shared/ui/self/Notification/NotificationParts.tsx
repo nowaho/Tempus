@@ -44,23 +44,23 @@ const TYPE_STYLES: Record<
   }
 > = {
   success: {
-    container: "border-emerald-500/35",
-    iconWrapper: "bg-emerald-500/15 text-emerald-400",
+    container: "border-border",
+    iconWrapper: "bg-secondary/40 text-foreground-secondary",
     Icon: CheckCircle2,
   },
   error: {
-    container: "border-red-500/35",
-    iconWrapper: "bg-red-500/15 text-red-400",
+    container: "border-danger/35",
+    iconWrapper: "bg-danger/15 text-danger-strong",
     Icon: CircleAlert,
   },
   warning: {
-    container: "border-yellow-500/35",
-    iconWrapper: "bg-yellow-500/15 text-yellow-400",
+    container: "border-border",
+    iconWrapper: "bg-secondary/40 text-foreground-secondary",
     Icon: AlertTriangle,
   },
   info: {
-    container: "border-blue-500/35",
-    iconWrapper: "bg-blue-500/15 text-blue-400",
+    container: "border-border",
+    iconWrapper: "bg-secondary/40 text-foreground-secondary",
     Icon: Info,
   },
 };
@@ -125,7 +125,7 @@ export function NotificationItem({
       role={type === "error" || type === "warning" ? "alert" : "status"}
       aria-live={type === "error" ? "assertive" : "polite"}
       className={cn(
-        "flex w-full items-start gap-3 rounded-2xl border bg-[#242424]/95 px-4 py-3.5 text-foreground shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl",
+        "flex w-full items-start gap-3 rounded-2xl border bg-surface-elevated/95 px-4 py-3.5 text-foreground shadow-[var(--shadow-toast)] backdrop-blur-xl",
         // Disable pointer events during exit so fading toasts never intercept clicks behind them.
         status === "exiting" ? "pointer-events-none" : "pointer-events-auto",
         typeStyle.container,

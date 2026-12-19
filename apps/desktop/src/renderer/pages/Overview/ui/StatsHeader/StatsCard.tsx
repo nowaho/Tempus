@@ -15,7 +15,7 @@ export function StatsCard({ icon, title, contain, className }: StatsCardProps) {
     >
       {icon && <Icon name={icon} width={60} height={60} />}
       <div className="flex flex-col gap-[4px] ">
-        <p className="text-[var(--custom-gray-400)] text-[16px]">{title} </p>
+        <p className="text-[var(--foreground-secondary)] text-[16px]">{title} </p>
         <p className=" text-[33px] font-bold">{contain} </p>
       </div>
     </article>

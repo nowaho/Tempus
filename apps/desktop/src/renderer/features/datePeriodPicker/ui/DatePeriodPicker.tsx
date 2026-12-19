@@ -72,14 +72,14 @@ export function DatePeriodPicker({
         <Button
           variant="outline"
           className={cn(
-            "relative min-w-[260px] justify-center rounded-2xl border-border bg-[var(--custom-gray-700)]/50 px-10 py-2.5 text-center text-base font-normal text-foreground hover:bg-[var(--custom-gray-600)]",
+            "relative min-w-[260px] justify-center rounded-2xl border-border bg-surface px-10 py-2.5 text-center text-base font-normal text-foreground hover:bg-[var(--secondary)]",
             className,
           )}
           aria-label={`Statistics period: ${triggerLabel}`}
         >
-          <CalendarIcon className="absolute left-4 size-4 text-[var(--custom-gray-400)]" />
+          <CalendarIcon className="absolute left-4 size-4 text-[var(--foreground-secondary)]" />
           <span className="truncate">{triggerLabel}</span>
-          <ChevronDownIcon className="absolute right-4 size-4 text-[var(--custom-gray-400)]" />
+          <ChevronDownIcon className="absolute right-4 size-4 text-[var(--foreground-secondary)]" />
         </Button>
       </PopoverTrigger>
 

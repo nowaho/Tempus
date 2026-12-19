@@ -41,7 +41,7 @@ export function SessionTimerControls({ className }: { className?: string }) {
         size="md"
         type="button"
         onClick={stop}
-        className="px-5 py-2.5 text-sm font-semibold text-red-300 hover:bg-red-500/10"
+        className="px-5 py-2.5 text-sm font-semibold text-danger-soft hover:bg-danger/10"
       >
         <span aria-hidden="true">■</span> Stop
       </Button>

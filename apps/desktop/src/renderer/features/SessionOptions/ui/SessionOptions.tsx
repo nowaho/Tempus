@@ -54,7 +54,7 @@ export function SessionOptions({
             >
               <Pencil size={14} aria-hidden="true" /> Edit session
             </DropdownMenu.Item>
-            <DropdownMenu.Item className={itemClass + " text-red-400"} onSelect={deleteMut}>
+            <DropdownMenu.Item className={itemClass + " text-destructive"} onSelect={deleteMut}>
               <Trash size={14} aria-hidden="true"/> Delete Session
             </DropdownMenu.Item>
           </DropdownMenu.Content>

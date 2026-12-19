@@ -6,7 +6,7 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        black: "bg-[var(--custom-gray-800)] text-foreground hover:bg-secondary",
+        black: "bg-[var(--background)] text-foreground hover:bg-secondary",
         white:
           "bg-primary font-semibold text-primary-foreground hover:opacity-90",
         destructive:
@@ -33,7 +33,7 @@ export const buttonVariants = cva(
       {
         variant: "black",
         size: "md",
-        className: "border border-[var(--custom-gray-400)]",
+        className: "border border-[var(--foreground-secondary)]",
       },
       { variant: "white", size: "md", className: "px-5 py-3" },
     ],

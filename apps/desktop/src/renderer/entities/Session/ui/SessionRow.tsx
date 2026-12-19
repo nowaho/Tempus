@@ -31,7 +31,7 @@ export function SessionRow({
         <div
           className="flex min-w-0 items-center gap-2 border-l-[3px] pl-2"
           style={{
-            borderLeftColor: activity?.color ?? "var(--custom-gray-400)",
+            borderLeftColor: activity?.color ?? "var(--foreground-secondary)",
           }}
         >
           {activity && (
@@ -61,7 +61,7 @@ export function SessionRow({
         <OverflowText text={fullTime}>
           {time}
           {total !== null && (
-            <span className="text-[var(--custom-gray-400)]"> ({percent}%)</span>
+            <span className="text-[var(--foreground-secondary)]"> ({percent}%)</span>
           )}
         </OverflowText>
         {renderActions?.(session, summary)}

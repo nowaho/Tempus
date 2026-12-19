@@ -30,7 +30,7 @@ export function FullscreenToggle() {
         aria-pressed={isFullScreen}
         title={label}
         onClick={toggleFullscreen}
-        className="size-12 rounded-xl bg-[var(--custom-gray-800)] text-foreground [&_svg]:size-6"
+        className="size-12 rounded-xl bg-[var(--background)] text-foreground [&_svg]:size-6"
       >
         <ToggleIcon aria-hidden="true" />
       </Button>

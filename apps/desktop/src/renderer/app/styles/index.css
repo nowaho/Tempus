@@ -4,6 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-white: var(--palette-white);
+  --color-black: var(--palette-black);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -22,39 +24,146 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-page: var(--page-background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-danger: var(--danger);
+  --color-danger-strong: var(--danger-strong);
+  --color-danger-soft: var(--danger-soft);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/*
+ * ============================================================================
+ *  DESIGN TOKENS — single source of truth for every UI color in the app.
+ * ============================================================================
+ *  Design palette: grayscale (black / white / grays) + red for danger only.
+ *  Every other color in the app comes from activity data (arbitrary per-activity
+ *  colors chosen by the user) and is NOT part of this palette.
+ *
+ *  Layer 1: raw palette  (--palette-*)  -> never used directly in components
+ *  Layer 2: semantic     (--background, --surface, --chart-*, ...)
+ *  Layer 3: Tailwind     (see `@theme inline` above -> bg-surface, ...)
+ *
+ *  JS/canvas colors (Chart.js) read the `--chart-*` variables at runtime from
+ *  the chart components (canvas cannot resolve CSS classes/vars directly).
+ *
+ *  When adding a new color: add a palette value here, then expose it through a
+ *  semantic token. Do not hardcode hex values in components.
+ * ============================================================================
+ */
 :root {
   color-scheme: dark;
   --radius: 0.625rem;
-  --background: #1f1f1f;
-  --foreground: #fafafa;
-  --card: #282828;
-  --card-foreground: #fafafa;
-  --popover: #282828;
-  --popover-foreground: #fafafa;
-  --primary: #fafafa;
-  --primary-foreground: #171717;
-  --secondary: #303030;
-  --secondary-foreground: #fafafa;
-  --muted: #303030;
-  --muted-foreground: #a3a3a3;
-  --accent: #303030;
-  --accent-foreground: #fafafa;
-  --destructive: #f87171;
-  --border: #404040;
-  --input: #404040;
-  --ring: #a3a3a3;
-  --bg-linear-main: linear-gradient(160deg, #000000 0%, #202020 100%);
-  --custom-black-900: #000000;
-  --custom-gray-400:#7E7E7E;
-  --custom-gray-600: #303030;
-  --custom-gray-700: #282828;
-  --custom-gray-800: #1F1F1F;
+
+  /* ---------------------------------------------------------------------- */
+  /* Layer 1 — raw palette                                                  */
+  /* ---------------------------------------------------------------------- */
+  --palette-black: #000000;
+  --palette-white: #ffffff;
+
+  /* Neutrals (dark theme ramp) */
+  --palette-gray-950: #050505; /* page background            */
+  --palette-gray-900: #0b0b0b; /* flat card surface          */
+  --palette-gray-850: #171717; /* raised surface / hover     */
+  --palette-gray-800: #1f1f1f; /* default app surface        */
+  --palette-gray-750: #242424; /* elevated surface (toasts)  */
+  --palette-gray-700: #262626; /* chart grid / tooltip       */
+  --palette-gray-650: #282828; /* card / popover             */
+  --palette-gray-600: #303030; /* secondary / accent         */
+  --palette-gray-500: #404040; /* borders / inputs           */
+  --palette-gray-450: #555555; /* scrollbar thumb            */
+  --palette-gray-400: #737373; /* chart ticks                */
+  --palette-gray-350: #777777; /* scrollbar thumb hover      */
+  --palette-gray-300: #7e7e7e; /* secondary text             */
+  --palette-gray-200: #a3a3a3; /* muted text                 */
+  --palette-gray-150: #d9d9d9; /* chart bars                 */
+  --palette-gray-100: #e5e5e5; /* tooltip title              */
+  --palette-gray-50: #fafafa;  /* primary text               */
+
+  /* Red — used only for danger/destructive states */
+  --palette-red-700: #b91c1c;
+  --palette-red-500: #ef4444;
+  --palette-red-400: #f87171;
+  --palette-red-300: #fca5a5;
+
+  /* ---------------------------------------------------------------------- */
+  /* Layer 2 — semantic tokens                                              */
+  /* ---------------------------------------------------------------------- */
+
+  /* Surfaces */
+  --page-background: var(--palette-gray-950);
+  --background: var(--palette-gray-800);
+  --card: var(--palette-gray-650);
+  --popover: var(--palette-gray-650);
+  --surface: var(--palette-gray-900);
+  --surface-elevated: var(--palette-gray-750);
+  --titlebar: var(--palette-black);
+  --titlebar-hover: var(--palette-gray-850);
+  --titlebar-close-hover: var(--palette-red-700);
+  --field-background: rgb(0 0 0 / 0.2);
+  --overlay: rgb(0 0 0 / 0.7);
+
+  /* Text */
+  --foreground: var(--palette-gray-50);
+  --card-foreground: var(--palette-gray-50);
+  --popover-foreground: var(--palette-gray-50);
+  --primary: var(--palette-gray-50);
+  --primary-foreground: var(--palette-gray-850);
+  --secondary-foreground: var(--palette-gray-50);
+  --muted-foreground: var(--palette-gray-200);
+  --accent-foreground: var(--palette-gray-50);
+  --foreground-secondary: var(--palette-gray-300);
+
+  /* Interactive */
+  --secondary: var(--palette-gray-600);
+  --muted: var(--palette-gray-600);
+  --accent: var(--palette-gray-600);
+  --border: var(--palette-gray-500);
+  --border-subtle: var(--palette-gray-600);
+  --input: var(--palette-gray-500);
+  --ring: var(--palette-gray-200);
+
+  /* Danger (the only non-gray UI color) */
+  --destructive: var(--palette-red-400);
+  --destructive-foreground: var(--palette-gray-50);
+  --danger: var(--palette-red-500);
+  --danger-strong: var(--palette-red-400);
+  --danger-soft: var(--palette-red-300);
+
+  /* Progress */
+  --progress-track: var(--palette-gray-850);
+  --progress-inner: var(--palette-gray-700);
+  --progress-default: var(--palette-gray-200);
+
+  /* Charts (Chart.js reads these from JS via getComputedStyle) */
+  --chart-line: var(--foreground);
+  --chart-grid: var(--palette-gray-700);
+  --chart-tick: var(--palette-gray-400);
+  --chart-tooltip-bg: var(--palette-gray-700);
+  --chart-tooltip-title: var(--palette-gray-100);
+  --chart-tooltip-body: var(--palette-gray-200);
+  --chart-bar: var(--palette-gray-150);
+  --chart-bar-muted: rgba(217, 217, 217, 0.5);
+
+  /* Switch */
+  --switch-border: var(--palette-white);
+  --switch-on: var(--palette-white);
+  --switch-off: var(--palette-black);
+  --switch-thumb-on: var(--palette-black);
+  --switch-thumb-off: var(--palette-white);
+
+  /* Effects */
+  --shadow-color: var(--palette-black);
+  --shadow-toast: 0 12px 32px rgb(0 0 0 / 0.45);
+  --text-shadow-on-color: 0 1px 3px rgb(0 0 0 / 0.8);
+  --scrollbar-thumb: var(--palette-gray-450);
+  --scrollbar-thumb-hover: var(--palette-gray-350);
 }
 
 @theme {
@@ -77,7 +186,7 @@
   }
   * {
     scrollbar-width: thin;
-    scrollbar-color: #555 transparent;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
   }
 
   ::-webkit-scrollbar {
@@ -90,12 +199,12 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #555;
+    background: var(--scrollbar-thumb);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #777;
+    background: var(--scrollbar-thumb-hover);
   }
 
   ::-webkit-scrollbar-button {
@@ -118,22 +227,22 @@
 
 
 }
-/*box-shadow: inset 10px -10px 10px var(--custom-black-900);*/
+/*box-shadow: inset 10px -10px 10px var(--shadow-color);*/
 @utility glass-effect {
-  @apply backdrop-blur-[20px] border border-[var(--custom-gray-600)] shadow-[inset_10px_-10px_40px_var(--custom-black-900)]/20;
+  @apply backdrop-blur-[20px] border border-[var(--border-subtle)] shadow-[inset_10px_-10px_40px_var(--shadow-color)]/20;
 }
 
 @utility c-border-t {
-  border-top: 1px solid var(--custom-gray-600);
+  border-top: 1px solid var(--border-subtle);
 }
 @utility c-border-l {
-  border-left: 1px solid var(--custom-gray-600);
+  border-left: 1px solid var(--border-subtle);
 }
 @utility c-border-b {
-  border-bottom: 1px solid var(--custom-gray-600);
+  border-bottom: 1px solid var(--border-subtle);
 }
 @utility c-border-r {
-  border-right: 1px solid var(--custom-gray-600);
+  border-right: 1px solid var(--border-subtle);
 }
 
 @utility app-drag {

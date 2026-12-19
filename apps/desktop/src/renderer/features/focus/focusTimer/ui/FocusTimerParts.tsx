@@ -57,7 +57,7 @@ export function PauseDuration({ className }: {className?: string}) {
   return (
     <p
       className={twMerge(
-        "pointer-events-none text-[16px] text-[var(--custom-gray-400)]",
+        "pointer-events-none text-[16px] text-[var(--foreground-secondary)]",
         className,
       )}
     >

@@ -41,7 +41,7 @@ export function ActivityProgressBar({
         <p className="w-[3.25rem] shrink-0 text-[18px] font-bold leading-none tabular-nums">
           {percentText}
         </p>
-        <p className="w-[10rem] shrink-0 whitespace-nowrap text-[14px] leading-none text-[var(--custom-gray-400)] tabular-nums">
+        <p className="w-[10rem] shrink-0 whitespace-nowrap text-[14px] leading-none text-[var(--foreground-secondary)] tabular-nums">
           {timeLabel}
         </p>
       </div>
@@ -53,7 +53,7 @@ export function ActivityProgressBar({
       <div className="flex min-w-0 w-full flex-col gap-2">
         <p className="truncate">
           {label}{" "}
-          <span className="text-[var(--custom-gray-400)]"> {timeLabel}</span>
+          <span className="text-[var(--foreground-secondary)]"> {timeLabel}</span>
         </p>
         <ProgressBar percent={percent ?? 0} color={color} label={label} />
       </div>

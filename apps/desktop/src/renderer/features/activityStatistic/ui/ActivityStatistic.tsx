@@ -46,7 +46,7 @@ export function ActivityStatistic({
       )}
     >
       {displayedItems.length === 0 ? (
-        <p className="flex min-h-0 flex-1 items-center justify-center text-sm text-[var(--custom-gray-400)]">
+        <p className="flex min-h-0 flex-1 items-center justify-center text-sm text-[var(--foreground-secondary)]">
           No activity data yet.
         </p>
       ) : (
@@ -60,7 +60,7 @@ export function ActivityStatistic({
           variant="outline"
           size="none"
           onClick={() => setShowAllOpen(true)}
-          className="absolute bottom-[3px] left-1/2 -translate-x-1/2 rounded-xl border-border px-4 py-1 text-sm leading-none text-[var(--custom-gray-400)] hover:bg-secondary hover:text-foreground"
+          className="absolute bottom-[3px] left-1/2 -translate-x-1/2 rounded-xl border-border px-4 py-1 text-sm leading-none text-[var(--foreground-secondary)] hover:bg-secondary hover:text-foreground"
         >
           Show all ({items.length})
         </Button>

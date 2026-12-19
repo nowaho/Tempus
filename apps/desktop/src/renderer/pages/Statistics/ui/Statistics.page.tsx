@@ -9,7 +9,7 @@ function StatisticsPage() {
 
   return (
     <main
-      className="flex h-full min-h-0 w-full min-w-0 flex-col gap-6 overflow-y-auto pr-1 text-foreground"
+      className="flex w-full min-w-0 flex-col gap-6 text-foreground"
       aria-labelledby="statistics-title"
     >
       <div className="sticky top-0 z-10 flex w-full justify-center rounded-2xl py-z">

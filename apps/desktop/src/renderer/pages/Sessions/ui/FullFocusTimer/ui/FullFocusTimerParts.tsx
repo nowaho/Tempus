@@ -55,7 +55,7 @@ export function FormVisibleSwitcher() {
       aria-expanded={showForm}
       title={label}
       onClick={() => setShowForm(!showForm)}
-      className="size-12 rounded-xl bg-[var(--custom-gray-800)] text-foreground [&_svg]:size-6"
+      className="size-12 rounded-xl bg-[var(--background)] text-foreground [&_svg]:size-6"
     >
       <ToggleIcon aria-hidden="true" />
     </Button>

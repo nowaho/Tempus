@@ -17,7 +17,7 @@ export function ActivityPlanList({
 
   if (displayedItems.length === 0) {
     return (
-      <p className="flex min-h-[120px] flex-1 items-center justify-center text-sm text-[var(--custom-gray-400)]">
+      <p className="flex min-h-[120px] flex-1 items-center justify-center text-sm text-[var(--foreground-secondary)]">
         No activity data yet.
       </p>
     );
@@ -52,7 +52,7 @@ export function ActivityPlanList({
       {ListItems.length > 4 && (
         <Link
           to="/activities"
-          className={`flex shrink-0 justify-center px-[20px] py-[10px] text-sm text-[var(--custom-gray-400)] ${actionClassName}`}
+          className={`flex shrink-0 justify-center px-[20px] py-[10px] text-sm text-[var(--foreground-secondary)] ${actionClassName}`}
         >
           Show more
         </Link>

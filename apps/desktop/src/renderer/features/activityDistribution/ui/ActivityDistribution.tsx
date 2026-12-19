@@ -12,14 +12,17 @@ import type { ActivityDistributionProps } from "../model";
 
 ChartJS.register(ArcElement, Tooltip);
 
-const FALLBACK_COLORS = [
-  "#22C55E",
-  "#D4D400",
-  "#F472B6",
-  "#0EA5E9",
-  "#A78BFA",
-  "#FDBA74",
-];
+const cssVar = (name: string, fallback: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim() ||
+  fallback;
+
+const NO_ACTIVITY_COLOR = "#737373";
+
+const CHART_THEME = {
+  tooltipBg: cssVar("--chart-tooltip-bg", "#262626"),
+  tooltipTitle: cssVar("--chart-tooltip-title", "#e5e5e5"),
+  tooltipBody: cssVar("--chart-tooltip-body", "#a3a3a3"),
+};
 
 const totalHoursFormatter = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0,
@@ -36,9 +39,9 @@ export function ActivityDistribution({
       activitiesAndTime
         .filter((item) => item.time > 0)
         .sort((a, b) => b.time - a.time)
-        .map((item, index) => ({
+        .map((item) => ({
           ...item,
-          color: item.color ?? FALLBACK_COLORS[index % FALLBACK_COLORS.length],
+          color: item.color ?? NO_ACTIVITY_COLOR,
         })),
     [activitiesAndTime],
   );
@@ -69,13 +72,13 @@ export function ActivityDistribution({
     () => ({
       responsive: true,
       maintainAspectRatio: false,
-      cutout: "68%",
+      cutout: "72%",
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: "#282828",
-          titleColor: "#FAFAFA",
-          bodyColor: "#A3A3A3",
+          backgroundColor: CHART_THEME.tooltipBg,
+          titleColor: CHART_THEME.tooltipTitle,
+          bodyColor: CHART_THEME.tooltipBody,
           displayColors: false,
           callbacks: {
             title: (contexts) =>
@@ -104,19 +107,19 @@ export function ActivityDistribution({
       aria-label="Activity time distribution"
     >
       {hasData ? (
-        <div className="relative aspect-square h-full max-h-[350px] w-full max-w-[350px]">
+        <div className="relative aspect-square h-full max-h-[310px] w-full max-w-[310px]">
           <Doughnut data={chartData} options={chartOptions} />
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-            <p className="text-[36px] font-bold leading-none tracking-tight">
+            <p className="text-[30px] font-bold leading-none tracking-tight">
               {totalHoursFormatter.format(Math.round(totalTime / 60))}
             </p>
-            <p className="mt-1 text-[15px] text-[var(--custom-gray-400)]">
+            <p className="mt-1 text-[13px] text-[var(--foreground-secondary)]">
               {centerLabel}
             </p>
           </div>
         </div>
       ) : (
-        <p className="text-sm text-[var(--custom-gray-400)]">
+        <p className="text-sm text-[var(--foreground-secondary)]">
           No activity data yet.
         </p>
       )}

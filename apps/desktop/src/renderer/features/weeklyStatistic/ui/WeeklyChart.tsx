@@ -12,6 +12,19 @@ import { formatMinutes } from "@/shared/lib/utils/formatMinutes";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip);
 
+const cssVar = (name: string, fallback: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim() ||
+  fallback;
+
+const CHART_THEME = {
+  grid: cssVar("--chart-grid", "#262626"),
+  tick: cssVar("--chart-tick", "#737373"),
+  tooltipBg: cssVar("--chart-tooltip-bg", "#262626"),
+  tooltipTitle: cssVar("--chart-tooltip-title", "#e5e5e5"),
+  bar: cssVar("--chart-bar", "#d9d9d9"),
+  barMuted: cssVar("--chart-bar-muted", "rgba(217, 217, 217, 0.5)"),
+};
+
 export interface WeeklyChartProps {
   labels: string[];
   hours: number[];
@@ -19,15 +32,14 @@ export interface WeeklyChartProps {
   barHoverColor?: string;
 }
 
-const BAR = "rgba(217, 217, 217, 1)";
-const BAR_HOVER = "rgba(217, 217, 217, 0.5)";
-
 export function WeeklyChart({
   labels,
   hours,
-  barColor = BAR,
-  barHoverColor = BAR_HOVER,
+  barColor,
+  barHoverColor,
 }: WeeklyChartProps) {
+  const bar = barColor ?? CHART_THEME.bar;
+  const barMuted = barHoverColor ?? CHART_THEME.barMuted;
   const [active, setActive] = useState<number | null>(null);
 
   const data = useMemo(
@@ -37,14 +49,14 @@ export function WeeklyChart({
         {
           data: hours,
           backgroundColor: hours.map((_, index) =>
-            index === active ? barColor : barHoverColor,
+            index === active ? bar : barMuted,
           ),
           borderRadius: 2,
           maxBarThickness: 50,
         },
       ],
     }),
-    [active, labels, hours, barColor, barHoverColor],
+    [active, labels, hours, bar, barMuted],
   );
 
   const options = useMemo<ChartOptions<"bar">>(
@@ -60,9 +72,9 @@ export function WeeklyChart({
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: "#262626",
-          titleColor: "#e5e5e5",
-          bodyColor: "#e5e5e5",
+          backgroundColor: CHART_THEME.tooltipBg,
+          titleColor: CHART_THEME.tooltipTitle,
+          bodyColor: CHART_THEME.tooltipTitle,
           displayColors: false,
           callbacks: {
             title: () => "",
@@ -75,15 +87,15 @@ export function WeeklyChart({
         x: {
           grid: { display: false },
           border: { display: false },
-          ticks: { color: "#737373", font: { size: 12 } },
+          ticks: { color: CHART_THEME.tick, font: { size: 12 } },
         },
         y: {
           min: 0,
-          grid: { display: true, color: "#262626" },
+          grid: { display: true, color: CHART_THEME.grid },
           border: { display: false },
           ticks: {
             stepSize: 2,
-            color: "#737373",
+            color: CHART_THEME.tick,
             font: { size: 12 },
             callback: (value) => `${value}h`,
           },

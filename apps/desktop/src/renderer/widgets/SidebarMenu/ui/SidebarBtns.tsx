@@ -44,7 +44,7 @@ export function SidebarNavBtn({ path, label, iconName, compact = false }: Sideba
       className={({ isActive }) => ` 
       inline-flex items-center w-full rounded-lg py-2 font-bold text-[16px]
       ${compact ? "justify-center px-0" : "px-4 gap-5"}
-      ${isActive && "bg-[var(--custom-gray-800)]"} 
+      ${isActive && "bg-[var(--background)]"} 
       `}
     >
       <Icon name={iconName} />

@@ -22,15 +22,15 @@ export function ActivityPeriodStatistic({
 
   return (
     <section
-      className={`flex w-full min-w-0 flex-row items-stretch rounded-2xl border border-border p-5 sm:p-[30px] ${className}`}
+      className={`flex w-full min-w-0 flex-row items-stretch rounded-2xl border border-border bg-surface p-5 sm:p-[30px] ${className}`}
       aria-label="Activity statistics for the selected period"
     >
       {error ? (
-        <p className="flex min-h-[370px] flex-1 items-center justify-center text-sm text-[var(--custom-gray-400)]">
+        <p className="flex min-h-[370px] flex-1 items-center justify-center text-sm text-[var(--foreground-secondary)]">
           Could not load activity statistics.
         </p>
       ) : isLoading ? (
-        <p className="flex min-h-[370px] flex-1 items-center justify-center text-sm text-[var(--custom-gray-400)]">
+        <p className="flex min-h-[370px] flex-1 items-center justify-center text-sm text-[var(--foreground-secondary)]">
           Loading activity statistics...
         </p>
       ) : (
@@ -40,7 +40,7 @@ export function ActivityPeriodStatistic({
             <ActivityDistribution   
               activitiesAndTime={activitiesAndTime}
               totalTimeActivity={totalTimeActivity}
-              className="h-[370px] max-h-[370px] w-[420px] max-w-[420px] rounded-none border-0 p-0"
+              className="h-[370px] max-h-[370px] w-[370px] max-w-[370px] rounded-none border-0 p-0"
             />
           </div>
           <ActivityStatistic

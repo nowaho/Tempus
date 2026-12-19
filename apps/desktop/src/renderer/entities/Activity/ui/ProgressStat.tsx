@@ -51,11 +51,11 @@ export default function ActivityChart() {
   };
 
   return (
-    <div className="flex w-full min-w-0 flex-col rounded-2xl border border-gray-800 bg-gray-950 p-4 text-white sm:p-6">
+    <div className="flex w-full min-w-0 flex-col rounded-2xl border border-border bg-[var(--page-background)] p-4 text-foreground sm:p-6">
       <h2 className="text-lg font-semibold">
         Activity Overview
       </h2>
-      <p className="mt-1 text-sm text-gray-400">
+      <p className="mt-1 text-sm text-muted-foreground">
         Last 24 hours
       </p>
 
@@ -64,7 +64,7 @@ export default function ActivityChart() {
 
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-3xl font-bold">{total}h</span>
-          <span className="text-xs text-gray-400">
+          <span className="text-xs text-muted-foreground">
             Total activity
           </span>
         </div>
@@ -78,7 +78,7 @@ export default function ActivityChart() {
               style={{ backgroundColor: activity.color }}
             />
             <div>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-muted-foreground">
                 {activity.name}
               </p>
               <p className="text-sm font-semibold">
