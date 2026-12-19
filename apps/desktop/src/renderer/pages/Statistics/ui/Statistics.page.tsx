@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { DatePeriodPicker } from "@/features/datePeriodPicker";
+import { FocusIndexStatistic } from "@/features/focusIndexStatistic";
 import { SessionsActiveChart } from "@/features/SessionsActiveChart";
 import { SessionsCreatedStatistic } from "@/features/sessionsCreatedStatistic";
 import { ActivityPeriodStatistic } from "@/widgets/ActivityPeriodStatistic";
@@ -18,6 +19,10 @@ function StatisticsPage() {
       </div>
       <div className="flex w-full min-w-0 flex-wrap gap-6">
         <SessionsCreatedStatistic
+          range={range}
+          className="max-w-[calc(25%-1.125rem)]"
+        />
+        <FocusIndexStatistic
           range={range}
           className="max-w-[calc(25%-1.125rem)]"
         />

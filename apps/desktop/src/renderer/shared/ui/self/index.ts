@@ -5,3 +5,4 @@ export * from "./Notification";
 export * from "./TwoSidePicker";
 export * from "./SearchField";
 export * from "./StatisticBarCard";
+export * from "./StatisticCard";

@@ -33,6 +33,7 @@
   --color-danger-strong: var(--danger-strong);
   --color-danger-soft: var(--danger-soft);
   --color-success: var(--success);
+  --color-best: var(--best);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -96,6 +97,9 @@
   /* Green — used for positive trends */
   --palette-green-400: #4ade80;
 
+  /* Blue — used for the best focus index */
+  --palette-blue-400: #60a5fa;
+
   /* ---------------------------------------------------------------------- */
   /* Layer 2 — semantic tokens                                              */
   /* ---------------------------------------------------------------------- */
@@ -142,6 +146,9 @@
 
   /* Success — positive trends */
   --success: var(--palette-green-400);
+
+  /* Best — maximum focus index */
+  --best: var(--palette-blue-400);
 
   /* Progress */
   --progress-track: var(--palette-gray-850);
