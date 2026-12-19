@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { DatePeriodPicker } from "@/features/datePeriodPicker";
 import { SessionsActiveChart } from "@/features/SessionsActiveChart";
+import { SessionsCreatedStatistic } from "@/features/sessionsCreatedStatistic";
 import { ActivityPeriodStatistic } from "@/widgets/ActivityPeriodStatistic";
 import { getDefaultPeriodRange } from "../model/getDefaultPeriodRange";
 
@@ -14,6 +15,12 @@ function StatisticsPage() {
     >
       <div className="sticky top-0 z-10 flex w-full justify-center rounded-2xl py-z">
         <DatePeriodPicker range={range} onChange={setRange} />
+      </div>
+      <div className="flex w-full min-w-0 flex-wrap gap-6">
+        <SessionsCreatedStatistic
+          range={range}
+          className="max-w-[calc(25%-1.125rem)]"
+        />
       </div>
       <ActivityPeriodStatistic range={range} />
       <SessionsActiveChart range={range} />

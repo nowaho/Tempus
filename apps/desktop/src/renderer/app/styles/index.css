@@ -32,6 +32,7 @@
   --color-danger: var(--danger);
   --color-danger-strong: var(--danger-strong);
   --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -92,6 +93,9 @@
   --palette-red-400: #f87171;
   --palette-red-300: #fca5a5;
 
+  /* Green — used for positive trends */
+  --palette-green-400: #4ade80;
+
   /* ---------------------------------------------------------------------- */
   /* Layer 2 — semantic tokens                                              */
   /* ---------------------------------------------------------------------- */
@@ -135,6 +139,9 @@
   --danger: var(--palette-red-500);
   --danger-strong: var(--palette-red-400);
   --danger-soft: var(--palette-red-300);
+
+  /* Success — positive trends */
+  --success: var(--palette-green-400);
 
   /* Progress */
   --progress-track: var(--palette-gray-850);

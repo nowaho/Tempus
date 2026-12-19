@@ -9,6 +9,16 @@ export type {
   FocusInterval,
   PeriodRange,
 } from "./model/focusIntervals";
+export {
+  buildPeriodBucketPlan,
+  getPeriodDayCount,
+  getPreviousPeriodRange,
+} from "./model/periodBuckets";
+export type {
+  PeriodBucketBounds,
+  PeriodBucketPlan,
+  PeriodBucketUnit,
+} from "./model/periodBuckets";
 export { useStatistic } from "./model/useStatistic";
 export type {
   UseStatisticOptions,

@@ -4,3 +4,4 @@ export * from "./PreferenceRow";
 export * from "./Notification";
 export * from "./TwoSidePicker";
 export * from "./SearchField";
+export * from "./StatisticBarCard";
