@@ -5,7 +5,6 @@ import { useSidebarMenu } from "@/widgets/SidebarMenu/model/useSidebarMenu";
 import { useWindowState } from "@/shared/ipc/useWindowState";
 
 import {Main, NotificationContainer} from './ui';
-import { SyncProviders } from "@/app/providers/sync";
 
 export function App() {
   const { isFullScreen } = useWindowState();
@@ -23,7 +22,6 @@ export function App() {
         </Main.Content>
         <NotificationContainer />
       </Main.Layout>
-      <SyncProviders/>
     </>
   )
 }

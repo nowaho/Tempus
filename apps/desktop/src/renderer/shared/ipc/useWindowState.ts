@@ -9,6 +9,7 @@ export function useWindowState() {
     isMinimized: false,
     isMaximized: false,
     isFullScreen: false,
+    isPinned: false,
   });
 
   useEffect(() => {

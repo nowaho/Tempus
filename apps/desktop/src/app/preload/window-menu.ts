@@ -10,6 +10,10 @@ export const windowMenu: WindowMenuApi = {
   toggleMaximize: () => ipcRenderer.send(WINDOW_CHANNELS.toggleMaximize),
   toggleFullscreen: () => ipcRenderer.invoke(WINDOW_CHANNELS.toggleFullscreen),
   close: () => ipcRenderer.send(WINDOW_CHANNELS.close),
+  openTimerWindow: () => ipcRenderer.send(WINDOW_CHANNELS.openTimerWindow),
+  togglePin: () => ipcRenderer.send(WINDOW_CHANNELS.togglePin),
+  setSize: (width: number, height: number) =>
+    ipcRenderer.send(WINDOW_CHANNELS.setSize, width, height),
   getState: () => ipcRenderer.invoke(WINDOW_CHANNELS.getState),
   onStateChange: (callback) => {
     const listener = (_event: IpcRendererEvent, state: WindowState) =>

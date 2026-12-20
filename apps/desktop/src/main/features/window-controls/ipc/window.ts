@@ -1,4 +1,5 @@
-import { BrowserWindow, ipcMain } from "electron";
+import path from "node:path";
+import { app, BrowserWindow, ipcMain } from "electron";
 
 import { WINDOW_CHANNELS, type WindowState } from "shared/ipc/window";
 
@@ -8,6 +9,7 @@ export function getWindowState(win: BrowserWindow): WindowState {
     isMinimized: win.isMinimized(),
     isMaximized: win.isMaximized(),
     isFullScreen: win.isFullScreen(),
+    isPinned: win.isAlwaysOnTop(),
   };
 }
 
@@ -27,6 +29,49 @@ export function watchWindowState(win: BrowserWindow) {
   win.on("restore", send);
   win.on("enter-full-screen", send);
   win.on("leave-full-screen", send);
+  win.on("always-on-top-changed", send);
+}
+
+let timerWindow: BrowserWindow | null = null;
+
+function toggleTimerWindow() {
+  if (timerWindow && !timerWindow.isDestroyed()) {
+    timerWindow.close();
+    return;
+  }
+
+  const win = new BrowserWindow({
+    width: 260,
+    height: 110,
+    frame: false,
+    resizable: false,
+    maximizable: false,
+    fullscreenable: false,
+    alwaysOnTop: false,
+    backgroundColor: "#050505",
+    show: false,
+    webPreferences: {
+      preload: path.join(import.meta.dirname, "../preload/index.cjs"),
+    },
+  });
+
+  timerWindow = win;
+  win.on("closed", () => {
+    if (timerWindow === win) timerWindow = null;
+  });
+  watchWindowState(win);
+  win.once("ready-to-show", () => win.show());
+
+  const rendererUrl = process.env.ELECTRON_RENDERER_URL;
+  if (rendererUrl) {
+    const url = new URL(rendererUrl);
+    url.searchParams.set("window", "timer");
+    void win.loadURL(url.toString());
+  } else {
+    void win.loadFile(path.join(app.getAppPath(), "dist-react/index.html"), {
+      query: { window: "timer" },
+    });
+  }
 }
 
 function toggleFullscreen(win: BrowserWindow) {
@@ -72,6 +117,29 @@ export function registerMenuIpcHandlers() {
   ipcMain.on(WINDOW_CHANNELS.close, (e) => {
     BrowserWindow.fromWebContents(e.sender)?.close();
   });
+
+  ipcMain.on(WINDOW_CHANNELS.openTimerWindow, () => {
+    toggleTimerWindow();
+  });
+
+  ipcMain.on(WINDOW_CHANNELS.togglePin, (e) => {
+    const win = BrowserWindow.fromWebContents(e.sender);
+    if (!win) return;
+    win.setAlwaysOnTop(!win.isAlwaysOnTop());
+  });
+
+  ipcMain.on(
+    WINDOW_CHANNELS.setSize,
+    (e, width: unknown, height: unknown) => {
+      const win = BrowserWindow.fromWebContents(e.sender);
+      if (!win || typeof width !== "number" || typeof height !== "number") return;
+      if (!Number.isFinite(width) || !Number.isFinite(height)) return;
+      win.setSize(
+        Math.max(60, Math.round(width)),
+        Math.max(40, Math.round(height)),
+      );
+    },
+  );
 
   ipcMain.handle(WINDOW_CHANNELS.getState, (e): WindowState => {
     const win = BrowserWindow.fromWebContents(e.sender);

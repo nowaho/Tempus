@@ -5,6 +5,10 @@ export const windowMenu: WindowMenuApi = {
   toggleMaximize: () => window.electron.menu.toggleMaximize(),
   toggleFullscreen: () => window.electron.menu.toggleFullscreen(),
   close: () => window.electron.menu.close(),
+  openTimerWindow: () => window.electron.menu.openTimerWindow(),
+  togglePin: () => window.electron.menu.togglePin(),
+  setSize: (width: number, height: number) =>
+    window.electron.menu.setSize(width, height),
   getState: () => window.electron.menu.getState(),
   onStateChange: (callback) => window.electron.menu.onStateChange(callback),
 };
