@@ -17,7 +17,7 @@ function StatisticsPage() {
       aria-labelledby="statistics-title"
     >
       <div className="sticky top-0 z-10 flex w-full justify-center rounded-2xl py-z">
-        <DatePeriodPicker range={range} onChange={setRange} />
+        <DatePeriodPicker range={range} onChange={setRange} className=" shadow-[var(--shadow-sticky)]"/>
       </div>
       <div className="flex w-full min-w-0 flex-wrap gap-6">
         <SessionsCreatedStatistic
