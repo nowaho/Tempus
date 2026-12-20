@@ -1,6 +1,6 @@
 import { preferencesSchema, type UiPreferences } from "./schema";
 
-const STORAGE_KEY = "tempus.uiPreferences";
+export const STORAGE_KEY = "tempus.uiPreferences";
 
 export function loadPreferences(): UiPreferences {
   try {

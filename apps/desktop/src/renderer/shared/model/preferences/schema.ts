@@ -1,6 +1,7 @@
 import { z } from "zod/mini";
 
 export const SESSION_TIMER_TEXT_SIZE_LIMITS = { min: 32, max: 325 } as const;
+export const TIMER_WINDOW_TEXT_SIZE_LIMITS = { min: 16, max: 120 } as const;
 
 // Each field's fallback is its default for missing or invalid saved values.
 const sessionsSchema = z.object({
@@ -27,11 +28,22 @@ const fastStartSchema = z.object({
   fullscreen: z.catch(z.boolean(), false),
 });
 
+const timerWindowSchema = z.object({
+  textSize: z.catch(
+    z.int().check(
+      z.minimum(TIMER_WINDOW_TEXT_SIZE_LIMITS.min),
+      z.maximum(TIMER_WINDOW_TEXT_SIZE_LIMITS.max),
+    ),
+    36,
+  ),
+});
+
 // Parse missing or invalid groups as empty objects to apply their field defaults.
 export const preferencesSchema = z.object({
   sessions: z.catch(sessionsSchema, () => sessionsSchema.parse({})),
   sidebar: z.catch(sidebarSchema, () => sidebarSchema.parse({})),
   fastStart: z.catch(fastStartSchema, () => fastStartSchema.parse({})),
+  timerWindow: z.catch(timerWindowSchema, () => timerWindowSchema.parse({})),
 });
 
 // /** All top-level group keys: "sessions" | "sidebar" */

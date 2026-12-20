@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import type { UiPreferences } from "./schema";
-import { loadPreferences, savePreferences } from "./storage";
+import { loadPreferences, savePreferences, STORAGE_KEY } from "./storage";
 
 type PreferenceGroup = keyof UiPreferences;
 type PreferenceKey<Group extends PreferenceGroup> = keyof UiPreferences[Group];
@@ -8,6 +8,14 @@ type PreferenceKey<Group extends PreferenceGroup> = keyof UiPreferences[Group];
 // Load once per renderer so every component shares the same preference state.
 let preferences = loadPreferences();
 const listeners = new Set<() => void>();
+
+// Preferences live in localStorage, which is shared by all windows. Reload when
+// another window changes them so open windows react immediately.
+window.addEventListener("storage", (event) => {
+  if (event.key !== STORAGE_KEY) return;
+  preferences = loadPreferences();
+  listeners.forEach((listener) => listener());
+});
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
