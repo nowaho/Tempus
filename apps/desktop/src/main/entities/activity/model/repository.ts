@@ -69,21 +69,26 @@ interface SqlFilter {
  * `created_at` is stored as an ISO string, so epoch-ms bounds are compared as
  * ISO strings. `to` is exclusive.
  */
-function activityRangeFilter(range: MetaRange | undefined): SqlFilter {
-  if (!range) {
-    return { where: "", params: {} };
-  }
-
+function activityFilter(
+  range: MetaRange | undefined,
+  search: string,
+): SqlFilter {
   const clauses: string[] = [];
   const params: Record<string, string> = {};
 
-  if (range.from !== undefined) {
+  if (range?.from !== undefined) {
     clauses.push("a.created_at >= @rangeFrom");
     params.rangeFrom = new Date(range.from).toISOString();
   }
-  if (range.to !== undefined) {
+  if (range?.to !== undefined) {
     clauses.push("a.created_at < @rangeTo");
     params.rangeTo = new Date(range.to).toISOString();
+  }
+  if (search) {
+    clauses.push(
+      "(a.name LIKE @search ESCAPE '\\' OR a.description LIKE @search ESCAPE '\\')",
+    );
+    params.search = `%${search.replace(/[\\%_]/g, "\\$&")}%`;
   }
 
   return {
@@ -118,7 +123,9 @@ export function getAllActivities(
     "a.created_at DESC",
     "a.id ASC",
   );
-  const { where, params } = activityRangeFilter(resolved.range);
+  const search =
+    typeof query?.search === "string" ? query.search.trim() : "";
+  const { where, params } = activityFilter(resolved.range, search);
 
   const total = (
     db

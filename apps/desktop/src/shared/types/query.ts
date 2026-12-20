@@ -66,6 +66,8 @@ export interface SessionListQuery {
 }
 
 export interface ActivityListQuery {
+  /** Case-insensitive text search over activity name and description. */
+  search?: string;
   meta?: QueryMeta<ActivitySortField>;
 }
 

@@ -2,15 +2,23 @@ import type { Activity } from "@/entities/Activity";
 import { ActivityCard, useActivities } from "@/entities/Activity";
 
 interface ActivitiesItemsProps {
+  search?: string;
   onEdit?: (activity: Activity) => void;
   onDelete?: (activity: Activity) => void;
 }
 
-export function ActivitiesItems({ onEdit, onDelete }: ActivitiesItemsProps) {
-  const { data, isPending, isError, error } = useActivities();
+export function ActivitiesItems({
+  search,
+  onEdit,
+  onDelete,
+}: ActivitiesItemsProps) {
+  const trimmedSearch = search?.trim() ?? "";
+  const { data, isPending, isError, error } = useActivities(
+    trimmedSearch ? { search: trimmedSearch } : undefined,
+  );
 
   if (isPending) {
-    return <p className="text-sm text-muted-foreground">Loading activities…</p>;
+    return null;
   }
 
   if (isError) {
@@ -23,6 +31,10 @@ export function ActivitiesItems({ onEdit, onDelete }: ActivitiesItemsProps) {
 
   if (!data) {
     return null;
+  }
+
+  if (data.items.length === 0) {
+    return <p className="text-sm text-muted-foreground">No activities</p>;
   }
 
   return (

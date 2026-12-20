@@ -29,6 +29,7 @@ export function useActivities(query?: ActivityListQuery) {
   return useQuery({
     queryKey: activityKeys.lists(resolvedQuery),
     queryFn: () => activityApi.getAll(resolvedQuery),
+    placeholderData: (previousData) => previousData,
   });
 }
 

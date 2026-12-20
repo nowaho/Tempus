@@ -18,7 +18,7 @@ export function ActivitiesLayout({ children }: ActivitiesLayoutProps) {
 
 export function ActivitiesHeader({ children }: ActivitiesLayoutProps) {
   return (
-    <header className="flex items-center justify-end gap-3 p-2">
+    <header className="sticky top-0 z-10 flex items-center justify-center gap-3">
       {children}
     </header>
   );

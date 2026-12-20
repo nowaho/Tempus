@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Activity } from "@/entities/Activity";
 import { useActivityCreate } from "@/entities/Activity";
+import { useDebouncer } from "@/shared/lib/hooks/useDebouncer";
 import { SearchField } from "@/shared/ui";
 import {
   ActivitiesContent,
@@ -16,13 +17,27 @@ function ActivityPage() {
   const [createOpen, setCreateOpen] = useState(false);
   const [editing, setEditing] = useState<Activity | null>(null);
   const [deleting, setDeleting] = useState<Activity | null>(null);
+  const [search, setSearch] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
   const createActivity = useActivityCreate();
+  const { schedule: scheduleSearch } = useDebouncer((value: string) => {
+    setSearchQuery(value);
+  }, 300);
 
   return (
     <ActivitiesLayout>
       <ActivitiesHeader>
-        <div className="min-w-0 w-full max-w-[280px]">
-          <SearchField placeholder="Search activities…" />
+        <div className="min-w-0 w-full max-w-[280px]  shadow-[var(--shadow-sticky)]">
+          <SearchField
+            placeholder="Search activities…"
+
+            value={search}
+            onChange={(event) => {
+              const value = event.target.value;
+              setSearch(value);
+              scheduleSearch(value);
+            }}
+          />
         </div>
         <ActivityPlus
           createActivity={createActivity}
@@ -32,7 +47,11 @@ function ActivityPage() {
       </ActivitiesHeader>
 
       <ActivitiesContent>
-        <ActivitiesItems onEdit={setEditing} onDelete={setDeleting} />
+        <ActivitiesItems
+          search={searchQuery}
+          onEdit={setEditing}
+          onDelete={setDeleting}
+        />
       </ActivitiesContent>
 
       <ActivityEditDialog

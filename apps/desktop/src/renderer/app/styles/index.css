@@ -175,6 +175,7 @@
   /* Effects */
   --shadow-color: var(--palette-black);
   --shadow-toast: 0 12px 32px rgb(0 0 0 / 0.45);
+  --shadow-sticky: 0 8px 24px rgb(0 0 0 / 0.4);
   --text-shadow-on-color: 0 1px 3px rgb(0 0 0 / 0.8);
   --scrollbar-thumb: var(--palette-gray-450);
   --scrollbar-thumb-hover: var(--palette-gray-350);
