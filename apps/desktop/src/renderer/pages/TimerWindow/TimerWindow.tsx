@@ -10,13 +10,13 @@ import { useMiniTimer } from "./model/useMiniTimer";
 const MIN_WINDOW_WIDTH = 88;
 const MIN_WINDOW_HEIGHT = 56;
 
-// Feature page //
-
 export function TimerWindow() {
   const seconds = useMiniTimer();
   const { isPinned } = useWindowState();
   const [textSize] = usePreference("timerWindow", "textSize");
+  const [resizeToText] = usePreference("timerWindow", "resizeToText");
   const textRef = useRef<HTMLParagraphElement>(null);
+  const pinLabel = isPinned ? "Unpin" : "Pin on top";
   const PinIcon = isPinned ? PinOff : Pin;
 
   useLayoutEffect(() => {
@@ -32,17 +32,19 @@ export function TimerWindow() {
     };
 
     applySize();
+    if (!resizeToText) return;
+
     const observer = new ResizeObserver(applySize);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [textSize]);
+  }, [textSize, resizeToText]);
 
   return (
-    <div className="app-drag group relative flex h-screen w-screen select-none items-center justify-center bg-surface text-foreground">
+    <div className="app-drag group relative flex h-screen w-screen select-none items-center justify-center overflow-hidden bg-surface text-foreground">
       <p
         ref={textRef}
         style={{ fontSize: `${textSize}px` }}
-        className="pointer-events-none w-fit font-bold leading-none tabular-nums"
+        className="pointer-events-none w-fit whitespace-nowrap font-bold leading-none tabular-nums"
       >
         {formatTime(seconds)}
       </p>
@@ -51,9 +53,9 @@ export function TimerWindow() {
         <Button
           variant="ghost"
           size="icon"
-          aria-label={isPinned ? "Unpin" : "Pin on top"}
+          aria-label={pinLabel}
           aria-pressed={isPinned}
-          title={isPinned ? "Unpin" : "Pin on top"}
+          title={pinLabel}
           onClick={() => windowMenu.togglePin()}
           className={`size-7 rounded-md text-foreground-secondary hover:bg-accent hover:text-foreground ${isPinned ? "bg-accent text-foreground" : ""}`}
         >

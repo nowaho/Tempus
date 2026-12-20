@@ -36,6 +36,7 @@ const timerWindowSchema = z.object({
     ),
     36,
   ),
+  resizeToText: z.catch(z.boolean(), true),
 });
 
 // Parse missing or invalid groups as empty objects to apply their field defaults.
