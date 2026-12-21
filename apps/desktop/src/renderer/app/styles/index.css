@@ -186,7 +186,9 @@
 }
 
 @layer base {
-
+  html {
+    scroll-behavior: smooth;
+  }
   * {
     border-color: var(--border);
     outline-color: var(--ring);

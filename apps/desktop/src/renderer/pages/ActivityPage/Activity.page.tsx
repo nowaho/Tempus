@@ -11,6 +11,7 @@ import { ActivityPlus } from "./ui/ActivityPlus";
 import { ActivitiesItems } from "./ui/ActivitiesItem";
 import { ActivityEditDialog } from "./ui/ActivityEditDialog";
 import { ActivityDeleteDialog } from "./ui/ActivityDeleteDialog";
+import { motion } from "framer-motion";
 
 function ActivityPage() {
   const [createOpen, setCreateOpen] = useState(false);
@@ -23,49 +24,56 @@ function ActivityPage() {
   }, 300);
 
   return (
-    <ActivitiesLayout>
-      <ActivitiesHeader>
-        <div className="min-w-0 w-full max-w-[280px]  shadow-[var(--shadow-sticky)]">
-          <SearchField
-            placeholder="Search activities…"
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
+      className="w-full flex flex-col min-w-0"
+    >
+      <ActivitiesLayout>
+        <ActivitiesHeader>
+          <div className="min-w-0 w-full max-w-[280px]  shadow-[var(--shadow-sticky)]">
+            <SearchField
+              placeholder="Search activities…"
 
-            value={search}
-            onChange={(event) => {
-              const value = event.target.value;
-              setSearch(value);
-              scheduleSearch(value);
-            }}
+              value={search}
+              onChange={(event) => {
+                const value = event.target.value;
+                setSearch(value);
+                scheduleSearch(value);
+              }}
+            />
+          </div>
+          <ActivityPlus
+            open={createOpen}
+            setOpen={setCreateOpen}
           />
-        </div>
-        <ActivityPlus
-          open={createOpen}
-          setOpen={setCreateOpen}
-        />
-      </ActivitiesHeader>
+        </ActivitiesHeader>
 
-      <ActivitiesContent>
-        <ActivitiesItems
-          search={searchQuery}
-          onEdit={setEditing}
-          onDelete={setDeleting}
-        />
-      </ActivitiesContent>
+        <ActivitiesContent>
+          <ActivitiesItems
+            search={searchQuery}
+            onEdit={setEditing}
+            onDelete={setDeleting}
+          />
+        </ActivitiesContent>
 
-      <ActivityEditDialog
-        activity={editing}
-        open={Boolean(editing)}
-        onOpenChange={(open) => {
-          if (!open) setEditing(null);
-        }}
-      />
-      <ActivityDeleteDialog
-        activity={deleting}
-        open={Boolean(deleting)}
-        onOpenChange={(open) => {
-          if (!open) setDeleting(null);
-        }}
-      />
-    </ActivitiesLayout>
+        <ActivityEditDialog
+          activity={editing}
+          open={Boolean(editing)}
+          onOpenChange={(open) => {
+            if (!open) setEditing(null);
+          }}
+        />
+        <ActivityDeleteDialog
+          activity={deleting}
+          open={Boolean(deleting)}
+          onOpenChange={(open) => {
+            if (!open) setDeleting(null);
+          }}
+        />
+      </ActivitiesLayout>
+    </motion.div>
   );
 }
 

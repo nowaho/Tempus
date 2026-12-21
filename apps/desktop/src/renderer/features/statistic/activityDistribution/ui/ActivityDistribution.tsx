@@ -70,8 +70,8 @@ export function ActivityDistribution({
 
   const chartOptions = useMemo<ChartOptions<"doughnut">>(
     () => ({
-      responsive: true,
-      maintainAspectRatio: false,
+      responsive: false,
+      maintainAspectRatio: true,
       cutout: "72%",
       plugins: {
         legend: { display: false },
@@ -107,8 +107,8 @@ export function ActivityDistribution({
       aria-label="Activity time distribution"
     >
       {hasData ? (
-        <div className="relative aspect-square h-full max-h-[310px] w-full max-w-[310px]">
-          <Doughnut data={chartData} options={chartOptions} />
+        <div className="relative h-[310px] w-[310px]">
+          <Doughnut data={chartData} options={chartOptions} width={310} height={310} />
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
             <p className="text-[30px] font-bold leading-none tracking-tight">
               {totalHoursFormatter.format(Math.round(totalTime / 60))}

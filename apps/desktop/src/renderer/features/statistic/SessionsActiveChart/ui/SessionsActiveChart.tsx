@@ -77,8 +77,8 @@ export function SessionsActiveChart({
 
   const options = useMemo<ChartOptions<"bar">>(
     () => ({
-      responsive: true,
-      maintainAspectRatio: false,
+      responsive: false,
+      maintainAspectRatio: true,
       animation: { duration: 200 },
       interaction: { mode: "index", intersect: false },
       plugins: {
@@ -164,8 +164,8 @@ export function SessionsActiveChart({
             </p>
           </div>
           {hasData ? (
-            <div className="relative min-h-0 flex-1">
-              <Bar data={data} options={options} />
+            <div className="relative h-[210px] w-full overflow-hidden">
+              <Bar data={data} options={options} width={700} height={210} />
             </div>
           ) : (
             <p className="flex min-h-0 flex-1 items-center justify-center text-sm text-[var(--foreground-secondary)]">

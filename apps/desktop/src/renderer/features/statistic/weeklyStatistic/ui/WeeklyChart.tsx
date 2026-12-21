@@ -54,8 +54,8 @@ export function WeeklyChart({ labels, hours, barColor }: WeeklyChartProps) {
 
   const options = useMemo<ChartOptions<"bar">>(
     () => ({
-      responsive: true,
-      maintainAspectRatio: false,
+      responsive: false,
+      maintainAspectRatio: true,
       animation: { duration: 200 },
       plugins: {
         legend: { display: false },
@@ -95,8 +95,8 @@ export function WeeklyChart({ labels, hours, barColor }: WeeklyChartProps) {
 
   return (
     <div className="flex w-full min-w-0 flex-1 flex-col rounded-xl p-1 sm:p-2">
-      <div className="relative min-h-[205px] w-full flex-1">
-        <Bar data={data} options={options} />
+      <div className="relative h-[220px] w-full overflow-hidden">
+        <Bar data={data} options={options} width={500} height={220} />
       </div>
     </div>
   );

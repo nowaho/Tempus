@@ -11,12 +11,21 @@ export type StatsCardProps = {
 export function StatsCard({ icon, title, contain, className }: StatsCardProps) {
   return (
     <article
-      className={`flex flex-row gap-[22px] items-center ${className} p-[30px] min-w-[400px]`}
+      className={`flex min-w-0 flex-row items-center gap-2 p-3 2xl:gap-[22px] 2xl:p-[30px] ${className}`}
     >
-      {icon && <Icon name={icon} width={60} height={60} />}
-      <div className="flex flex-col gap-[4px] ">
-        <p className="text-[var(--foreground-secondary)] text-[16px]">{title} </p>
-        <p className=" text-[33px] font-bold">{contain} </p>
+      {icon && (
+        <Icon name={icon} className="size-10 shrink-0 2xl:size-[60px]" />
+      )}
+      <div className="flex min-w-0 flex-1 flex-col gap-1 2xl:gap-[4px]">
+        <p className="text-[14px] text-[var(--foreground-secondary)] 2xl:text-[16px]">
+          {title}
+        </p>
+        <p
+          className="truncate text-[24px] font-bold 2xl:text-[33px]"
+          title={typeof contain === "string" ? contain : undefined}
+        >
+          {contain}
+        </p>
       </div>
     </article>
   );

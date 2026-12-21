@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
 import { cn } from "@/shared/lib/utils";
 
 export interface SettingsChapter {
@@ -62,11 +61,7 @@ export function SettingsChapterMenu({
                 className="relative w-full rounded-lg px-3 py-1.5 text-left text-base"
               >
                 {active && (
-                  <motion.span
-                    layoutId="settings-chapter-active"
-                    className="absolute inset-0 rounded-lg bg-background"
-                    transition={{ type: "spring", stiffness: 500, damping: 40 }}
-                  />
+                  <span className="absolute inset-0 rounded-lg bg-background" />
                 )}
                 <span
                   className={cn(

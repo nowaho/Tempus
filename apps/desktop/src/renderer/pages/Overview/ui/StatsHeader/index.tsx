@@ -32,13 +32,15 @@ export function StatsHeader() {
       icon: "CurrentTime",
       title: "Time today",
       contain: timeToday,
-      className: "c-border-r",
+      className:
+        "c-border-b lg:border-b-0 lg:border-r lg:border-[var(--border-subtle)]",
     },
     {
       icon: "fire",
       title: "Streak",
       contain: "4",
-      className: "c-border-r",
+      className:
+        "c-border-b lg:border-b-0 lg:border-r lg:border-[var(--border-subtle)]",
     },
     {
       title: "Focus now",
@@ -48,9 +50,9 @@ export function StatsHeader() {
   ];
 
   return (
-    <ul className={"grid grid-cols-3 w-full "}>
+    <ul className="grid w-full grid-cols-1 lg:grid-cols-3">
       {cards.map((item, index) => (
-        <li key={index} className="w-fit">
+        <li key={index} className="min-w-0">
           <StatsCard
             icon={item.icon}
             title={item.title}

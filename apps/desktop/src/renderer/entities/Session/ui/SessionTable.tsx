@@ -36,12 +36,13 @@ export function SessionTable({
           {sessions.length === 0 ? (
             <SessionTableEmpty colSpan={headers.length} />
           ) : (
-            sessions.map((session) => (
+            sessions.map((session, index) => (
               <SessionRow
                 key={session.id}
                 session={session}
                 variant={variant}
                 renderActions={renderActions}
+                index={index}
               />
             ))
           )}

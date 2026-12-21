@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 export type ProgressBarProps = {
   /** Progress percentage from 0 to 100. */
   percent: number;
@@ -29,10 +31,13 @@ export function ProgressBar({
       aria-valuemax={100}
       className={`w-full rounded-full bg-[var(--progress-track)] ${className}`}
     >
-      <div className={`${sizeClass} rounded-full bg-[var(--progress-inner)]`}>
-        <div
-          className="h-full rounded-full transition-all duration-500"
-          style={{ width: `${clampedPercent}%`, backgroundColor: color }}
+      <div className={`${sizeClass} rounded-full bg-[var(--progress-inner)] overflow-hidden`}>
+        <motion.div
+          className="h-full rounded-full"
+          initial={{ width: 0 }}
+          animate={{ width: `${clampedPercent}%` }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          style={{ backgroundColor: color }}
         />
       </div>
     </div>
