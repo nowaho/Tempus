@@ -3,6 +3,7 @@ export * from "./button-variants";
 export * from "./calendar";
 export * from "./card";
 export * from "./color-picker";
+export * from "./command";
 export * from "./dialog";
 export * from "./field";
 export * from "./input";

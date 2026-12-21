@@ -1,7 +1,60 @@
 import { z } from "zod/mini";
+import type { ShortcutBinding } from "@/shared/lib/utils/shortcut";
+
+export type { ShortcutBinding } from "@/shared/lib/utils/shortcut";
 
 export const SESSION_TIMER_TEXT_SIZE_LIMITS = { min: 32, max: 325 } as const;
 export const TIMER_WINDOW_TEXT_SIZE_LIMITS = { min: 16, max: 120 } as const;
+
+function shortcut(
+  key: string,
+  ctrl = false,
+  alt = false,
+  shift = false,
+): ShortcutBinding {
+  return { key, ctrl, alt, shift };
+}
+
+export const DEFAULT_SHORTCUTS = {
+  openPalette: shortcut("k", true),
+  navOverview: shortcut("1", true),
+  navSessions: shortcut("2", true),
+  navStatistics: shortcut("3", true),
+  navActivities: shortcut("4", true),
+  navSettings: shortcut("5", true),
+  createActivity: shortcut("a", true),
+  createRecord: shortcut("n", false, true),
+  startSession: shortcut("s", true),
+  togglePause: shortcut("p", true),
+  endSession: shortcut("e", true),
+  toggleFullscreen: shortcut("F11"),
+} satisfies Record<string, ShortcutBinding>;
+
+const shortcutBindingSchema = z.object({
+  key: z.string().check(z.minLength(1)),
+  ctrl: z.boolean(),
+  alt: z.boolean(),
+  shift: z.boolean(),
+});
+
+function shortcutField(defaultValue: ShortcutBinding) {
+  return z.catch(shortcutBindingSchema, defaultValue);
+}
+
+const shortcutsSchema = z.object({
+  openPalette: shortcutField(DEFAULT_SHORTCUTS.openPalette),
+  navOverview: shortcutField(DEFAULT_SHORTCUTS.navOverview),
+  navSessions: shortcutField(DEFAULT_SHORTCUTS.navSessions),
+  navStatistics: shortcutField(DEFAULT_SHORTCUTS.navStatistics),
+  navActivities: shortcutField(DEFAULT_SHORTCUTS.navActivities),
+  navSettings: shortcutField(DEFAULT_SHORTCUTS.navSettings),
+  createActivity: shortcutField(DEFAULT_SHORTCUTS.createActivity),
+  createRecord: shortcutField(DEFAULT_SHORTCUTS.createRecord),
+  startSession: shortcutField(DEFAULT_SHORTCUTS.startSession),
+  togglePause: shortcutField(DEFAULT_SHORTCUTS.togglePause),
+  endSession: shortcutField(DEFAULT_SHORTCUTS.endSession),
+  toggleFullscreen: shortcutField(DEFAULT_SHORTCUTS.toggleFullscreen),
+});
 
 // Each field's fallback is its default for missing or invalid saved values.
 const sessionsSchema = z.object({
@@ -45,13 +98,8 @@ export const preferencesSchema = z.object({
   sidebar: z.catch(sidebarSchema, () => sidebarSchema.parse({})),
   fastStart: z.catch(fastStartSchema, () => fastStartSchema.parse({})),
   timerWindow: z.catch(timerWindowSchema, () => timerWindowSchema.parse({})),
+  shortcuts: z.catch(shortcutsSchema, () => shortcutsSchema.parse({})),
 });
 
-// /** All top-level group keys: "sessions" | "sidebar" */
-// export type UiPreferenceGroup = keyof UiPreferences;
-//
-// /** All option keys across every group: "showForm" | "timerTextSize" | "compact" | … */
-// export type UiPreferenceKey = {
-//   [G in UiPreferenceGroup]: keyof UiPreferences[G];
-// }[UiPreferenceGroup];
 export type UiPreferences = z.infer<typeof preferencesSchema>;
+export type ShortcutAction = keyof UiPreferences["shortcuts"];

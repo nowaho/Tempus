@@ -2,8 +2,8 @@ import { useSyncExternalStore } from "react";
 import type { UiPreferences } from "./schema";
 import { loadPreferences, savePreferences, STORAGE_KEY } from "./storage";
 
-type PreferenceGroup = keyof UiPreferences;
-type PreferenceKey<Group extends PreferenceGroup> = keyof UiPreferences[Group];
+export type PreferenceGroup = keyof UiPreferences;
+export type PreferenceKey<Group extends PreferenceGroup> = keyof UiPreferences[Group];
 
 // Load once per renderer so every component shares the same preference state.
 let preferences = loadPreferences();
@@ -24,7 +24,7 @@ function subscribe(listener: () => void) {
   };
 }
 
-function setPreference<Group extends PreferenceGroup, Key extends PreferenceKey<Group>>(
+export function setPreference<Group extends PreferenceGroup, Key extends PreferenceKey<Group>>(
   group: Group,
   key: Key,
   value: UiPreferences[Group][Key],
@@ -67,4 +67,9 @@ export function usePreference<Group extends PreferenceGroup, Key extends Prefere
   const value = useSyncExternalStore(subscribe, () => preferences[group][key]);
   const setValue = (nextValue: UiPreferences[Group][Key]) => setPreference(group, key, nextValue);
   return [value, setValue] as const;
+}
+
+/** Subscribes to a whole preference group and returns its current values. */
+export function usePreferences<Group extends PreferenceGroup>(group: Group): UiPreferences[Group] {
+  return useSyncExternalStore(subscribe, () => preferences[group]);
 }

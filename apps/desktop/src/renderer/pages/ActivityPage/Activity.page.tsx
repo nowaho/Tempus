@@ -1,6 +1,5 @@
 import { useState } from "react";
 import type { Activity } from "@/entities/Activity";
-import { useActivityCreate } from "@/entities/Activity";
 import { useDebouncer } from "@/shared/lib/hooks/useDebouncer";
 import { SearchField } from "@/shared/ui";
 import {
@@ -19,7 +18,6 @@ function ActivityPage() {
   const [deleting, setDeleting] = useState<Activity | null>(null);
   const [search, setSearch] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  const createActivity = useActivityCreate();
   const { schedule: scheduleSearch } = useDebouncer((value: string) => {
     setSearchQuery(value);
   }, 300);
@@ -40,7 +38,6 @@ function ActivityPage() {
           />
         </div>
         <ActivityPlus
-          createActivity={createActivity}
           open={createOpen}
           setOpen={setCreateOpen}
         />

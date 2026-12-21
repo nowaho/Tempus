@@ -3,6 +3,7 @@ import { TopMenuBar } from "@/widgets/TopMenuBar";
 import { SidebarMenu } from "@/widgets/SidebarMenu";
 import { useSidebarMenu } from "@/widgets/SidebarMenu/model/useSidebarMenu";
 import { useWindowState } from "@/shared/ipc/useWindowState";
+import { CommandPalette } from "@/features/commandPalette";
 
 import {Main, NotificationContainer} from './ui';
 
@@ -12,6 +13,7 @@ export function App() {
 
   return (
     <>
+      <CommandPalette />
       <Main.Layout>
         <Main.Header>
           {!isFullScreen && <TopMenuBar />}
