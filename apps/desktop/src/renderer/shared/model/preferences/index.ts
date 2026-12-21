@@ -13,6 +13,7 @@ export { loadPreferences } from "./storage";
 export {
   fastStartPreferenceText,
   sessionPreferenceText,
+  shortcutPreferenceText,
   timerWindowPreferenceText,
 } from "./PreferenceDescription";
 export type {
@@ -20,6 +21,8 @@ export type {
   FastStartPreferenceText,
   SessionPreferenceLabel,
   SessionPreferenceText,
+  ShortcutPreferenceLabel,
+  ShortcutPreferenceText,
   TimerWindowPreferenceLabel,
   TimerWindowPreferenceText,
 } from "./PreferenceDescription";

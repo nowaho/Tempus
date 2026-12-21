@@ -7,3 +7,8 @@ export type {
 } from "./timerWindowPreferenceText";
 export { fastStartPreferenceText } from "./fastStartPreferenceText";
 export type { FastStartPreferenceLabel, FastStartPreferenceText } from "./fastStartPreferenceText";
+export { shortcutPreferenceText } from "./shortcutPreferenceText";
+export type {
+  ShortcutPreferenceLabel,
+  ShortcutPreferenceText,
+} from "./shortcutPreferenceText";
