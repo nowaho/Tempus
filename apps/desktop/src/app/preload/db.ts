@@ -64,4 +64,16 @@ export const dbApi: DbApi = {
       };
     },
   },
+  pauses: {
+    onChange: (callback: (record: SessionRecord) => void) => {
+      // Ask main to subscribe this renderer before listening for events.
+      ipcRenderer.send(DB_CHANNELS.pauses.changed);
+      const listener = (_event: IpcRendererEvent, record: SessionRecord) =>
+        callback(record);
+      ipcRenderer.on(DB_CHANNELS.pauses.changed, listener);
+      return () => {
+        ipcRenderer.removeListener(DB_CHANNELS.pauses.changed, listener);
+      };
+    },
+  },
 };

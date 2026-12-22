@@ -39,4 +39,9 @@ export function registerSessionIpcHandlers(): void {
   ipcMain.on(DB_CHANNELS.sessions.changed, (event) => {
     subscribe(DB_CHANNELS.sessions.changed, event.sender);
   });
+
+  // Pauses are owned by sessions; subscribe renderers to pause changes too.
+  ipcMain.on(DB_CHANNELS.pauses.changed, (event) => {
+    subscribe(DB_CHANNELS.pauses.changed, event.sender);
+  });
 }

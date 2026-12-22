@@ -30,6 +30,9 @@ export const DB_CHANNELS = {
     delete: "db:sessions:delete",
     changed: "db:sessions:changed",
   },
+  pauses: {
+    changed: "db:pauses:changed",
+  },
 } as const;
 
 export type DbChannel =
@@ -61,6 +64,9 @@ export interface DbApi {
       dto: UpdateSessionDto,
     ) => Promise<SessionRecord | null>;
     delete: (id: string) => Promise<boolean>;
+    onChange: (callback: (record: SessionRecord) => void) => () => void;
+  };
+  pauses: {
     onChange: (callback: (record: SessionRecord) => void) => () => void;
   };
 }

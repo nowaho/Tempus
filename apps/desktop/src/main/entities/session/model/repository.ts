@@ -236,6 +236,21 @@ function shiftPauses(sessionId: string, delta: number): void {
     .run({ delta, sessionId });
 }
 
+function pausesChanged(
+  previous: readonly SessionPauseRecord[],
+  next: readonly SessionPauseRecord[],
+): boolean {
+  if (previous.length !== next.length) return true;
+  return previous.some((pause, index) => {
+    const other = next[index];
+    return (
+      pause.id !== other.id ||
+      pause.startedAt !== other.startedAt ||
+      pause.endedAt !== other.endedAt
+    );
+  });
+}
+
 function mapSessionRow(
   row: SessionJoinedRow,
   pauses: SessionPauseRecord[] = [],
@@ -365,6 +380,9 @@ export function createSession(dto: CreateSessionDto): SessionRecord {
 
   const record = getSessionById(id)!;
   publish(DB_CHANNELS.sessions.changed, record);
+  if (record.pauses.length > 0) {
+    publish(DB_CHANNELS.pauses.changed, record);
+  }
   return record;
 }
 
@@ -427,7 +445,12 @@ export function updateSession(
   applyUpdate();
 
   const record = getSessionById(id);
-  if (record) publish(DB_CHANNELS.sessions.changed, record);
+  if (record) {
+    publish(DB_CHANNELS.sessions.changed, record);
+    if (pausesChanged(existing.pauses, record.pauses)) {
+      publish(DB_CHANNELS.pauses.changed, record);
+    }
+  }
   return record;
 }
 
@@ -437,6 +460,9 @@ export function deleteSession(id: string): boolean {
   const result = db.prepare("DELETE FROM sessions WHERE id = ?").run(id);
   if (result.changes > 0 && record) {
     publish(DB_CHANNELS.sessions.changed, record);
+    if (record.pauses.length > 0) {
+      publish(DB_CHANNELS.pauses.changed, record);
+    }
   }
   return result.changes > 0;
 }
