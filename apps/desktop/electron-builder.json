@@ -1,7 +1,13 @@
 {
   "appId": "com.xnanters.tempus",
   "files": ["dist-electron", "dist-react"],
-  "extraResources": ["src/assets/**"],
+  "extraResources": [
+    "src/assets/**",
+    {
+      "from": "dist-electron/mcp",
+      "to": "mcp"
+    }
+  ],
   "icon": "public/desktopIcon.png",
   "mac": {
     "target": "dmg"

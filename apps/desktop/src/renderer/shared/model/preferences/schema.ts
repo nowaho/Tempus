@@ -92,6 +92,10 @@ const timerWindowSchema = z.object({
   resizeToText: z.catch(z.boolean(), true),
 });
 
+const mcpPreferencesSchema = z.object({
+  backgroundMcp: z.catch(z.boolean(), false),
+});
+
 // Parse missing or invalid groups as empty objects to apply their field defaults.
 export const preferencesSchema = z.object({
   sessions: z.catch(sessionsSchema, () => sessionsSchema.parse({})),
@@ -99,6 +103,7 @@ export const preferencesSchema = z.object({
   fastStart: z.catch(fastStartSchema, () => fastStartSchema.parse({})),
   timerWindow: z.catch(timerWindowSchema, () => timerWindowSchema.parse({})),
   shortcuts: z.catch(shortcutsSchema, () => shortcutsSchema.parse({})),
+  mcp: z.catch(mcpPreferencesSchema, () => mcpPreferencesSchema.parse({})),
 });
 
 export type UiPreferences = z.infer<typeof preferencesSchema>;

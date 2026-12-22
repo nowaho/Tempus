@@ -3,6 +3,7 @@ import { closeDb } from "#/shared/db";
 import { seedDatabase } from "#/shared/db/seed";
 import { createWindow } from "./create-window";
 import { attachWindowHandlers, registerIpcHandlers } from "./ipc-handlers";
+import { getBackgroundMcpEnabled, startMcpServer } from "#/mcp/server";
 import path from "node:path";
 import fs from "node:fs";
 
@@ -14,6 +15,7 @@ function openWindow() {
 
 void app.whenReady().then(() => {
   seedDatabase();
+  startMcpServer();
   openWindow();
 
   app.on("activate", () => {
@@ -24,7 +26,7 @@ void app.whenReady().then(() => {
 });
 
 app.on("window-all-closed", () => {
-  if (process.platform !== "darwin") {
+  if (!getBackgroundMcpEnabled() && process.platform !== "darwin") {
     app.quit();
   }
 });

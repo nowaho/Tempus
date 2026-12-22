@@ -4,6 +4,7 @@ import { SidebarMenu } from "@/widgets/SidebarMenu";
 import { useSidebarMenu } from "@/widgets/SidebarMenu/model/useSidebarMenu";
 import { useWindowState } from "@/shared/ipc/useWindowState";
 import { CommandPalette } from "@/features/commandPalette";
+import { McpSyncProvider } from "./providers/mcp/McpSyncProvider";
 
 import {Main, NotificationContainer} from './ui';
 
@@ -13,6 +14,7 @@ export function App() {
 
   return (
     <>
+      <McpSyncProvider />
       <CommandPalette />
       <Main.Layout>
         <Main.Header>

@@ -12,3 +12,8 @@ export type {
   ShortcutPreferenceLabel,
   ShortcutPreferenceText,
 } from "./shortcutPreferenceText";
+export { mcpPreferenceText } from "./mcpPreferenceText";
+export type {
+  McpPreferenceLabel,
+  McpPreferenceText,
+} from "./mcpPreferenceText";

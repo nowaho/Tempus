@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "tempus": {
+      "command": "C:/Program Files/Tempus/tempus.exe",
+      "args": ["C:/Program Files/Tempus/resources/mcp/index.js"],
+      "env": {
+        "ELECTRON_RUN_AS_NODE": "1"
+      }
+    }
+  }
+}

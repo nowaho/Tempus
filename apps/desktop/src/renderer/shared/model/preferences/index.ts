@@ -12,6 +12,7 @@ export { setPreference, usePreference, usePreferences } from "./store";
 export { loadPreferences } from "./storage";
 export {
   fastStartPreferenceText,
+  mcpPreferenceText,
   sessionPreferenceText,
   shortcutPreferenceText,
   timerWindowPreferenceText,
@@ -19,6 +20,8 @@ export {
 export type {
   FastStartPreferenceLabel,
   FastStartPreferenceText,
+  McpPreferenceLabel,
+  McpPreferenceText,
   SessionPreferenceLabel,
   SessionPreferenceText,
   ShortcutPreferenceLabel,

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "tempus": {
+        "type": "local",
+        "command": ["C:/Program Files/Tempus/tempus.exe", "C:/Program Files/Tempus/resources/mcp/index.js"],
+        "environment": {
+          "ELECTRON_RUN_AS_NODE": "1"
+        }
+      }
+    }
+  }
+}
